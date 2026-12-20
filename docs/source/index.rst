@@ -110,20 +110,16 @@ navigation bar** to access the main sections:
       :class-card: sd-border-secondary
 
       Assumed-knowledge pages to read *before* the lecture they support:
-      the ROS 2 refresher (before L1), PDDL (before L6), and prompting and
-      MCP (before L8).
+      the ROS 2 refresher (before L1), MCP (before L2), PDDL (before L6), and
+      prompting (before L8).
 
    .. grid-item-card:: Lectures
       :class-card: sd-border-secondary
 
       13 lectures, from robot architectures to the physical AI frontier.
-      Each lecture includes:
-
-      - **Lecture notes:** detailed content with code examples, diagrams,
-        and tables.
-      - **Quiz:** practice questions (multiple choice, true/false, essay)
-        with **hidden answers** you can reveal by clicking the dropdown.
-      - **References:** papers, tools, and further reading.
+      Each lecture is an **animated slide deck** that opens in your web
+      browser. A deck is posted when its lecture is given. The deck of
+      Lecture 1 is posted.
 
    .. grid-item-card:: Final Project
       :class-card: sd-border-secondary
@@ -141,10 +137,10 @@ navigation bar** to access the main sections:
 
 .. tip::
 
-   **Practice quizzes** are available at the end of each lecture. Click the
-   dropdown below each question to reveal the answer and explanation. These
-   are not graded. Use them to test your understanding before the in-class
-   quizzes.
+   **New to the course?** Watch the
+   `60-second overview <_static/overview/ENPM663_course_overview.html>`__:
+   the robots of the factory at work, how an AI agent decides what they do,
+   what you build, and when the class meets.
 
 
 Course Resources
@@ -189,14 +185,15 @@ Evaluation
 
    * - Component
      - Percentage
-   * - Final Project (GP1 to GP4 at 10% each, final demo at 20%)
-     - 60%
+   * - Final Project (GP1 to GP4 at 12.5% each, final demo at 25%)
+     - 75%
    * - Quizzes (5)
      - 25%
-   * - Peer-review contribution
-     - 15%
    * - **Total**
      - **100%**
+
+Each of the five project grades is 60% team project grade and 40% peer review
+score.
 
 Late submissions incur a 10% deduction per day (maximum 3 days). Beyond
 3 days, submissions receive zero credit.

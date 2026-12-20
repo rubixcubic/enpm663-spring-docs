@@ -7,7 +7,7 @@ Overview
 
 This lecture opens ENPM663. It starts with an ungraded **diagnostic quiz** on
 your ROS 2 background, then walks through how the course runs: four group
-projects and a final demo, five quizzes and a peer review. The full rules are
+projects and a final demo, five quizzes, and a peer review that is 40% of every project grade. The full rules are
 in the :doc:`syllabus </syllabus/index>`.
 
 The first content block defines the words in the course title. **Physical
@@ -82,6 +82,8 @@ Next Steps
 - In the next lecture we cover **L2: System Architectures for Agentic
   Robotics**:
 
+  - A deep dive on agentic physical AI, then tool calling and the Model
+    Context Protocol (MCP).
   - Classical robot architectures and the three-layer architecture.
   - Which part of a robot system runs the LLM agent, and which runs the VLM.
   - Teams form, and GP1 is posted.
@@ -92,6 +94,7 @@ Next Steps
     :doc:`ARIAC Testbed </ariac/ariac>` pages, and run the example trial.
   - Run the four L1 scripts (see :doc:`l1_code`) and compare your outputs
     with the ones in the notes.
+  - Read the :doc:`Model Context Protocol (MCP) pre-read </preread/mcp>`.
   - Work through the :doc:`L1 exercises <l1_exercises>` and the
     :doc:`self-check quiz <l1_quiz>`.
   - Find two teammates. Teams form in L2.

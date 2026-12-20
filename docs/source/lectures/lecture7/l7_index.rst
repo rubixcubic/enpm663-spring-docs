@@ -56,8 +56,8 @@ tree library that Nav2 builds on, next to the same tree in
    :class: warning
 
    - **Quiz 3** (L5 and L6) opens the class.
-   - **GP2 is due** today. Rate each teammate in the GP2 peer review on
-     ELMS-Canvas.
+   - **GP2 is due** today. Within 48 hours, fill in the GP2 :doc:`peer review form </assignments/peer_review>` on the
+     course site.
    - **GP3 is posted** today.
 
 
@@ -105,9 +105,8 @@ Next Steps
 
 - **Before next class:**
 
-  - Rate each teammate in the GP2 peer review on ELMS-Canvas.
-  - Read the LLM Prompting and Structured Output pre-read and the Model
-    Context Protocol (MCP) pre-read.
+  - Fill in the GP2 :doc:`peer review form </assignments/peer_review>` on the course site.
+  - Read the LLM Prompting and Structured Output pre-read.
   - Run ``lecture7/code/run_all.sh`` (see :doc:`l7_code`) and compare your
     outputs with the ones in the notes. The timing numbers differ a little
     from run to run.

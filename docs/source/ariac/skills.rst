@@ -11,7 +11,7 @@ Course Skills Package
 
 ARIAC 2025 gives its robots low-level controls only: a joint trajectory
 action for each robot, and a gripper action, vacuum tool services or a weld
-service (the table in :ref:`l1-robot-interfaces`). None of them is a pick or
+service (Lecture 1 lists them on the slide "What ARIAC gives each robot"). None of them is a pick or
 place skill. The course skills package adds them. Each skill
 is a ROS 2 action: your behavior tree (GP1 to GP3) or your LLM agent (GP4)
 sends a goal, and the skill plans the motion with MoveIt 2, moves the arm,

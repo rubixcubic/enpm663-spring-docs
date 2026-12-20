@@ -449,18 +449,18 @@ Where L6 Picks Up
 
 L6 assumes everything above and builds on it:
 
-- :ref:`The assumptions behind this kind of planning <l6-assumptions>`, and
+- The assumptions behind this kind of planning, and
   where each one does not hold in the ARIAC factory.
-- :ref:`How a planner searches <l6-search>`, and the difference between a
+- How a planner searches, and the difference between a
   shortest plan and a quick one.
-- :ref:`A PDDL domain for ARIAC Task 1 <l6-domain>`: eight actions, from
+- A PDDL domain for ARIAC Task 1: eight actions, from
   picking a cell off the conveyor to submitting the kit, and two modeling
   mistakes made on purpose.
-- :ref:`A problem generator <l6-generator>` that writes the problem file
+- A problem generator that writes the problem file
   from the factory state.
-- :ref:`Running Fast Downward from Python <l6-planner>` and
-  :ref:`checking a plan with a validator <l6-checking>`.
-- :ref:`The limits of PDDL <l6-strains>`: the kit voltage arithmetic, and
+- Running Fast Downward from Python and
+  checking a plan with a validator.
+- The limits of PDDL: the kit voltage arithmetic, and
   problems with many objects.
 
 

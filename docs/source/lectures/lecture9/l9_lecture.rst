@@ -1045,7 +1045,7 @@ skills package works.
 
 **Before next class:**
 
-- Fill in the GP3 peer-review form on ELMS-Canvas (GP3 was due today).
+- Fill in the GP3 :doc:`peer review form </assignments/peer_review>` on the course site (GP3 was due today).
 - Read the GP4 specification and agree on who owns the agent, the VLM module
   and the comparison.
 - Set up LLM and VLM access (a free-tier Gemini API key or a local model

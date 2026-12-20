@@ -15,9 +15,10 @@ Quiz
 
 This quiz covers Lecture 8: where the LLM goes in the stack, the LLM as a
 function, the agent loop and the orchestrator, plan-and-execute and ReAct,
-prompt structure, JSON Schema validation with a bounded retry, tool calling
-and MCP, and context, cost and latency. Every question can be answered from
-the slides shown in class.
+prompt structure, JSON Schema validation with a bounded retry, tool calling,
+and context, cost and latency. Every question can be answered from the slides
+shown in class. The MCP questions moved to the :doc:`L2 quiz
+</lectures/lecture2/l2_quiz>`, because L2 now teaches MCP.
 
 .. note::
 
@@ -33,8 +34,8 @@ the slides shown in class.
 ----
 
 
-Multiple Choice (Questions 1 to 11)
-===================================
+Multiple Choice (Questions 1 to 9)
+==================================
 
 .. admonition:: Question 1
    :class: hint
@@ -193,57 +194,6 @@ Multiple Choice (Questions 1 to 11)
 .. admonition:: Question 7
    :class: hint
 
-   How does an MCP client find out which tools a server offers?
-
-   A. It reads the server's Python source
-
-   B. It sends a ``tools/list`` request
-
-   C. It sends a ``tools/call`` request with no arguments
-
-   D. The LLM tells it
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **B**.
-
-   MCP messages are JSON-RPC 2.0. A client finds the tools with
-   ``tools/list`` and runs one with ``tools/call``. In the demo, the client's
-   ``list_tools()`` printed the ten tools (7 skills and 3 readings) and one line per argument.
-
-
-.. admonition:: Question 8
-   :class: hint
-
-   In the MCP demo, the client calls ``robot2_place_in_slot`` with
-   ``{"agv": 4, "slot": 1}``. What comes back?
-
-   A. ``is_error`` ``False``, with ``"code": "PRECONDITION_FAILED"``, because
-      robot 2 holds nothing
-
-   B. ``is_error`` ``True``: the server's own argument check refuses AGV 4,
-      and the tool never runs
-
-   C. An exception in the client
-
-   D. ``is_error`` ``False``, with ``"code": "SUCCESS"``
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **B**.
-
-   MCP wrote the schema of ``agv`` from the type hint ``Literal[1, 2, 3]``,
-   so 4 fails the argument check ("Input should be 1, 2 or 3"). The tool
-   never ran, so the skill gave no result code, and ``is_error`` was
-   ``True``. The call to ``robot2_move_home`` is the other case: the tool
-   ran, returned ``SUCCESS``, and ``is_error`` was ``False``.
-
-
-.. admonition:: Question 9
-   :class: hint
-
    With the values measured in Run 1 (:math:`F` = 1264 tokens on every
    call, :math:`h` = 261 tokens per earlier step), how many input tokens does
    call 10 of a ReAct run send?
@@ -267,7 +217,7 @@ Multiple Choice (Questions 1 to 11)
    **D**, 24,385, is the total over all 10 calls.
 
 
-.. admonition:: Question 10
+.. admonition:: Question 8
    :class: hint
 
    Which ARIAC decision should stay classical because of time?
@@ -292,7 +242,7 @@ Multiple Choice (Questions 1 to 11)
    slower decisions the agent can own.
 
 
-.. admonition:: Question 11
+.. admonition:: Question 9
    :class: hint
 
    A voltage tester reports ``MALFUNCTIONING`` in the middle of a kit. Which
@@ -320,10 +270,10 @@ Multiple Choice (Questions 1 to 11)
 ----
 
 
-True or False (Questions 12 to 17)
+True or False (Questions 10 to 12)
 ==================================
 
-.. admonition:: Question 12
+.. admonition:: Question 10
    :class: hint
 
    With ``MAX_RETRIES`` = 2, the bounded retry makes 2 attempts in all.
@@ -338,42 +288,7 @@ True or False (Questions 12 to 17)
    orchestrator fell back.
 
 
-.. admonition:: Question 13
-   :class: hint
-
-   With the ``mcp`` package 2.3.0, the server class is imported with
-   ``from mcp.server.fastmcp import FastMCP``.
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **False.**
-
-   In ``mcp`` 2.x the class that 1.x tutorials call ``FastMCP`` is
-   ``MCPServer``, imported from ``mcp.server.mcpserver``. In 2.3.0 the 1.x
-   import raises ``ModuleNotFoundError``, with a message that says
-   "FastMCP was renamed to MCPServer".
-
-
-.. admonition:: Question 14
-   :class: hint
-
-   MCP wrote the ``agv`` argument of ``robot2_place_in_slot`` as an integer
-   ``enum`` of 1, 2 and 3. The Gemini declarations of the same tool use the
-   same ``enum``.
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **False.**
-
-   The Gemini declarations use ``minimum`` and ``maximum`` instead, because
-   Gemini's ``parameters`` schema allows ``enum`` for strings only. The same
-   tool can have two schemas, one written by MCP from the type hints and one
-   written for Gemini, so check what each one says.
-
-
-.. admonition:: Question 15
+.. admonition:: Question 11
    :class: hint
 
    ARIAC itself checks each team configuration file against a JSON schema,
@@ -390,7 +305,7 @@ True or False (Questions 12 to 17)
    ``camera``. A bad file is refused before the simulation starts.
 
 
-.. admonition:: Question 16
+.. admonition:: Question 12
    :class: hint
 
    A low enough temperature makes an LLM's output safe to run without checks.
@@ -405,30 +320,13 @@ True or False (Questions 12 to 17)
    every output before anything moves.
 
 
-.. admonition:: Question 17
-   :class: hint
-
-   For GP4, the lecture recommends giving the LLM raw publish access to ROS
-   topics through ros-mcp-server.
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **False.**
-
-   ros-mcp-server lets an LLM publish and subscribe to topics, call services
-   and actions, and set parameters. Task-level tools behind the executor's guards are safer. Each team may
-   choose whether to use MCP at all; the tool schemas are the same either
-   way.
-
-
 ----
 
 
-Short Answer (Questions 18 to 20)
+Short Answer (Questions 13 to 15)
 =================================
 
-.. admonition:: Question 18
+.. admonition:: Question 13
    :class: hint
 
    Three Li-Ion cells on a tray measure 3.55 V, 3.62 V and 3.70 V. What does
@@ -446,7 +344,7 @@ Short Answer (Questions 18 to 20)
    computes the window and the model only chooses among cells.
 
 
-.. admonition:: Question 19
+.. admonition:: Question 14
    :class: hint
 
    Name what the orchestrator runs and holds, and what happens to a tool
@@ -462,7 +360,7 @@ Short Answer (Questions 18 to 20)
    condition fires, such as too many invalid outputs in a row.
 
 
-.. admonition:: Question 20
+.. admonition:: Question 15
    :class: hint
 
    From 20 to 40 steps, the ReAct input grows from 74,870 to 254,140 tokens,

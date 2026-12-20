@@ -12,7 +12,7 @@ Final Demo: Full ARIAC Trial, Unseen
       * - **Duration**
         - 3 weeks (Week 12 to Week 15), posted 04/14, demo 05/05
       * - **Weight**
-        - 20% of the course grade
+        - 25% of the course grade, 60% team grade and 40% peer review score
       * - **Lectures**
         - L10 to L13
       * - **Team Size**
@@ -304,8 +304,7 @@ Tasks
       **Set the run count first.** Choose the number of runs for each test
       configuration before you run it, from the smallest gap your tests must
       detect.
-      :ref:`l12-runs-a-claim-needs` shows how, in L12's frames "Comparing
-      Two Systems" and "A 20-Run Batch".
+      Lecture 12 shows how.
 
 .. dropdown:: Task 5: Write the Dockerfile
    :icon: gear
@@ -376,8 +375,8 @@ Submission Checklist
    - [ ] The comparison table states the cells used, precision and recall
          per defect type, latency and cost.
    - [ ] Every team member signed the honor pledge.
-   - [ ] After the demo, each member fills in the peer-review form (see
-         :ref:`peer-evaluation`).
+   - [ ] Within 48 hours of the demo, each member fills in the
+         :doc:`peer review form <peer_review>` (see :ref:`peer-evaluation`).
 
 
 Grading Rubric
@@ -386,8 +385,10 @@ Grading Rubric
 .. admonition:: How the points add up
    :class: note
 
-   The total is 100 points, scaled to 20% of the course grade: 75 points
-   for the run and 25 for the class session (presentation and questions).
+   The total is 100 points: 75 points for the run and 25 for the class
+   session (presentation and questions). They are the team grade, which is
+   60% of the demo grade; the peer review score is the other 40%. The demo
+   grade is 25% of the course grade.
 
 .. list-table::
    :widths: 26 10 64

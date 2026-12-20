@@ -1,0 +1,4 @@
+{"listings": [
+ {"name": "mcp_tools", "source": "mcp_demo.txt", "from": "tool:", "to": "call:", "drop": ["call:"]},
+ {"name": "mcp_calls", "source": "mcp_demo.txt", "from": "call:", "to": null, "width": 140}
+]}

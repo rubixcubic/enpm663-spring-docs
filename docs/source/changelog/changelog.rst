@@ -6,10 +6,74 @@ All notable changes to the ENPM663 Spring 2027 course documentation are
 recorded here.
 
 
-.. dropdown:: v0.4.28: L4 Starter Tree Matches the GP1 Starter (2026-11-16)
+.. dropdown:: v0.4.30: Lectures Become Animated Decks (2026-12-20)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   - **Lectures:** a lecture is no longer a set of pages on this site. Each
+     lecture is an animated slide deck that opens in your web browser, and a
+     deck is posted when its lecture is given. The
+     :doc:`Lectures <../lectures/index>` page links the deck of Lecture 1.
+     The lecture pages of L1 to L13 (notes, code, exercises, self-check quiz,
+     references) are no longer published.
+   - **Glossary:** it lists the terms of the pre-read pages, of Lecture 1 and
+     of the projects. The Lecture 1 terms follow the deck: 24 new terms, and
+     13 reworded. The terms of L2 to L13 are held back until their decks are
+     posted.
+   - **Syllabus:** the prerequisites are spelled out under ROS 2, Python,
+     robotics and math, and tools, with a paragraph on what you do not need.
+     The note on ungraded questions now points to the decks.
+   - **Home page:** a link to a 60-second overview of the course, and the
+     Lectures card describes the decks.
+   - **Pre-read, ARIAC testbed and project pages:** sentences that linked a
+     lecture page now name the lecture or its slide.
+
+.. dropdown:: v0.4.29: Peer Review Moves Into Every Project Grade (2026-12-14)
+   :icon: tag
+   :class-container: sd-border-success
+
+   - **Syllabus:** peer review is no longer a separate 15% category. Each
+     project grade (GP1 to GP4 and the final demo) is 60% team grade and 40%
+     peer review score. The final project is 75% (GP1 to GP4 at 12.5% each,
+     final demo 25%) and the quizzes stay 25%. The score is 40 × F, capped at
+     40, with F = R / T kept between 0.6 and 1.1; the section has the five
+     criteria, the worked example, the rules and the references.
+   - **Peer review form:** a new page, :doc:`../assignments/peer_review`. You
+     fill it in on the course site within 48 hours of every project deadline
+     and of the final demo. It replaces the form on ELMS-Canvas.
+   - **Assignments:** the weights table, the GP1 to GP4 and final demo pages
+     (weight, rubric note, checklist) and the overview follow the new
+     weights.
+   - **L1:** the grades and the teams and peer review paragraph follow the
+     syllabus.
+   - **L7, L9, L12, L13:** the peer review lines link the form on the course
+     site, not ELMS-Canvas.
+   - **L2:** four required readings (Gat, Brooks, Anthropic's "Building
+     effective agents", and the SayCan paper), each with its reason, on the
+     references page and in the "Before next class" list.
+   - **L2, agentic physical AI and MCP:** the lecture opens with two new
+     sections, "Agentic Physical AI in Depth" and "Tool Calling and MCP". The
+     MCP slides, code, recorded outputs, references, five self-check quiz
+     questions and the MCP exercise moved here from L8. The MCP pre-read is now
+     read before L2: it moved from the L7 "Before next class" list to the L1
+     one, and the syllabus schedule, the Pre-Read page and the glossary tags
+     follow.
+   - **L2, cuts from the slides:** the plan-only and react-only code and
+     traces, the 1000-seed sweep, the three-layer pattern in Nav2 and MoveIt,
+     and multi-robot coordination are now "More detail" boxes on the lecture
+     page. Five quiz questions and two exercises about them left the tested
+     pages: the two exercises are inside a "More detail" box, and two sweep
+     parts of other exercises were removed.
+   - **L8:** the MCP part is gone. The section is now "Tool Calling", with a
+     link back to L2. Five quiz questions moved to the L2 quiz, and the MCP
+     exercise to the L2 exercises page. The code page, the references page
+     and the index follow.
+
+
+.. dropdown:: v0.4.28: L4 Starter Tree Matches the GP1 Starter (2026-11-16)
+   :icon: tag
+   :class-container: sd-border-success
 
    - **L4:** the starter tree figure shows the GP1 starter's order:
      ``wait_for_beam``, ``stop_feed``, ``submit_report``, then the skill

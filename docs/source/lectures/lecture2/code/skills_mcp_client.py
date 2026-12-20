@@ -1,4 +1,4 @@
-"""L8 demo: an MCP client that starts skills_mcp_server.py, lists its tools and calls three.
+"""L2 demo (moved from L8): an MCP client that starts skills_mcp_server.py, lists its tools and calls three.
 
 No LLM is involved: the client makes the calls a model would ask for. ARIAC and the
 skills server run first (run_sim_demo.sh). Written for the Python mcp package 2.3.0.
@@ -7,8 +7,12 @@ import asyncio
 import json
 import os
 import sys
+from pathlib import Path
 
 from mcp import Client, StdioServerParameters
+
+# sim_session.py stays in lecture8/code
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lecture8" / "code"))
 
 # env: pass this process's environment, so the server finds ROS (the default may drop it)
 SERVER = StdioServerParameters(command=sys.executable, args=["skills_mcp_server.py"], env=dict(os.environ))

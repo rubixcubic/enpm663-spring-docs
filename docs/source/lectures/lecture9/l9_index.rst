@@ -63,7 +63,7 @@ domain has no action for, and on recovery the domain did not plan for.
    :class: warning
 
    - **Quiz 4** (L7 and L8) opens the class.
-   - **GP3 is due**, with its peer-review form.
+   - **GP3 is due.** Fill in its :doc:`peer review form </assignments/peer_review>` within 48 hours.
    - **GP4 is posted.**
 
 
@@ -113,7 +113,7 @@ Next Steps
 
 - **Before next class:**
 
-  - Fill in the GP3 peer-review form on ELMS-Canvas (GP3 was due today).
+  - Fill in the GP3 :doc:`peer review form </assignments/peer_review>` on the course site (GP3 was due today).
   - Read the GP4 specification, and agree on who owns the agent, the VLM
     module and the comparison.
   - Set up LLM and VLM access (a free-tier Gemini API key or a local model

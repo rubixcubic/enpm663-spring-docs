@@ -12,7 +12,7 @@ GP3: PDDL Planner and BT Executor
       * - **Duration**
         - 3 weeks (Week 7 to Week 10, over spring break), posted 03/10, due 03/31
       * - **Weight**
-        - 10% of the course grade
+        - 12.5% of the course grade, 60% team grade and 40% peer review score
       * - **Lectures**
         - L6 and L7
       * - **Team Size**
@@ -281,8 +281,8 @@ Submission Checklist
    - [ ] The reflection names at least two things PDDL modeled well and
          two things that were hard to model, each with a Task 1 example.
    - [ ] Every team member signed the honor pledge.
-   - [ ] Each member fills in the peer-review form after the deadline (see
-         :ref:`peer-evaluation`).
+   - [ ] Each member fills in the :doc:`peer review form <peer_review>` within
+         48 hours of the deadline (see :ref:`peer-evaluation`).
 
 
 Grading Rubric (Draft)
@@ -292,7 +292,9 @@ Grading Rubric (Draft)
    :class: note
 
    This rubric is a draft. It may change before GP3 is posted. The total is
-   100 points, scaled to 10% of the course grade.
+   100 points. They are the team project grade, which is 60% of this
+   project's grade; the peer review score is the other 40%. The project grade
+   is 12.5% of the course grade.
 
 .. list-table::
    :widths: 26 10 64

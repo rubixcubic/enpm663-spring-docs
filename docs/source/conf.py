@@ -4,7 +4,7 @@ from datetime import date
 project = "ENPM663 Spring 2027"
 author = "Z. Kootbally"
 copyright = f"{date.today().year}, {author}"
-release = "v0.4.28"
+release = "v0.4.30"
 
 extensions = [
     "myst_parser",
@@ -52,7 +52,13 @@ templates_path = ["_templates"]
 #      claude-spring2027/ENPM663/rtd/glossary_build.py (LINK_TAGS).
 # The source files stay on disk.
 # ---------------------------------------------------------------------------
-HIDDEN_LECTURES = []
+# Since 2026-12-20 (v0.4.30) no lecture is published as documentation pages:
+# each lecture is offered as an animated slide deck, linked from
+# lectures/index.rst (the decks are in _static/decks). Lecture 1's deck is
+# out. All thirteen folders are therefore hidden, and their pages stay on
+# disk. The glossary shows only what is published (PUBLISHED_LECTURES in
+# claude-spring2027/ENPM663/rtd/glossary_build.py).
+HIDDEN_LECTURES = list(range(1, 14))
 
 exclude_patterns = [f"lectures/lecture{n}/**" for n in HIDDEN_LECTURES]
 

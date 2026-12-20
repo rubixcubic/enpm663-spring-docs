@@ -51,7 +51,7 @@ The lecture ends with what a final demo test plan contains.
 .. important::
 
    **Group project.** GP4 is due this Friday, April 23, at 11:59 pm: submit
-   it on ELMS-Canvas with the repository link. After the deadline, fill in the GP4 peer-review form.
+   it on ELMS-Canvas with the repository link. After the deadline, fill in the GP4 :doc:`peer review form </assignments/peer_review>` on the course site.
    There is no quiz today. Use this lecture's rules for the GP4 comparison
    with GP3 and for the final demo test plan.
 

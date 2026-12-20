@@ -777,13 +777,13 @@ Some providers can hold the output to a schema while it is generated. This is
 
 .. _l8-tool-calling:
 
-Tool Calling and MCP
---------------------
+Tool Calling
+------------
 
-This section says what a tool is and how to design tools for the factory,
-then introduces the Model Context Protocol (MCP): hosts, clients and servers.
-A demonstration serves ten tools (7 skills and 3 readings) from an MCP server, and a client
-lists them and calls three against ARIAC.
+This section shows how a validated schema becomes a tool the model can call,
+and how to design tools for the factory. L2 introduced tool calling and
+taught MCP, so this section keeps the Gemini API's fields and the tool
+design, and links back to MCP.
 
 .. _l8-what-a-tool-is:
 
@@ -793,9 +793,12 @@ What a Tool Is
 .. admonition:: Definition: tool and tool call
    :class: note
 
-   1. A **tool** is a **name**, a **description** and an **input schema**. In
-      the Gemini API it is a **function declaration** with ``name``,
-      ``description`` and ``parameters``.
+   L2 introduced tool calling: a tool has a name, a description and typed
+   parameters, the model returns a call, and your program runs it. These are
+   the field names in the Gemini API, which the demonstrations use.
+
+   1. A tool is a **function declaration** with ``name``, ``description`` and
+      ``parameters``.
    2. The model returns a **tool call**: a ``function_call`` part with an
       ``id``, a ``name`` and ``args``, the arguments as JSON.
    3. The orchestrator runs the call and sends the result back as a function
@@ -807,9 +810,6 @@ of the function." ``parameters``: "Describes the parameters to this
 function."
 (`Gemini API reference, generateContent <https://ai.google.dev/api/generate-content>`_)
 
-- The name, the description and the schema are all the model knows about a
-  tool. So the description states what the tool does, its preconditions and
-  its failure results.
 - The Gemini guide says to name functions "without spaces, periods, or
   dashes"
   (`function calling guide <https://ai.google.dev/gemini-api/docs/generate-content/function-calling>`_).
@@ -837,133 +837,21 @@ The result codes of ``SkillResult.msg``: ``SUCCESS``, ``PLANNING_FAILED``,
 ``EXECUTION_FAILED``, ``GRASP_FAILED``, ``PRECONDITION_FAILED``,
 ``PLACE_NOT_FOUND``, ``ZONE_BUSY_TIMEOUT`` and ``CANCELED``.
 
-MCP: Hosts, Clients and Servers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+MCP: What You Saw in L2
+~~~~~~~~~~~~~~~~~~~~~~~
 
-.. admonition:: Definition: Model Context Protocol (MCP)
-   :class: note
+You saw MCP in L2, where a server offered the ten tools of this lecture's
+demonstrations to a client. The server and client code is in
+``lecture2/code``. This is what carries into the GP4 agent.
 
-   The **Model Context Protocol (MCP)** is an open protocol between agent
-   applications and the servers that provide tools.
-
-.. figure:: /_static/images/l8/mcp_client_server.svg
-   :alt: A dashed blue frame, tag 1, holds an orange LLM block, a blue Orchestrator block and, below them, a blue MCP client block, tag 2. Arrows labeled tools/list and tools/call go right from the client to an MCP server frame, tag 3, and an arrow labeled results comes back. The server holds three blocks: 10 tools: robot1_..., robot2_..., read_...; Resources; and Prompts. An arrow goes from the tools block to a green block, tag 4, labeled Skill actions, ARIAC topics.
-   :width: 90%
-   :align: center
-
-   An MCP host, client and server, and the skill actions and ARIAC topics
-   behind the tools.
-
-The tags, with the definitions quoted from the
-`MCP architecture overview <https://modelcontextprotocol.io/docs/learn/architecture>`_
-(spec version 2026-07-28):
-
-1. **MCP host:** "The AI application that coordinates and manages one or
-   multiple MCP clients".
-2. **MCP client:** keeps a connection to one server.
-3. **MCP server:** "A program that provides context to MCP clients".
-4. The skill actions and ARIAC topics behind the tools.
-
-What a Server Offers, and How a Client Asks
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Three core primitives a server can expose:
-
-- **Tools:** "Executable functions that AI applications can invoke to perform
-  actions".
-- **Resources:** "Data sources that provide contextual information to AI
-  applications".
-- **Prompts:** "Reusable templates that help structure interactions with
-  language models".
-
-Messages:
-
-- MCP messages are **JSON-RPC 2.0** messages (a standard format for a request
-  and its response in JSON). A client finds the tools with ``tools/list`` and
-  runs one with ``tools/call``.
-- Two transports: **stdio**, for a local server started as a process, and
-  **Streamable HTTP**, for a remote one.
-- Write the robot tools once as an MCP server, and any agent framework with
-  an MCP client can use them.
-
-Demonstration: A Server for the Skill Tools
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: code/skills_mcp_server.py
-   :language: python
-   :lines: 10-21
-   :caption: lecture8/code/skills_mcp_server.py (excerpt)
-
-- The loop serves each of the ten L8 tools: the name and the description
-  from ``DECLARATIONS``, the function from ``SkillTools``. MCP writes each
-  input schema from the function's type hints.
-- The server uses the Python ``mcp`` package 2.3.0, in the lecture's virtual
-  environment. ``MCPServer`` is the class that 1.x tutorials call
-  ``FastMCP``. In 2.3.0, ``mcp/server/fastmcp.py`` holds only a message:
-  its docstring says "``FastMCP`` is now
-  ``mcp.server.mcpserver.MCPServer``", and importing it raises
-  ``ModuleNotFoundError``.
-
-Demonstration: A Client That Calls Three Tools
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: code/skills_mcp_client.py
-   :language: python
-   :lines: 25-34
-   :caption: lecture8/code/skills_mcp_client.py (excerpt)
-
-- ``client`` is connected to ``skills_mcp_server.py``, which the client
-  started as a process; they talk over stdio. Before this loop, the client
-  lists the tools: each one's name, and one line per argument.
-- ``CALLS`` holds three calls. No LLM is involved: the client makes the calls
-  a model would ask for.
-
-Output: The Tool List
-~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: outputs/listings/mcp_tools.txt
-   :language: text
-
-The MCP client against ARIAC, recorded once, on 2026-10-17. No model runs.
-
-Output: Three Calls
-~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: outputs/listings/mcp_calls.txt
-   :language: text
-
-The same recording as the tool list.
-
-Reading the Tool List and the Calls
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-1. The server lists the ten L8 tools. A tool with arguments shows one line
-   per argument.
-2. MCP wrote each schema from the type hints: ``Literal[1, 2]`` became an
-   integer ``enum``. The Gemini declarations use ``minimum`` and ``maximum``
-   instead, because Gemini's ``parameters`` schema allows ``enum`` for strings
-   only.
-3. ``read_testers`` returns both testers: 0.024 V and −0.005 V, both
-   ``OPERATIONAL``. Both are below 0.5 V, so both are empty.
-4. ``robot2_move_home`` ran and parked robot 2: ``SUCCESS``, holding
-   ``NOTHING``. The tool ran, so ``is_error`` is ``False``.
-5. AGV 4 fails the server's own argument check ("Input should be 1, 2 or
-   3"), so the tool never ran and ``is_error`` is ``True``.
-
-Raw ROS Access, and the GP4 Choice
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-`ros-mcp-server <https://github.com/robotmcp/ros-mcp-server>`_ connects to a
-robot through rosbridge. It lets an LLM publish and subscribe to topics, call
-services and actions, and set parameters.
-
-For GP4:
-
-- Task-level tools behind the executor's guards are safer than raw publish
-  access to ROS topics.
-- Each team chooses whether to use MCP. The tool schemas are the same either
-  way; MCP changes only how the orchestrator lists the tools and sends the
-  calls (``tools/list``, ``tools/call``).
+- An MCP server lists its tools with ``tools/list`` and runs one with
+  ``tools/call``. The tool schemas are the same with or without MCP.
+- This lecture's orchestrator keeps its own tool list and calls the
+  functions itself. An MCP client would change only how it lists the tools
+  and sends the calls.
+- Each team chooses whether to use MCP in GP4. Task-level tools behind the
+  executor's guards are safer than raw publish access to ROS topics.
+  The :ref:`MCP part of L2 <l2-tool-calling-mcp>` has the details.
 
 
 .. _l8-context-cost-latency:

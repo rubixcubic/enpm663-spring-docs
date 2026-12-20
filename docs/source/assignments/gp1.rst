@@ -12,7 +12,7 @@ GP1: Behavior Tree for One Kit
       * - **Duration**
         - 3 weeks (Week 2 to Week 5), posted 02/03, due 02/24
       * - **Weight**
-        - 10% of the course grade
+        - 12.5% of the course grade, 60% team grade and 40% peer review score
       * - **Lectures**
         - L1 to L4
       * - **Team Size**
@@ -390,8 +390,8 @@ Submission Checklist
    - [ ] Every composite in the code appears in the write-up's diagram,
          with a reason for its type.
    - [ ] Every team member signed the honor pledge.
-   - [ ] Each member fills in the peer-review form after the deadline (see
-         :ref:`peer-evaluation`).
+   - [ ] Each member fills in the :doc:`peer review form <peer_review>` within
+         48 hours of the deadline (see :ref:`peer-evaluation`).
 
 
 Grading Rubric (Draft)
@@ -401,7 +401,9 @@ Grading Rubric (Draft)
    :class: note
 
    This rubric is a draft. It may change before GP1 is posted. The total is
-   100 points, scaled to 10% of the course grade.
+   100 points. They are the team project grade, which is 60% of this
+   project's grade; the peer review score is the other 40%. The project grade
+   is 12.5% of the course grade.
 
 .. list-table::
    :widths: 26 10 64

@@ -11,20 +11,25 @@ build up the classical stack (architectures, knowledge representation,
 behavior trees, perception, PDDL planning), replace the planner with an LLM
 agent grounded by a VLM, and finish with motion, recovery, evaluation and the
 physical AI frontier. Lectures are exposition: there are no in-class
-exercises. Lecture materials are available on Canvas and on this site.
+exercises.
+
+Each lecture is an **animated slide deck** that opens in your web browser.
+A deck is posted here when its lecture is given, and it is the lecture's
+material: this site has no separate lecture notes.
 
 .. tip::
 
    Each group project builds on the previous one, and the final demo
-   integrates all four. Read a lecture's page again when you start the
+   integrates all four. Open a lecture's deck again when you start the
    group project that uses it.
 
 
 Schedule
 --------
 
-Each lecture's page holds its notes, its code, take-home exercises and a
-self-check quiz. Dates are in the :ref:`course schedule <course-schedule>`.
+A lecture with a link has its deck posted. Dates are in the
+:ref:`course schedule <course-schedule>`. In a deck, the arrow keys move
+between slides, and the H key lists the other keys.
 
 .. list-table::
    :widths: 8 40 52
@@ -34,76 +39,58 @@ self-check quiz. Dates are in the :ref:`course schedule <course-schedule>`.
    * - Lecture
      - Topic
      - Key Concepts
-   * - :doc:`L1 <lecture1/l1_index>`
+   * - `L1 <../_static/decks/L1_interactive.html>`__
      - Course Overview and ROS 2 Refresher
      - Physical AI and agents, the ARIAC 2025 EV battery factory and how
        ARIAC scores a run, QoS, executors, actions, TF2, diagnostic quiz
-   * - :doc:`L2 <lecture2/l2_index>`
+   * - L2
      - System Architectures for Agentic Robotics
-     - Reactive, behavior-based and three-layer architectures; which layer runs
-       an LLM agent and which runs a VLM; the course skills package; end-to-end VLA
-       models; multi-robot coordination
-   * - :doc:`L3 <lecture3/l3_index>`
+     - Agentic physical AI in depth; tool calling and MCP; reactive,
+       behavior-based and three-layer architectures; which layer runs an LLM
+       agent and which runs a VLM; the course skills package; end-to-end VLA
+       models
+   * - L3
      - Knowledge Representation for Agentic Robotics
      - Frames, ontologies; a world model per layer and status that moves up
        (from 4D/RCS); one kit state in three views for a PDDL planner, an LLM agent and an executor
-   * - :doc:`L4 <lecture4/l4_index>`
+   * - L4
      - Behavior Trees for Task Execution
      - Sequence, selector, parallel, decorators; ticks and status;
        blackboards; ``py_trees_ros``
-   * - :doc:`L5 <lecture5/l5_index>`
+   * - L5
      - Sensing and Perception for Robotic Systems
      - Sensor choice and budget, lidar point clouds and defect detection,
        TF2 in a perception pipeline, inspection reports, precision and recall
-   * - :doc:`L6 <lecture6/l6_index>`
+   * - L6
      - Task-Level Planning with PDDL
      - Domains and problems, Fast Downward through the Unified Planning
        Framework, plan validity, the limits of PDDL (numbers)
-   * - :doc:`L7 <lecture7/l7_index>`
+   * - L7
      - Plan Execution Patterns with Behavior Trees
      - Plan-to-BT factory, retry and timeout, replanning triggers,
        ``BehaviorTree.CPP``
-   * - :doc:`L8 <lecture8/l8_index>`
+   * - L8
      - LLM Agents I: Agent Loops, Tool Use, and Structured Output
      - The orchestrator loop, plan-and-execute and ReAct, JSON schemas and
-       validation, tool calling, MCP, context and cost
-   * - :doc:`L9 <lecture9/l9_index>`
+       validation, tool calling, context and cost
+   * - L9
      - LLM Agents II: VLM Grounding and Agentic Replanning
      - VLM scene descriptions, embodied-reasoning models, closed-loop
        replanning, when PDDL is the better tool
-   * - :doc:`L10 <lecture10/l10_index>`
+   * - L10
      - Frames, Transforms, and Motion Planning
      - TF2 in depth, the pinhole camera model, MoveIt 2, sampling-based
        planners, parameterized grasps, inside the course skills package
-   * - :doc:`L11 <lecture11/l11_index>`
+   * - L11
      - Recovery, Robustness, and Failure Handling for Agentic Systems
      - Failure taxonomy, BT recovery structures, LLM and VLM output checks,
        the ARIAC 2025 challenges
-   * - :doc:`L12 <lecture12/l12_index>`
+   * - L12
      - Evaluation and Measurement Science for Agentic Systems
      - Plan, perception and execution metrics; controlled comparisons;
        the ARIAC 2025 scoring formula
-   * - :doc:`L13 <lecture13/l13_index>`
+   * - L13
      - The Physical AI Frontier: VLAs, Robot Foundation Models, and World
        Models
      - VLA models, two-system designs, world models and simulation, cost of
        learned policies, agentic manufacturing in industry
-
-.. toctree::
-   :hidden:
-   :maxdepth: 3
-   :titlesonly:
-
-   lecture1/l1_index
-   lecture2/l2_index
-   lecture3/l3_index
-   lecture4/l4_index
-   lecture5/l5_index
-   lecture6/l6_index
-   lecture7/l7_index
-   lecture8/l8_index
-   lecture9/l9_index
-   lecture10/l10_index
-   lecture11/l11_index
-   lecture12/l12_index
-   lecture13/l13_index

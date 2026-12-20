@@ -4,7 +4,122 @@ References
 
 These are the sources the L2 slides cite or take their facts from, in the
 order of the slides, grouped by section. Every link was checked on
-2026-10-12.
+2026-10-12, and the four required readings on 2026-12-14. The MCP links
+were checked on 2026-10-12, when they were on the L8 page.
+
+.. dropdown:: Required Reading (After Class)
+   :class-container: sd-border-secondary
+   :open:
+
+   Read these four after the lecture. Each card says why it is assigned.
+
+   .. grid:: 1 1 2 2
+      :gutter: 2
+
+      .. grid-item-card:: The three-layer architecture
+         :link: https://flownet.com/gat/papers/tla.pdf
+         :class-card: sd-border-secondary
+
+         **E. Gat (1998)**
+
+         *On three-layer architectures.* In D. Kortenkamp, R. P. Bonasso and
+         R. Murphy (eds.), Artificial Intelligence and Mobile Robots, AAAI
+         Press and MIT Press.
+
+         Why: it describes the three-layer architecture that the course
+         stack follows, with a controller, a sequencer and a deliberator.
+         The link is the author's own copy, free to read.
+
+      .. grid-item-card:: Subsumption
+         :link: https://doi.org/10.1109/JRA.1986.1087032
+         :class-card: sd-border-secondary
+
+         **R. A. Brooks (1986)**
+
+         *A robust layered control system for a mobile robot.* IEEE Journal
+         of Robotics and Automation, vol. 2, no. 1, pp. 14 to 23.
+
+         Why: it defines subsumption, one of the four classical
+         architectures of L2. Layers of simple modules run side by side, and
+         a higher layer takes over the role of a lower one by suppressing
+         its outputs. The DOI opens the IEEE page; a free copy is on the
+         MIT repository (AI Memo 864, 1985, the earlier version).
+
+      .. grid-item-card:: Workflows and agents
+         :link: https://www.anthropic.com/engineering/building-effective-agents
+         :class-card: sd-border-secondary
+
+         **E. Schluntz and B. Zhang, Anthropic (2024)**
+
+         *Building effective agents.* Essay on anthropic.com, December 19,
+         2024. Free to read.
+
+         Why: it separates the two kinds of LLM system in plain terms.
+         Workflows are orchestrated through predefined code paths. Agents
+         are systems where the LLM dynamically directs its own process and
+         tool use.
+
+      .. grid-item-card:: A language model that chooses robot skills
+         :link: https://arxiv.org/abs/2204.01691
+         :class-card: sd-border-secondary
+
+         **M. Ahn et al. (2022)**
+
+         *Do As I Can, Not As I Say: Grounding Language in Robotic
+         Affordances* (SayCan). arXiv:2204.01691, April 2022. Also in the
+         Proceedings of the 6th Conference on Robot Learning, PMLR vol. 205,
+         pp. 287 to 318 (2023).
+
+         Why: a language model proposes the next step, and the value
+         function of each pretrained skill says whether the robot can do it
+         now. It is the closest paper to what your teams build. Free copy on
+         arXiv and PMLR.
+
+
+.. dropdown:: Tool Calling and MCP
+   :class-container: sd-border-secondary
+   :open:
+
+   The Gemini API sources for the tool declaration and the tool call are on the
+   :doc:`L8 references page </lectures/lecture8/l8_references>`. These are the
+   MCP sources, moved here from L8 on 2026-12-14.
+
+   .. grid:: 1 1 2 2
+      :gutter: 2
+
+      .. grid-item-card:: MCP architecture
+         :link: https://modelcontextprotocol.io/docs/learn/architecture
+         :class-card: sd-border-secondary
+
+         **Model Context Protocol: Architecture overview**
+
+         Spec version 2026-07-28. The definitions of host, client and
+         server, the three primitives (tools, resources, prompts),
+         JSON-RPC 2.0, ``tools/list`` and ``tools/call``, and the stdio and
+         Streamable HTTP transports.
+
+      .. grid-item-card:: MCP Python SDK
+         :link: https://github.com/modelcontextprotocol/python-sdk
+         :class-card: sd-border-secondary
+
+         **Model Context Protocol, Python SDK** (``mcp``)
+
+         The package the MCP demonstration uses, version 2.3.0
+         (`PyPI <https://pypi.org/project/mcp/2.3.0/>`_, released
+         2026-10-02, Python 3.10 or newer). Its
+         `v2 migration guide <https://py.sdk.modelcontextprotocol.io/v2/migration/>`_
+         covers the rename of ``FastMCP`` to ``MCPServer``, which
+         ``mcp/server/fastmcp.py`` in 2.3.0 also names.
+
+      .. grid-item-card:: ros-mcp-server
+         :link: https://github.com/robotmcp/ros-mcp-server
+         :class-card: sd-border-secondary
+
+         **robotmcp, ros-mcp-server**
+
+         An MCP server that connects an LLM to a robot through rosbridge, to
+         "publish & subscribe to topics, call services & actions, set
+         parameters". The example of raw ROS access on the How the Course Uses MCP slide.
 
 
 .. dropdown:: Classical Robot Architectures

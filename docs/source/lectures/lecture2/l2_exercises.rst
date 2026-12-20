@@ -11,19 +11,24 @@ Exercises
    work, which is the five in-class quizzes, the four group projects and
    the final demo listed in the :doc:`syllabus </syllabus/index>`.
 
-Six take-home exercises on the L2 toy factory. Exercise 1 is paper and
-arithmetic on the class run. Exercises 2 and 3 change an option on the
-command line. Exercises 4 and 5 change one line of the script. Exercise 6
-follows one failure through the layers. In every exercise that runs the
-script, **write your prediction down first**, then run the script and compare.
+Five take-home exercises on the L2 toy factory and on MCP. Exercise 1 is paper and
+arithmetic on the class run. Exercise 2 changes an option on the command
+line. Exercise 3 changes one line of the script. Exercise 4 follows one
+failure through the layers. Exercise 5 writes and serves one MCP tool. In
+every exercise that runs a script, **write your prediction down first**, then
+run the script and compare.
 
 .. note::
 
    The script is on the :doc:`code page <l2_code>`. Work on a copy of
    ``toy_factory.py``, so the original still gives the outputs in the notes.
-   The runs are exact: every number below was measured with Python 3.12.3 on
-   2026-10-12, and the same command gives the same output on your machine.
-   Exercises 4 and 5 show each change as the old line and the new line.
+   Exercises 1 to 4 run offline. The runs are exact: every number in them was
+   measured with Python 3.12.3 on 2026-10-12, and the same command gives the
+   same output on your machine. Exercise 3 shows its change as the old line
+   and the new line. Exercise 5 runs with ``mcp`` 2.3.0 from the lecture's
+   virtual environment and needs no ARIAC. Its outputs were made on
+   2026-10-17, with scripted calls and no model, so your outputs should
+   match them exactly.
 
 
 .. dropdown:: Exercise 1. Finish the Planner's Kit
@@ -139,109 +144,7 @@ script, **write your prediction down first**, then run the script and compare.
       lost them because it read the malfunctioning tester's −1 V as a voltage.
 
 
-.. dropdown:: Exercise 2. Move the Malfunction to Tester 2
-   :icon: number
-   :class-container: sd-border-primary
-   :class-title: sd-font-weight-bold
-
-   **Goal**
-
-   Predict how a fixed plan behaves when the other tester malfunctions, then
-   check whether one good run means the architecture works.
-
-   .. raw:: html
-
-      <hr>
-
-   **Part A. Predict the plan only trace**
-
-   You will run ``python3 toy_factory.py --arch "plan only" --tester 2``.
-   Tester 2 now malfunctions from 20 s to 65 s, and tester 1 works all the
-   time. Use the step times on the :doc:`code page <l2_code>` (pick 4 s,
-   place 3 s, 10 readings 1 s, tray 6 s, bin 4 s) and the class trace
-   ``outputs/plan_only.txt``.
-
-   1. The plan still sends cells to testers 1, 2, 1, 2, and so on. At what
-      time is each of the first five tests logged, and which tests fall
-      inside 20 s to 65 s at tester 2?
-   2. Which cells go to the bin as a result?
-   3. The grasp failures come from their own random number generator, one
-      draw per pick. Which picks fail, and where do the two ``no cell`` lines
-      appear?
-   4. Which four cells end on AGV 1? Using their true voltages from
-      ``outputs/summary.txt``, is the kit accepted?
-
-   .. raw:: html
-
-      <hr>
-
-   **Part B. Run it**
-
-   5. Run the command and compare with your prediction.
-   6. Then run ``python3 toy_factory.py --sweep 1000 --tester 2`` and
-      compare the plan only row with ``outputs/sweep.txt``. Does plan only
-      work when tester 2 malfunctions?
-
-   .. dropdown:: Solution
-      :color: success
-
-      **Question 1.** Each test logs after a pick (4 s), a place (3 s) and
-      10 readings (1 s): 8 s after the step starts.
-
-      1. Cell 1 at tester 1: 0 + 8 = 8.0 s. Tray: 8 + 6 = 14 s.
-      2. Cell 2 at tester 2: 14 + 8 = 22.0 s. Its readings run from 21 s to
-         22 s: inside the malfunction.
-      3. Cell 2 reads −1.00 V and goes to the bin: 22 + 4 = 26 s.
-      4. Cell 3 at tester 1: 26 + 8 = 34.0 s. Tray: 34 + 6 = 40 s.
-      5. Cell 4 at tester 2: 40 + 8 = 48.0 s, inside the malfunction. Bin:
-         48 + 4 = 52 s.
-      6. Cell 5 at tester 1: 52 + 8 = 60.0 s. Tray: 60 + 6 = 66 s.
-
-      **Question 2.** Cells 2 and 4. Both are good cells (3.74 V and 3.52 V).
-
-      **Question 3.** The grasp generator gives one number per pick, in the
-      same order whatever the testers do, so the picks fail as in class: the
-      6th and 7th picks fail and the 8th succeeds. So the ``no cell`` lines come at
-      66 + 8 = 74.0 s (tester 2, which works again after 65 s) and, after a
-      4 s move to the bin, at 78 + 8 = 86.0 s (tester 1). The 8th pick brings
-      cell 6 to tester 2, logged at 90 + 8 = 98.0 s.
-
-      **Question 4.** Cells 1, 3, 5 and 6:
-      3.73 + 3.61 + 3.49 + 3.60 = 14.43 V, inside 14.25 V to 14.55 V. The kit
-      is accepted, and it ships at 98 + 6 + 10 = 114 s.
-
-      **Question 5.** The run gives:
-
-      .. code-block:: text
-
-            8.0 s  cell 1: tester 1 reads  3.72 V -> AGV 1
-           22.0 s  cell 2: tester 2 reads -1.00 V -> bin
-           34.0 s  cell 3: tester 1 reads  3.59 V -> AGV 1
-           48.0 s  cell 4: tester 2 reads -1.00 V -> bin
-           60.0 s  cell 5: tester 1 reads  3.48 V -> AGV 1
-           74.0 s  no cell: tester 2 reads -0.03 V -> bin
-           86.0 s  no cell: tester 1 reads -0.02 V -> bin
-           98.0 s  cell 6: tester 2 reads  3.57 V -> AGV 1
-          114.0 s  kit accepted: total 14.43 V
-
-      **Question 6.** The sweep gives:
-
-      .. code-block:: text
-
-         seeds 1 to 1000, malfunction on
-                       accepted    total bad cell    short  stopped  binned
-         plan only          582      387       12       19        0    1554
-         react only         609      346       45        0        0     177
-         three layers       919        4        6        0       71      42
-
-      Plan only accepts 582 kits, against 600 with tester 1. The difference
-      is 18 kits, close to one chance-wander (15 kits in 1000, from the
-      lecture), so it is not a clear change. It still recycles 1554 good cells. Seed 1
-      was a lucky run: plan only did not choose cells 1, 3, 5 and 6, it got
-      them. One run is one sample.
-
-
-.. dropdown:: Exercise 3. No Retries
+.. dropdown:: Exercise 2. No Retries
    :icon: number
    :class-container: sd-border-primary
    :class-title: sd-font-weight-bold
@@ -267,24 +170,11 @@ script, **write your prediction down first**, then run the script and compare.
 
       <hr>
 
-   **Part B. The sweep**
+   **Part B. Where the retry lives**
 
-   3. You will run ``python3 toy_factory.py --sweep 1000 --retries 0``.
-      Which rows of the table can change? Which cannot, and why?
-   4. A kit needs at least four successful picks. Each pick succeeds with
-      probability 0.8. With no retries, what is the most kits the three
-      layers can accept, out of 1000?
-   5. Run the sweep and compare.
-
-   .. raw:: html
-
-      <hr>
-
-   **Part C. Where the retry lives**
-
-   6. With the default ``--retries 2``, what is the chance that one pick
+   3. With the default ``--retries 2``, what is the chance that one pick
       fails on all three attempts?
-   7. The pick skill, ``pick_from_conveyor``, never retries. It returns
+   4. The pick skill, ``pick_from_conveyor``, never retries. It returns
       ``GRASP_FAILED`` and the executive decides. Give two reasons the
       course skills package works the same way.
 
@@ -306,32 +196,9 @@ script, **write your prediction down first**, then run the script and compare.
       The executive reports the failure up, and the run stops cleanly with no
       kit.
 
-      **Question 3.** Only the three layers row can change. ``--retries`` is
-      read only by the three-layer executive; plan only and react only do not
-      use it.
+      **Question 3.** 0.2 × 0.2 × 0.2 = 0.008 per pick, or 8 picks in 1000.
 
-      **Question 4.** All four picks must succeed: 0.8 × 0.8 × 0.8 × 0.8 =
-      0.8\ :sup:`4` = 0.4096. So at most about 410 kits in 1000. Fewer in
-      practice, because a run that sets cells aside needs more than four
-      picks, and each extra pick is another chance to stop.
-
-      **Question 5.**
-
-      .. code-block:: text
-
-         seeds 1 to 1000, malfunction on
-                       accepted    total bad cell    short  stopped  binned
-         plan only          600      371       11       18        0    1570
-         react only         612      343       45        0        0     177
-         three layers       283        2        1        0      714      22
-
-      Plan only and react only are the same as in ``outputs/sweep.txt``. The
-      three layers accept 283 kits, below the 410 bound, and stop cleanly in
-      714 runs (against 919 and 70 with two retries).
-
-      **Question 6.** 0.2 × 0.2 × 0.2 = 0.008 per pick, or 8 picks in 1000.
-
-      **Question 7.**
+      **Question 4.**
 
       1. The executive knows the context and the skill does not: how many
          tries the step is worth, whether to try another cell, whether to
@@ -343,126 +210,15 @@ script, **write your prediction down first**, then run the script and compare.
          (L7, L11).
 
 
-.. dropdown:: Exercise 4. Give Plan Only a Status Check
+.. dropdown:: Exercise 3. The Planner's Margin
    :icon: number
    :class-container: sd-border-primary
    :class-title: sd-font-weight-bold
 
    **Goal**
 
-   Add one executive behavior to the fixed plan, and see what it fixes and
-   what it does not.
-
-   .. raw:: html
-
-      <hr>
-
-   **The change**
-
-   In ``plan_only``, replace the line that ignores the status:
-
-   .. code-block:: python
-
-      # old
-              v, _ = average(f, n)         # status not checked
-              sort_cell(f, n, v)
-
-      # new
-              v, s = average(f, n)
-              if s == MALFUNCTIONING:      # new rule: check the status
-                  f.tester_to_tester(n, 3 - n)
-                  n = 3 - n
-                  v, s = average(f, n)
-              sort_cell(f, n, v)
-
-   The plan now does what the three-layer executive does at a malfunction:
-   it moves the cell to the other tester and reads again. It still has no
-   planner.
-
-   .. raw:: html
-
-      <hr>
-
-   **Part A. Predict seed 1**
-
-   1. Run ``python3 toy_factory.py --arch "plan only"`` in your head. What
-      happens to cell 3? (The move is not logged: only ``sort_cell`` writes a
-      line.)
-   2. Which four cells end on AGV 1, and is the kit accepted? At what time
-      does the run end?
-
-   .. raw:: html
-
-      <hr>
-
-   **Part B. Predict the sweep**
-
-   3. Before running ``python3 toy_factory.py --sweep 1000``, predict the
-      plan only row: about how many in-range cells are recycled now, and about
-      how many kits are accepted? Use ``outputs/sweep.txt`` and
-      ``outputs/sweep_off.txt``.
-   4. Run both commands and compare.
-   5. Which layer did you add to plan only, and what does the result say
-      about the missing one?
-
-   .. dropdown:: Solution
-      :color: success
-
-      **Question 1.** Cell 3 reaches tester 1 during the malfunction, as in
-      class. Its 10 readings end at 36.0 s with ``MALFUNCTIONING``. The new
-      rule moves it to tester 2 (4 s) and reads again (1 s), so it is logged
-      at 36 + 4 + 1 = 41.0 s at tester 2, at 3.60 V, the same reading the
-      three-layer run got.
-
-      **Question 2.** Cell 3 is no longer recycled, and the next pick
-      succeeds, so cells 1, 2, 3 and 4 fill the tray. Their true total is
-      3.73 + 3.74 + 3.61 + 3.52 = 14.60 V: **rejected**, the same kit as react
-      only. Timing: cell 3 to the tray ends at 41 + 6 = 47 s; cell 4 is logged
-      at 47 + 8 = 55.0 s (tester 2); tray and ship take 55 + 6 + 10 = 71 s.
-
-      .. code-block:: text
-
-            8.0 s  cell 1: tester 1 reads  3.72 V -> AGV 1
-           22.0 s  cell 2: tester 2 reads  3.72 V -> AGV 1
-           41.0 s  cell 3: tester 2 reads  3.60 V -> AGV 1
-           55.0 s  cell 4: tester 2 reads  3.49 V -> AGV 1
-           71.0 s  kit rejected: total 14.60 V is outside 14.25 to 14.55 V
-
-      **Question 3.** The recycled count should drop from 1570 to near the 28
-      of the no-malfunction sweep, because the status check removes the −1 V
-      readings. The accepted count should stay near 600 to 613, because still
-      nobody chooses the cells.
-
-      **Question 4.**
-
-      .. code-block:: text
-
-         seeds 1 to 1000, malfunction on
-                       accepted    total bad cell    short  stopped  binned
-         plan only          615      371       13        1        0      30
-         react only         612      343       45        0        0     177
-         three layers       919        4        7        0       70      43
-
-      Recycled cells: 30. Accepted: 615, 15 more than 600, which is about one
-      chance-wander (15 kits in 1000): no clear change. The other two rows
-      are unchanged, because the change touched only ``plan_only``.
-
-      **Question 5.** You added an executive behavior: the failure is seen
-      and handled where it is seen. It stops the loss of good cells. It does
-      not choose a kit: the kit is still whatever four cells come first, so
-      about 4 kits in 10 are rejected. Choosing the cells is the
-      deliberative layer's job.
-
-
-.. dropdown:: Exercise 5. The Planner's Margin
-   :icon: number
-   :class-container: sd-border-primary
-   :class-title: sd-font-weight-bold
-
-   **Goal**
-
-   Find out why the three layers shipped a bad kit on one seed, try a larger
-   safety margin, and measure what it costs.
+   Find out why the three layers shipped a bad kit on one seed, and try a
+   larger safety margin.
 
    .. raw:: html
 
@@ -500,16 +256,6 @@ script, **write your prediction down first**, then run the script and compare.
       0.01 V below.
    6. Predict cell 2's destination for seed 27. Then run both seeds.
 
-   .. raw:: html
-
-      <hr>
-
-   **Part C. What the margin costs**
-
-   7. Predict how the three layers row of ``--sweep 1000`` changes: the
-      ``total`` column, and the ``stopped`` column. Then run it.
-   8. Is ``MARGIN = 0.10`` better than 0.05?
-
    .. dropdown:: Solution
       :color: success
 
@@ -538,7 +284,7 @@ script, **write your prediction down first**, then run the script and compare.
       **Question 3.** Cell 2: it read 3.53 V and is really 3.48 V, 0.05 V
       high. That is about three times 0.016 V. For a normal spread, about 3
       averages in 1000 land that far from the truth (0.27% beyond three
-      standard deviations), and a sweep tests thousands of cells, so some
+      standard deviations), and many runs test thousands of cells in all, so some
       runs meet one. The other three readings are within 0.01 V.
 
       **Question 4.** ``room`` = 0.15 − 0.10 + 0.05 × (4 − k):
@@ -585,31 +331,8 @@ script, **write your prediction down first**, then run the script and compare.
       14.38 V. Cell 8 goes to AGV 3 because AGV 2 already holds four spares
       (cells 2, 5, 6 and 7).
 
-      **Question 7.** A smaller room means fewer kits near the edge, so the
-      ``total`` column should fall. It also means more cells set aside, so
-      more runs use up all 10 cells: ``stopped`` should rise.
 
-      .. code-block:: text
-
-         seeds 1 to 1000, malfunction on
-                       accepted    total bad cell    short  stopped  binned
-         plan only          600      371       11       18        0    1570
-         react only         612      343       45        0        0     177
-         three layers       824        0        3        0      173      46
-
-      ``total`` fell from 4 to 0 and ``bad cell`` from 7 to 3. ``stopped``
-      rose from 70 to 173. An instrumented count split the 173 into 124 runs
-      where the cells ran out (34 before) and 49 where a grasp failed three
-      times (36 before; longer runs make more picks).
-
-      **Question 8.** No, not for this toy: the three layers accept 824 kits
-      instead of 919. The margin removed (4 − 0) + (7 − 3) = 8 rejected kits
-      but added 173 − 70 = 103 clean stops, and 103 − 8 = 95 = 919 − 824. A margin trades one failure for another; the
-      right value depends on how many cells you have and on what each kind of
-      failure costs. L12 covers how ARIAC scores such tradeoffs.
-
-
-.. dropdown:: Exercise 6. One Failure, Layer by Layer
+.. dropdown:: Exercise 4. One Failure, Layer by Layer
    :icon: number
    :class-container: sd-border-primary
    :class-title: sd-font-weight-bold
@@ -719,3 +442,148 @@ script, **write your prediction down first**, then run the script and compare.
       action result. It never retries the task itself. Your behavior tree,
       the executive, reads the result and decides: retry, try something else,
       or stop cleanly.
+
+
+.. dropdown:: Exercise 5. Serve a Kit Tool Through MCP
+   :icon: number
+   :class-container: sd-border-primary
+   :class-title: sd-font-weight-bold
+
+   **Goal**
+
+   The L8 lecture says the orchestrator should do the voltage sums, and that "a
+   tool that computes the window is the other option". Write that tool, serve
+   it through MCP the way ``lecture2/code/skills_mcp_server.py`` serves the skill tools,
+   then list it and call it from a client.
+
+   The skill tools need ARIAC, so this server holds only the new tool. Run it
+   with the ``mcp`` package 2.3.0, for example from the lecture's virtual
+   environment, ``/opt/enpm663_lecture_venv``, in the course container.
+
+   .. raw:: html
+
+      <hr>
+
+   **Part A. The tool**
+
+   1. Write ``kit_mcp_server.py``. Define ``kit_window(voltages)``: it takes a
+      list of exactly three floats, and returns the kit total and the range
+      the fourth Li-Ion cell must read (the kit window, clipped to the cell
+      range). Use ``Annotated`` and pydantic's ``Field`` to require exactly
+      three values. Register it as ``skills_mcp_server.py`` registers each
+      skill tool: ``server.tool(name=..., description=...)(function)``.
+   2. Name the tool ``kit_window``, not ``kit-window``. Why?
+   3. Before you run anything, predict the input schema MCP will write for
+      ``voltages``.
+
+   .. raw:: html
+
+      <hr>
+
+   **Part B. The calls**
+
+   4. Write ``kit_mcp_client.py`` from ``lecture2/code/skills_mcp_client.py``: start
+      ``kit_mcp_server.py`` in place of the skills server, drop the
+      ``sim_session`` lines and the ``sys.path`` line above them (no ARIAC
+      here), and call ``kit_window`` with
+      ``[3.55, 3.62, 3.70]`` and with ``[3.55, 3.62]``. Predict ``is_error``
+      and the result of each call.
+   5. Why is a tool for this sum better than writing the three voltages into
+      the prompt?
+
+   .. dropdown:: Solution
+      :color: success
+
+      **Question 1.** The server:
+
+      .. code-block:: python
+
+         """Exercise 5: one tool, kit_window, served through MCP over stdio. No ARIAC."""
+         from typing import Annotated
+
+         from mcp.server.mcpserver import MCPServer
+         from pydantic import Field
+
+         KIT_MIN, KIT_MAX = 14.25, 14.55    # 4 x 3.6 V +/- 0.15 V (CellTypes.msg)
+         CELL_MIN, CELL_MAX = 3.4, 3.8      # 3.6 V +/- 0.2 V (CellTypes.msg)
+
+
+         def kit_window(voltages: Annotated[list[float], Field(min_length=3, max_length=3)]) -> dict:
+             total = sum(voltages)
+             low = max(KIT_MIN - total, CELL_MIN)     # kit minimum, raised to the cell minimum
+             high = min(KIT_MAX - total, CELL_MAX)    # kit maximum, capped at the cell maximum
+             return {"total": round(total, 2), "low": round(low, 2), "high": round(high, 2)}
+
+
+         server = MCPServer("kit-tools")
+         server.tool(name="kit_window",
+                     description="The range of voltages the fourth Li-Ion cell must read, "
+                                 "given the three cells already in the kit.")(kit_window)
+
+         if __name__ == "__main__":
+             server.run("stdio")
+
+      **Question 2.** The same tool may also go to Gemini as a function
+      declaration, and the Gemini guide says to name functions "without
+      spaces, periods, or dashes". That is why L6's ``move-agv`` is the tool
+      ``move_agv`` in L8.
+
+      **Question 3.** As for the skill tools, MCP wrote the schema from the
+      type hints: ``list[float]`` became ``"type": "array"`` with
+      ``"items": {"type": "number"}``, and ``Field(min_length=3,
+      max_length=3)`` became ``minItems`` 3 and ``maxItems`` 3. The
+      ``tool:`` line of the output under Question 4 shows it.
+
+      **Question 4, the client.** The lines that differ from
+      ``skills_mcp_client.py``:
+
+      .. code-block:: python
+
+         SERVER = StdioServerParameters(command=sys.executable, args=["kit_mcp_server.py"], env=dict(os.environ))
+         CALLS = [("kit_window", {"voltages": [3.55, 3.62, 3.70]}),
+                  ("kit_window", {"voltages": [3.55, 3.62]})]
+
+      and the ``__main__`` block is only ``asyncio.run(main())``. Run it from
+      the folder that holds both files:
+
+      .. code-block:: bash
+
+         /opt/enpm663_lecture_venv/bin/python kit_mcp_client.py
+
+      The output (``mcp`` 2.3.0, run on 2026-10-17):
+
+      .. code-block:: text
+
+         tool: kit_window
+             voltages: {"items": {"type": "number"}, "maxItems": 3, "minItems": 3, "title": "Voltages", "type": "array"}
+         call: kit_window({"voltages": [3.55, 3.62, 3.7]})
+           is_error: False
+           result: {"total": 10.87, "low": 3.4, "high": 3.68}
+         call: kit_window({"voltages": [3.55, 3.62]})
+           is_error: True
+           result: Error executing tool kit_window: 1 validation error for kit_windowArguments
+           result: voltages
+           result:   List should have at least 3 items after validation, not 2 [type=too_short, input_value=[3.55, 3.62], input_type=list]
+
+      The server also wrote one line to standard error:
+      ``Tool 'kit_window' rejected arguments: ['voltages']``.
+
+      **Question 4, the two calls.**
+
+      1. Three voltages: the tool runs, ``is_error`` is ``False``. The total
+         is 3.55 + 3.62 + 3.70 = 10.87 V. Low: 14.25 − 10.87 = 3.38 V,
+         raised to the cell minimum, 3.4 V. High: 14.55 − 10.87 = 3.68 V,
+         below the cell maximum of 3.8 V, so it stays. These are the
+         L8 lecture's numbers.
+      2. Two voltages: the server's argument check refuses the call before
+         the function runs, so ``is_error`` is ``True``, as for AGV 4 in the
+         lecture.
+
+      ``json.dumps`` prints the input 3.70 as ``3.7``; it is the same number.
+
+      **Question 5.** A tool returns a
+      number the code computed, so a model's arithmetic slip cannot put a bad
+      cell in the kit. The model only has to read "3.4 to 3.68" and pick a
+      cell, and the orchestrator's semantic check (Exercise 3 on the :doc:`L8 exercises page
+      </lectures/lecture8/l8_exercises>`) still checks
+      the final total before any robot moves.

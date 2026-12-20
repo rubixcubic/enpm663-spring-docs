@@ -39,7 +39,7 @@ Python. Week 1 provides a refresher on the ROS 2 topics most directly used in
 the course (QoS, executors, actions, TF2).
 
 All project work is team-based. See the
-[Team Formation](#team-formation) and [Peer-Review Contribution](#peer-review-contribution-15-of-grade)
+[Team Formation](#team-formation) and [Peer Review](#peer-review)
 sections for details.
 
 ---
@@ -92,20 +92,57 @@ After successfully completing this course you will be able to:
 
 ## Prerequisites
 
-Working knowledge of ROS 2 is required. Specifically, students should be comfortable
-with:
+Working knowledge of ROS 2 and Python is required. The course does not teach the basics
+of either one. You should have the skills below before Week 1.
+
+Week 1 gives a refresher on the ROS 2 topics the course uses most (QoS, executors,
+actions, TF2) and an ungraded diagnostic quiz on ROS 2, Git and GitHub. You and the
+instructor see your score.
+
+**ROS 2**
 
 - Creating and managing ROS 2 packages and workspaces.
 - Writing publishers, subscribers, services, and action clients and servers in Python.
 - Using launch files, parameters, and basic command-line tools (`ros2 topic`,
-  `ros2 node`, etc.).
+  `ros2 node`).
 - Reading C++ ROS 2 code (writing C++ is not a prerequisite).
+
+**Python**
+
+- Writing Python programs with functions, classes, modules, lists and dictionaries.
+  Every group project requires Python programming.
+- Using NumPy arrays: indexing, slicing, and matrix products. L5 reads lidar point
+  clouds into NumPy arrays.
+- Creating a virtual environment and installing packages with pip. The PDDL planner
+  (L6) and the LLM libraries (L8 on) are installed this way.
+
+**Robotics and Math**
+
+- Coordinate frames and transforms: a pose as a position and an orientation (a
+  quaternion), a 4 by 4 transform matrix, and chaining transforms from one frame to
+  another. L1, L5 and L10 use them with TF2.
+- Vectors and matrices: products, and solving a least-squares fit. L5 fits a cylinder
+  to lidar points and L10 uses the 3 by 3 camera matrix.
+- Basic statistics: the mean and the standard deviation. L12 uses them to judge whether
+  a difference between two systems is more than chance.
+- Robot basics: what the joints and the gripper of a robot arm are, and what a camera
+  image and a lidar point cloud hold.
+
+**Tools**
+
+- Working in a Linux terminal on Ubuntu: moving between folders, editing files, running
+  scripts, and setting environment variables.
 - Using Git and GitHub well: cloning, branching, committing, pushing and pulling,
   resolving a merge conflict, and opening and reviewing a pull request. The course does
   not teach them.
+- Docker basics help but are not required: building an image and running a container.
+  The final demo runs from a Dockerfile.
 
-A diagnostic quiz in Week 1 tests these prerequisites: ROS 2, and Git and GitHub.
-Students and the instructor see each score. The quiz is ungraded.
+**What You Do Not Need**
+
+You do not need earlier experience with perception, motion planning, task planning,
+behavior trees, PDDL, MoveIt 2, or LLM and VLM programming. The lectures teach them, and
+the pre-read pages before L1, L2, L6 and L8 cover the background.
 
 ---
 
@@ -130,9 +167,9 @@ Students and the instructor see each score. The quiz is ungraded.
   every team's Docker image, built from its code-freeze tag `final-demo`, on that trial on one machine, so every team gets the same
   hardware. In class, each team presents its approach, design decisions and
   results, with its recorded run.
-- All projects use a peer-review system. Each team member rates the contributions
+- All projects use a peer review system. Each team member rates the contributions
   of the other team members after each group project and after the final demo.
-  See [Peer-Review Contribution](#peer-review-contribution-15-of-grade).
+  Peer review is part of every project grade. See [Peer Review](#peer-review).
 
 ---
 
@@ -149,7 +186,7 @@ Students and the instructor see each score. The quiz is ungraded.
   team meets, how it uses git, what happens when someone goes quiet, and how it
   will use AI tools.
 - Teams stay together for all four group projects and the final demo. Stable team
-  composition lets the peer-review signal accumulate across the semester.
+  composition lets the peer review record accumulate across the semester.
 - A team change request requires a written rationale and instructor approval, and is
   expected only in cases of sustained imbalance documented in peer review.
 
@@ -166,9 +203,9 @@ Students and the instructor see each score. The quiz is ungraded.
 - **Quizzes.** Quizzes are
   given at the beginning of class, either on Canvas or on paper, and
   last 20 minutes. All quizzes are closed-notes.
-- **Peer-Review Contribution.** After each group project and after the final demo,
-  every student rates the contribution of their teammates. See
-  [Peer-Review Contribution](#peer-review-contribution-15-of-grade).
+- **Peer Review.** After each group project and after the final demo, every
+  student rates the contribution of their teammates on the course site. It is
+  40% of each project grade. See [Peer Review](#peer-review).
 
 ---
 
@@ -191,7 +228,7 @@ inspection bin. So every project submits an inspection report for every cell.
 
 ### GP1: Behavior Tree for One Kit
 
-**Posted:** Week 2 / **Due:** Week 5 / **Weight:** 10%
+**Posted:** Week 2 / **Due:** Week 5 / **Weight:** 12.5%
 
 Build a `py_trees_ros` behavior tree that builds one kit: feed cells onto the
 inspection conveyor, submit a passing inspection report for each cell, read their
@@ -207,7 +244,7 @@ choice.
 
 ### GP2: Cell Inspection
 
-**Posted:** Week 5 / **Due:** Week 7 / **Weight:** 10%
+**Posted:** Week 5 / **Due:** Week 7 / **Weight:** 12.5%
 
 Place lidar sensors around the inspection conveyor within the ARIAC sensor budget,
 as ARIAC 2025 requires, and detect dents, scratches and bulges from the point
@@ -221,7 +258,7 @@ precision and recall per defect type and the sensor cost.
 
 ### GP3: PDDL Planner and BT Executor
 
-**Posted:** Week 7 / **Due:** Week 10 / **Weight:** 10%
+**Posted:** Week 7 / **Due:** Week 10 / **Weight:** 12.5%
 
 Write a PDDL domain for Task 1 (inspection and kit building) with the two
 inspection robots and the AGVs, and execute its plans through a behavior tree
@@ -236,7 +273,7 @@ hard to model.
 
 ### GP4: LLM Agent with VLM Grounding
 
-**Posted:** Week 10 / **Due:** Friday, April 23, at 11:59 pm (Week 13) / **Weight:** 10%
+**Posted:** Week 10 / **Due:** Friday, April 23, at 11:59 pm (Week 13) / **Weight:** 12.5%
 
 Replace the PDDL planner with an LLM agent that calls the robot skills as tools
 (through MCP if the team chooses) and returns structured output checked against a
@@ -251,7 +288,7 @@ and a reflection on the agent's failure modes and how they were caught.
 
 ### Final Demo
 
-**Posted:** Week 12 / **Demo:** Week 15 / **Weight:** 20%
+**Posted:** Week 12 / **Demo:** Week 15 / **Weight:** 25%
 
 Integrate GP1 to GP4 into one system that runs a full ARIAC 2025 trial: Task 1 and
 Task 2 (module construction with the assembly robots and the gantry welder),
@@ -274,20 +311,22 @@ handled, followed by 3 minutes of questions, one for each team member.
 
 | Component | Percentage |
 |---|---|
-| Final Project (GP1 to GP4 and the final demo) | 60% |
+| Final Project (GP1 to GP4 and the final demo) | 75% |
 | Quizzes | 25% |
-| Peer-Review Contribution | 15% |
 | **Total** | **100%** |
+
+Each of the five project grades (GP1 to GP4 and the final demo) is 60% team
+project grade and 40% peer review score. See [Peer Review](#peer-review).
 
 ### Final project weights
 
 | Component | Weight | Notes |
 |---|---|---|
-| GP1 | 10% | |
-| GP2 | 10% | |
-| GP3 | 10% | |
-| GP4 | 10% | |
-| Final demo | 20% | Graded on the instructor's run of your Docker image on an unseen ARIAC trial; presented in Week 15. |
+| GP1 | 12.5% | |
+| GP2 | 12.5% | |
+| GP3 | 12.5% | |
+| GP4 | 12.5% | |
+| Final demo | 25% | Graded on the instructor's run of your Docker image on an unseen ARIAC trial; presented in Week 15. |
 
 There is no final exam.
 
@@ -305,71 +344,224 @@ making the cut (89.99 is not 90.00).
 
 ---
 
-## Peer-Review Contribution (15% of grade)
+## Peer Review
 
-The Peer-Review Contribution category is assessed *by teammates*, not by the
-instructor, and reflects intra-team contribution. It is separate from class
-participation, which is ungraded.
+Your project grade is not purely a team grade. Each of the five project grades
+(GP1, GP2, GP3, GP4 and the final demo) has two parts:
 
-### Instrument
+| Component | Share |
+|---|---|
+| Team project grade | 60% |
+| Peer review score | 40% |
 
-After each of the four group projects and after the final demo, every student
-completes a peer-review form via ELMS-Canvas, rating each teammate (not themselves) on the following five dimensions:
+- Each student fills in the peer review form on the course site within **48
+  hours** of every project deadline and of the final demo. The form sends the
+  answers to the instructor. The link is
+  <https://enpm663-spring-2027-docs.readthedocs.io/en/latest/assignments/peer_review.html>.
+- It is **not optional**. Not submitting yours forfeits your own peer review
+  score for that project. Your teammates' scores are unaffected.
+- Each member is responsible for understanding the **whole** submission, not
+  only the part they wrote. You may be asked to walk through any part of it.
+- Ratings are confidential. Teammates see only their final peer score, never
+  who rated them what, and never the comments.
 
-1. **Technical contribution.** Did this teammate contribute substantively to the
-   technical work (code, design decisions, debugging, system integration)?
-2. **Reliability and communication.** Did this teammate show up to meetings, respond
-   to messages, and deliver agreed work on time?
-3. **Quality of work.** Was their contribution of a quality you could build on (clean,
-   complete, tested code), or did you need to redo it?
-4. **Knowledge and skill.** Did this teammate bring relevant knowledge or actively
-   work to acquire what was needed?
-5. **Team-player behavior.** Did this teammate help others, listen, accept feedback,
-   and contribute to a constructive team environment?
+Forty percent is a lot, and that is deliberate. On a team project, the person
+who knows who did the work is not the instructor. The form rates
+**contribution**, not whether people liked each other.
 
-Each dimension uses the following 5-point scale:
+### The form
 
-- **5 = Consistently outstanding.**
-- **4 = Above expectations.**
-- **3 = Meets expectations.**
-- **2 = Below expectations; needs improvement.**
-- **1 = Substantially below expectations; raises concern.**
+Rate each teammate, **and yourself**, on five criteria.
 
-A short written comment (one to three sentences) is required for each teammate.
-Comments are mandatory whenever a dimension is rated 2 or below, or 5. Uniform ratings
-(all 3s or all 5s for every teammate with no written justification) will be returned
-ungraded and must be redone.
+Scale: **1** = well below what the team needed, **3** = a fair share, **5** =
+carried more than their share, and did it well.
 
-### Confidential concern flag
+| # | Criterion | What it means |
+|--|-------------|--------------------------------|
+| 1 | Technical contribution | Wrote, debugged, or tested a meaningful part of the submission. |
+| 2 | Reliability | Did what they said, when they said. Told the team early when they could not. |
+| 3 | Communication | Kept the team informed, asked when stuck, answered when asked. |
+| 4 | Understanding | Can explain any part of the submission, including parts they did not write. |
+| 5 | Collaboration | Reviewed others' work, helped unblock teammates, handled disagreement well. |
 
-Each form has a confidential checkbox: "I want the instructor to follow up about team
-dynamics on this project." Checking it triggers a private check-in with the instructor.
-Teammates are not told the flag was raised.
+**One required sentence per teammate** that describes the specific thing they
+contributed. "Worked hard" and "did their part" do not count. "Wrote the
+obstacle-detection subscriber and found the timer bug in the search node" does.
+
+**Your self-rating** is not used in your score. It is compared with what your
+teammates said, and a large gap is one of the things that triggers a
+conversation.
+
+**One optional question:** is there anything the instructor should know about
+how this team worked?
+
+### How to submit
+
+Fill in the form on the course site (the link is above). The form builds the
+message below and sends it to the instructor, `zeidk@umd.edu`. You do not write
+an email by hand.
+
+**Subject line:**
+
+```text
+[ENPM663] GP1 peer evaluation - Team X
+```
+
+**Body.** The form writes one block per teammate, then your own block, then the
+optional question. This example shows what it sends:
+
+```text
+Project: GP1
+Team: X
+From: Alice Nguyen
+
+--- Bob Ortiz ---
+Technical contribution: 3
+Reliability: 3
+Communication: 3
+Understanding: 3
+Collaboration: 4
+What they contributed: Wrote the launch file and the YAML
+parameters, and the README.
+
+--- Carol Singh ---
+Technical contribution: 5
+Reliability: 5
+Communication: 4
+Understanding: 5
+Collaboration: 5
+What they contributed: Wrote the custom message and the
+obstacle-detection subscriber, and found the timer bug in the search node.
+
+--- Alice Nguyen (self) ---
+Technical contribution: 4
+Reliability: 5
+Communication: 4
+Understanding: 4
+Collaboration: 4
+What I contributed: Wrote the search node's publisher and
+recorded the demo video.
+
+Anything the instructor should know: (optional)
+```
 
 ### How the score is computed
 
-- For each project, a student's peer score is the mean of their teammates' ratings across
-  all five dimensions, normalized to a 0 to 100 scale (score = 80 + 10 × (mean − 3): a mean of 1
-  gives 60, 3 gives 80 and 5 gives 100; the
-  scale rewards above-expectations contribution while protecting against single-
-  teammate penalties).
-- The project-level peer scores are averaged across all five (GP1 to GP4 and the
-  final demo, equal weight) and multiplied
-  by 15% to produce the final Peer-Review Contribution grade.
-- Outliers are reviewed by the instructor before being applied. If one teammate scores
-  a peer 1 across all dimensions while another scores them 4, the instructor reads the
-  written comments and decides whether to include both ratings, discard the outlier,
-  or initiate a team conversation.
+For each student, take the mean of the ratings **received** from teammates
+across all five criteria. Call it $R$. Take the team's mean of all $R$ values.
+Call it $T$. The student's peer factor is
 
-### Protections against gaming
+$$F = \frac{R}{T}, \quad \text{clamped to } [0.6,\ 1.1]$$
 
-- Ratings are visible to the instructor only, never to the rated student.
-- A single low rating from one teammate cannot, by itself, push a student below 70 in
-  this category; any team-averaged peer score under 70 triggers instructor review
-  before being assigned.
-- The instructor reserves the right to override peer-assigned scores in documented
-  cases of reciprocal rating (you rate me high if I rate you high) or coordinated
-  retaliation.
+Peer score for the project $= 40 \times F$, capped at 40. The team project grade
+supplies the other 60.
+
+What this does in practice:
+
+- A team where everyone rates everyone 5 gets $F = 1.0$ for everyone. So does a
+  team where everyone rates everyone 3. Generous ratings do not inflate anyone.
+  Only **relative differences** move the score.
+- A member rated a full point below their teammates on a three-person team lands
+  near $F = 0.8$, an 8-point loss on a 100-point project.
+- The clamp keeps a single project from being decided entirely by peer ratings.
+  The floor is 0.6, so the worst case for a member who did contribute something
+  is a 16-point loss. Genuine non-contribution is handled by the instructor, not
+  by the formula.
+
+**Worked example: Team X on GP1**
+
+Team X's project scored 82 out of 100. Three members: Alice, Bob and Carol. Each
+rated the other two on the five criteria. Received ratings, averaged over the
+five criteria:
+
+| Rated | From Alice | From Bob | From Carol | Received mean $R$ |
+|---|---|---|---|---|
+| Alice | (self) | 4.6 | 4.4 | 4.5 |
+| Bob | 3.0 | (self) | 3.2 | 3.1 |
+| Carol | 4.8 | 4.6 | (self) | 4.7 |
+
+Team mean $T = (4.5 + 3.1 + 4.7) / 3 = 4.1$. The table rounds $F$ to two
+decimals before it multiplies.
+
+| Student | $R / T$ | $F$ after clamp | Peer score (40 × $F$, cap 40) | Team part (60% of 82) | Individual grade |
+|---|---|---|---|---|---|
+| Alice | 4.5 / 4.1 = 1.10 | 1.10 | 40.0 (capped from 44) | 49.2 | **89.2** |
+| Bob | 3.1 / 4.1 = 0.76 | 0.76 | 30.4 | 49.2 | **79.6** |
+| Carol | 4.7 / 4.1 = 1.15 | 1.10 | 40.0 (capped from 44) | 49.2 | **89.2** |
+
+Read across a row. The team part is the same 49.2 for everyone, since it is 60%
+of the shared project grade. The peer part is where the rows differ. Bob's
+teammates rated him about a point and a half below the others, and that costs him
+roughly 10 points against them on a 100-point project. Alice and Carol both hit
+the cap, so the small difference between them disappears. The peer score rewards
+pulling your weight, not out-rating a teammate who also pulled theirs.
+
+**The same team, rating everyone 5.** Every $R$ would be 5.0, $T$ would be 5.0,
+every $F$ would be 1.0, and every member would receive 40 + 49.2 = 89.2.
+Generosity changes nothing.
+
+**Then scaled.** GP1 is 12.5% of the course grade, so Bob's 79.6 gives
+79.6 × 0.125 = 9.95 points of the course grade, and Alice's and Carol's 89.2
+gives 11.15. The final demo is 25% of the course grade, so its individual grade
+is multiplied by 0.25 the same way.
+
+**With three members, one opinion carries a lot.** Each $R$ is the mean of only
+two ratings. Bob's 3.1 came from a 3.0 and a 3.2, which agree, so the score
+stands. If it had come from a 2.0 and a 4.2, the mean would be the same 3.1 but
+the divergence rule below fires and the instructor reads the comments before
+applying it.
+
+### Rules
+
+- **Not submitting the evaluation forfeits your own peer score** for that
+  project. Late evaluations are not accepted outside the documented-absence
+  process.
+- **No AI. Use your own sentences.**
+- **Ratings that diverge sharply are read, not just averaged.** If one member
+  rates a teammate two or more points below the others, or a self-rating differs
+  from the received ratings by two or more points, the instructor reads the
+  comments and may talk to the team before applying the score.
+- **Reported non-contribution is a separate process.** If a teammate did not
+  contribute to a project, say so in the optional question. The instructor
+  follows up with the whole team, and the outcome may be a zero on the project
+  for that member rather than a clamped factor.
+- **Retaliation** for an honest evaluation is an academic integrity matter.
+
+### Where the formula comes from
+
+Dividing a student's mean received rating by the team mean is the standard way of
+turning peer ratings into an individual weighting, in use since the early 1990s.
+Goldfinch and Raeside [1] introduced it, and Conway, Kember, Sivan and Wu [2]
+reduced it to the single multiplicative factor used here. Kaufman, Felder and
+Fuller [3] applied it in engineering courses with self-ratings excluded and a
+maximum factor of 1.10, which is the ceiling used here. It is also the
+"adjustment factor" computed by CATME [4], the most widely used peer evaluation
+instrument in engineering education, whose five rating dimensions the criteria
+above condense, and the factor computed by SPARK [5]. The five sources apply the
+factor to the whole team grade; this course applies it to the 40% peer share
+only, and adds a floor of 0.6, so that a single project cannot be decided
+entirely by peer ratings.
+
+1. Goldfinch, J. and Raeside, R. (1990). Development of a peer assessment
+   technique for obtaining individual marks on a group project. *Assessment &
+   Evaluation in Higher Education*, 15(3), 210 to 231.
+2. Conway, R., Kember, D., Sivan, A. and Wu, M. (1993). Peer assessment of an
+   individual's contribution to a group project. *Assessment & Evaluation in
+   Higher Education*, 18(1), 45 to 56. <https://doi.org/10.1080/0260293930180104>
+3. Kaufman, D. B., Felder, R. M. and Fuller, H. (2000). Accounting for
+   individual effort in cooperative learning teams. *Journal of Engineering
+   Education*, 89(2), 133 to 140.
+   <https://doi.org/10.1002/j.2168-9830.2000.tb00507.x>
+4. Ohland, M. W., Loughry, M. L., Woehr, D. J., Bullard, L. G., Felder, R. M.,
+   Finelli, C. J., Layton, R. A., Pomeranz, H. R. and Schmucker, D. G. (2012).
+   The Comprehensive Assessment of Team Member Effectiveness: development of a
+   behaviorally anchored rating scale for self and peer evaluation. *Academy of
+   Management Learning & Education*, 11(4), 609 to 630. See also
+   <https://info.catme.org/instructor-faq/what-is-the-adjustment-factor/>
+5. Freeman, M. and McKenzie, J. (2002). SPARK, a confidential web-based template
+   for self and peer assessment of student teamwork: benefits of evaluating
+   across different subjects. *British Journal of Educational Technology*,
+   33(5), 551 to 569. <https://doi.org/10.1111/1467-8535.00291>
 
 ---
 
@@ -554,8 +746,8 @@ advance with the instructor, except in case of emergency. Students who miss a se
 are responsible for learning what they missed.
 
 Class attendance and class-discussion participation are not directly graded. Intra-
-team contribution is graded via the
-[Peer-Review Contribution](#peer-review-contribution-15-of-grade) category.
+team contribution is graded through the peer review score in each project grade
+(see [Peer Review](#peer-review)).
 
 ---
 

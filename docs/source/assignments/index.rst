@@ -27,7 +27,7 @@ Week 15. Each group project builds on the previous one.
 Project Weight
 --------------
 
-The final project accounts for **60% of your overall course grade**:
+The final project accounts for **75% of your overall course grade**:
 
 .. list-table::
    :header-rows: 1
@@ -39,25 +39,29 @@ The final project accounts for **60% of your overall course grade**:
      - Duration
      - Lectures
    * - :doc:`GP1: Behavior Tree for One Kit <gp1>`
-     - 10%
+     - 12.5%
      - Week 2 to Week 5
      - L1 to L4
    * - :doc:`GP2: Cell Inspection <gp2>`
-     - 10%
+     - 12.5%
      - Week 5 to Week 7
      - L5
    * - :doc:`GP3: PDDL Planner and BT Executor <gp3>`
-     - 10%
+     - 12.5%
      - Week 7 to Week 10
      - L6 and L7
    * - :doc:`GP4: LLM Agent with VLM Grounding <gp4>`
-     - 10%
+     - 12.5%
      - Week 10 to Week 13
      - L8 and L9
    * - :doc:`Final demo <final_demo>`
-     - 20%
+     - 25%
      - Week 12 to Week 15
      - L10 to L13
+
+Each of the five project grades is 60% team project grade and 40% peer review
+score, as the :ref:`peer review section <peer-evaluation>` of the syllabus
+explains.
 
 
 Pipeline Progression
@@ -88,7 +92,7 @@ The Course Skills Package
 
 ARIAC 2025 gives its robots low-level controls only: a joint trajectory
 action for each robot, and a gripper action, vacuum tool services or a weld
-service (the table in :ref:`l1-robot-interfaces`). None of them is a pick or
+service (Lecture 1 lists them on the slide "What ARIAC gives each robot"). None of them is a pick or
 place skill. The course provides them: a Python ROS 2
 package, built on MoveIt 2, with skills such as picking a cell and placing
 it. Its page is :doc:`Course Skills Package </ariac/skills>`. Your team moves the AGVs with ARIAC's own AGV
@@ -152,7 +156,7 @@ Team Formation
 Final Demo (Weeks 12 to 15)
 ---------------------------
 
-**Weight:** 20% of the course grade.
+**Weight:** 25% of the course grade.
 
 The final demo specification is posted in **Week 12** and the demo is in
 **Week 15** (May 5). Your team integrates GP1 to GP4 into one system that
@@ -188,7 +192,8 @@ Task 2 (module construction), and handles the ARIAC challenges:
    seen, on the same machine as every other team, and the run is scored.
 4. **Presentation (5 to 6 minutes):** architecture, design decisions, failure
    modes you met and how you handled them.
-5. **Peer evaluation:** individual contribution assessment.
+5. **Peer review:** each member rates the team on the
+   :doc:`peer review form <peer_review>` within 48 hours of the demo.
 
 The run rules, the tasks and the rubric are on the :doc:`final demo page
 <final_demo>`.
@@ -215,8 +220,9 @@ Academic Integrity
    Violations are treated as academic dishonesty.
 
 **Peer Reviews**: Required after every group project and after the final
-demo. They make up the 15% peer-review contribution; the form and how the
-score is computed are in :ref:`peer-evaluation`.
+demo. The peer review score is 40% of each project grade. Fill in the
+:doc:`peer review form <peer_review>`; how the score is computed is in
+:ref:`peer-evaluation`.
 
 
 Support Resources
@@ -239,3 +245,4 @@ Support Resources
    gp3
    gp4
    final_demo
+   peer_review

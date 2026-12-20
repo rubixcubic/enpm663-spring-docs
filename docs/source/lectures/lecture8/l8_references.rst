@@ -196,7 +196,8 @@ it.
          **Pydantic documentation**
 
          The other validation library named in step 2. The MCP server of
-         Exercise 4 uses Pydantic's ``Field`` to write its argument limits.
+         Exercise 5 on the :doc:`L2 exercises page </lectures/lecture2/l2_exercises>`
+         uses Pydantic's ``Field`` to write its argument limits.
 
       .. grid-item-card:: Structured outputs (OpenAI)
          :link: https://developers.openai.com/api/docs/guides/structured-outputs
@@ -217,7 +218,7 @@ it.
          your schema exactly".
 
 
-.. dropdown:: Tool Calling and MCP
+.. dropdown:: Tool Calling
    :class-container: sd-border-secondary
    :open:
 
@@ -244,40 +245,6 @@ it.
          The ``function_call`` part, the function response sent back with
          the call's ID, and the advice to name functions "without spaces,
          periods, or dashes".
-
-      .. grid-item-card:: MCP architecture
-         :link: https://modelcontextprotocol.io/docs/learn/architecture
-         :class-card: sd-border-secondary
-
-         **Model Context Protocol: Architecture overview**
-
-         Spec version 2026-07-28. The definitions of host, client and
-         server, the three primitives (tools, resources, prompts),
-         JSON-RPC 2.0, ``tools/list`` and ``tools/call``, and the stdio and
-         Streamable HTTP transports.
-
-      .. grid-item-card:: MCP Python SDK
-         :link: https://github.com/modelcontextprotocol/python-sdk
-         :class-card: sd-border-secondary
-
-         **Model Context Protocol, Python SDK** (``mcp``)
-
-         The package the demo uses, version 2.3.0
-         (`PyPI <https://pypi.org/project/mcp/2.3.0/>`_, released
-         2026-10-02, Python 3.10 or newer). Its
-         `v2 migration guide <https://py.sdk.modelcontextprotocol.io/v2/migration/>`_
-         covers the rename of ``FastMCP`` to ``MCPServer``, which
-         ``mcp/server/fastmcp.py`` in 2.3.0 also names.
-
-      .. grid-item-card:: ros-mcp-server
-         :link: https://github.com/robotmcp/ros-mcp-server
-         :class-card: sd-border-secondary
-
-         **robotmcp, ros-mcp-server**
-
-         An MCP server that connects an LLM to a robot through rosbridge, to
-         "publish & subscribe to topics, call services & actions, set
-         parameters". The example of raw ROS access on the GP4 choice slide.
 
 
 .. dropdown:: Context, Cost and Latency

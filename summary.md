@@ -31,8 +31,9 @@ world models), and the final demo uses one hosted embodied-reasoning model.
   each team's Docker image. No individual
   assignments and no final exam.
 - **Lectures only.** No in-class exercises and no lab sessions.
-- **Grading.** 60% final project (GP1 to GP4 at 10% each, final demo at 20%) /
-  25% quizzes / 15% peer-review contribution.
+- **Grading.** 75% final project (GP1 to GP4 at 12.5% each, final demo at 25%) /
+  25% quizzes. Peer review is inside every project grade: 60% team grade and
+  40% peer review score.
 - **New content.** A Knowledge Representation lecture (L3), a Recovery,
   Robustness, and Failure Handling lecture (L11), and a Physical AI Frontier
   lecture (L13).

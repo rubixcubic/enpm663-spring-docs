@@ -1090,8 +1090,7 @@ write for GP3.
 
 **Before next class:**
 
-- Rate each teammate in the GP2 peer review on ELMS-Canvas.
-- Read the LLM Prompting and Structured Output pre-read and the Model Context
-  Protocol (MCP) pre-read.
+- Fill in the GP2 :doc:`peer review form </assignments/peer_review>` on the course site.
+- Read the LLM Prompting and Structured Output pre-read.
 - Try at home: run ``lecture7/code/run_all.sh`` and compare your outputs with
   the ones above. The timing numbers will differ a little from run to run.

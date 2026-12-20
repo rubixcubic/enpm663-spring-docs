@@ -2,21 +2,22 @@
 Model Context Protocol (MCP)
 ====================================================
 
-.. admonition:: Read this before L8. It takes about 20 minutes.
+.. admonition:: Read this before L2. It takes about 20 minutes.
    :class: important
 
    This page is **pre-read material**: a short overview of the Model
    Context Protocol (MCP), so that the MCP part of
-   :doc:`L8 </lectures/lecture8/l8_index>` starts from a picture you already
+   L2 starts from a picture you already
    have. It answers four questions: why a standard protocol for tools, who
    talks to whom, what a server can offer, and how the messages travel.
 
-   L8 builds an MCP server for ten tools (7 skills and 3 readings), with a client that calls
+   L2 shows an MCP server for ten tools (7 skills and 3 readings), with a client that calls
    three of them against ARIAC, and discusses what GP4 should expose this way.
    This page does not.
 
 Read the :doc:`LLM Prompting and Structured Output <llm-prompting>` pre-read
-first: this page uses JSON and JSON Schema from it.
+first: this page uses JSON and JSON Schema from it. That pre-read is
+assigned before L8, so for this page you need it earlier.
 
 
 Why a Standard Protocol for Tools
@@ -24,7 +25,7 @@ Why a Standard Protocol for Tools
 
 An LLM only reads and writes text. To read a file, query a database or move
 a robot, an AI application gives the model **tools**: functions the
-application runs when the model asks for them. L8 explains how the model
+application runs when the model asks for them. L2 explains how the model
 asks.
 
 Someone has to connect each application to each source of tools. Without a
@@ -272,7 +273,7 @@ line; we added the indentation.
    read 2026-10-12). A tutorial whose first message is ``initialize`` was
    written for an earlier revision. The ``mcp`` package 2.3.0 sent
    ``server/discover`` first in our run. Check which ``mcp`` version a
-   tutorial uses before you copy its code; L8 uses 2.3.0.
+   tutorial uses before you copy its code; L2 uses 2.3.0.
 
 
 Two Transports
@@ -315,15 +316,14 @@ error for the text ``switching lab``. The specification forbids that line,
 so do not count on a client tolerating it. Log to standard error instead,
 which the same page allows.
 
-The captured exchange above used stdio, and so does the L8 demonstration.
+The captured exchange above used stdio, and so does the L2 demonstration.
 
 
-Where L8 Takes Over
+Where L2 Takes Over
 -------------------
 
-L8's :ref:`Tool calling and MCP <l8-tool-calling>` section starts from this
-picture. It shows what a tool is in an LLM API, how to design tools for the
-factory, an MCP server for ten tools (7 skills and 3 readings) written with ``mcp`` 2.3.0,
+L2's Tool calling and MCP section starts from this
+picture. It shows what a tool is in an LLM API, how a tool call runs, an MCP server for ten tools (7 skills and 3 readings) written with ``mcp`` 2.3.0,
 a client that lists them and calls three against ARIAC, and why GP4 exposes
 task-level tools behind the executor's guards instead of raw ROS topics. Whether to use MCP in GP4
 is each team's choice.
@@ -438,5 +438,5 @@ Further Reading
 - `Introducing the Model Context Protocol <https://www.anthropic.com/news/model-context-protocol>`__:
   Anthropic's announcement, November 25, 2024.
 - `MCP Python SDK <https://github.com/modelcontextprotocol/python-sdk>`__ and
-  its `PyPI page <https://pypi.org/project/mcp/>`__: the ``mcp`` package L8
+  its `PyPI page <https://pypi.org/project/mcp/>`__: the ``mcp`` package L2
   uses.

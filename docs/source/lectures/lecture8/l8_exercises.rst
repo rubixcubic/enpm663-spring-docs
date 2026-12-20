@@ -11,22 +11,23 @@ Exercises
    work, which is the five in-class quizzes, the four group projects and
    the final demo listed in the :doc:`syllabus </syllabus/index>`.
 
-Five take-home exercises on the L8 slides and scripts. Exercises 1 and 5 are
+Four take-home exercises on the L8 slides and scripts. Exercises 1 and 4 are
 paper and arithmetic: token growth for other run lengths, and model latency
-against the factory's clocks. Exercises 2 to 4 change one script each: the
-scripted model's replies in the orchestrator, the validator and an MCP
-server. Predict the result first, write the prediction down, then run the
-script.
+against the factory's clocks. Exercises 2 and 3 change one script each: the
+scripted model's replies in the orchestrator, and the validator. Predict the
+result first, write the prediction down, then run the script. The MCP
+exercise, which serves a kit tool, is now on the
+:doc:`L2 exercises page </lectures/lecture2/l2_exercises>`, because MCP is
+taught in L2.
 
 .. note::
 
    The scripts are on the :doc:`code page <l8_code>`. Work on a copy of each
-   script, so the original still gives the outputs in the notes. Exercises 1
-   to 3 run offline with the system Python 3.12.3 and ``jsonschema`` 4.10.3,
-   with no ARIAC and no API key. Exercise 4 runs with ``mcp`` 2.3.0 from the
-   lecture's virtual environment, and needs no ARIAC either. Every output
-   below was made on 2026-10-17. They all use scripted replies or plain code,
-   so your outputs should match these exactly.
+   script, so the original still gives the outputs in the notes. The
+   exercises run offline with the system Python 3.12.3 and ``jsonschema``
+   4.10.3, with no ARIAC and no API key. Every output below was made on
+   2026-10-17. They all use scripted replies or plain code, so your outputs
+   should match these exactly.
 
 
 .. dropdown:: Exercise 1. Token Growth for Other Run Lengths
@@ -573,150 +574,7 @@ script.
       already holds. The same lesson as the seven outputs in class.
 
 
-.. dropdown:: Exercise 4. Serve a Kit Tool Through MCP
-   :icon: number
-   :class-container: sd-border-primary
-   :class-title: sd-font-weight-bold
-
-   **Goal**
-
-   The lecture says the orchestrator should do the voltage sums, and that "a
-   tool that computes the window is the other option". Write that tool, serve
-   it through MCP the way ``skills_mcp_server.py`` serves the skill tools,
-   then list it and call it from a client.
-
-   The skill tools need ARIAC, so this server holds only the new tool. Run it
-   with the ``mcp`` package 2.3.0, for example from the lecture's virtual
-   environment, ``/opt/enpm663_lecture_venv``, in the course container.
-
-   .. raw:: html
-
-      <hr>
-
-   **Part A. The tool**
-
-   1. Write ``kit_mcp_server.py``. Define ``kit_window(voltages)``: it takes a
-      list of exactly three floats, and returns the kit total and the range
-      the fourth Li-Ion cell must read (the kit window, clipped to the cell
-      range). Use ``Annotated`` and pydantic's ``Field`` to require exactly
-      three values. Register it as ``skills_mcp_server.py`` registers each
-      skill tool: ``server.tool(name=..., description=...)(function)``.
-   2. Name the tool ``kit_window``, not ``kit-window``. Why?
-   3. Before you run anything, predict the input schema MCP will write for
-      ``voltages``.
-
-   .. raw:: html
-
-      <hr>
-
-   **Part B. The calls**
-
-   4. Write ``kit_mcp_client.py`` from ``skills_mcp_client.py``: start
-      ``kit_mcp_server.py`` in place of the skills server, drop the
-      ``sim_session`` lines (no ARIAC here), and call ``kit_window`` with
-      ``[3.55, 3.62, 3.70]`` and with ``[3.55, 3.62]``. Predict ``is_error``
-      and the result of each call.
-   5. Why is a tool for this sum better than writing the three voltages into
-      the prompt?
-
-   .. dropdown:: Solution
-      :color: success
-
-      **Question 1.** The server:
-
-      .. code-block:: python
-
-         """Exercise 4: one tool, kit_window, served through MCP over stdio. No ARIAC."""
-         from typing import Annotated
-
-         from mcp.server.mcpserver import MCPServer
-         from pydantic import Field
-
-         KIT_MIN, KIT_MAX = 14.25, 14.55    # 4 x 3.6 V +/- 0.15 V (CellTypes.msg)
-         CELL_MIN, CELL_MAX = 3.4, 3.8      # 3.6 V +/- 0.2 V (CellTypes.msg)
-
-
-         def kit_window(voltages: Annotated[list[float], Field(min_length=3, max_length=3)]) -> dict:
-             total = sum(voltages)
-             low = max(KIT_MIN - total, CELL_MIN)     # kit minimum, raised to the cell minimum
-             high = min(KIT_MAX - total, CELL_MAX)    # kit maximum, capped at the cell maximum
-             return {"total": round(total, 2), "low": round(low, 2), "high": round(high, 2)}
-
-
-         server = MCPServer("kit-tools")
-         server.tool(name="kit_window",
-                     description="The range of voltages the fourth Li-Ion cell must read, "
-                                 "given the three cells already in the kit.")(kit_window)
-
-         if __name__ == "__main__":
-             server.run("stdio")
-
-      **Question 2.** The same tool may also go to Gemini as a function
-      declaration, and the Gemini guide says to name functions "without
-      spaces, periods, or dashes". That is why L6's ``move-agv`` is the tool
-      ``move_agv`` in this lecture.
-
-      **Question 3.** As for the skill tools, MCP wrote the schema from the
-      type hints: ``list[float]`` became ``"type": "array"`` with
-      ``"items": {"type": "number"}``, and ``Field(min_length=3,
-      max_length=3)`` became ``minItems`` 3 and ``maxItems`` 3. The
-      ``tool:`` line of the output under Question 4 shows it.
-
-      **Question 4, the client.** The lines that differ from
-      ``skills_mcp_client.py``:
-
-      .. code-block:: python
-
-         SERVER = StdioServerParameters(command=sys.executable, args=["kit_mcp_server.py"], env=dict(os.environ))
-         CALLS = [("kit_window", {"voltages": [3.55, 3.62, 3.70]}),
-                  ("kit_window", {"voltages": [3.55, 3.62]})]
-
-      and the ``__main__`` block is only ``asyncio.run(main())``. Run it from
-      the folder that holds both files:
-
-      .. code-block:: bash
-
-         /opt/enpm663_lecture_venv/bin/python kit_mcp_client.py
-
-      The output (``mcp`` 2.3.0, run on 2026-10-17):
-
-      .. code-block:: text
-
-         tool: kit_window
-             voltages: {"items": {"type": "number"}, "maxItems": 3, "minItems": 3, "title": "Voltages", "type": "array"}
-         call: kit_window({"voltages": [3.55, 3.62, 3.7]})
-           is_error: False
-           result: {"total": 10.87, "low": 3.4, "high": 3.68}
-         call: kit_window({"voltages": [3.55, 3.62]})
-           is_error: True
-           result: Error executing tool kit_window: 1 validation error for kit_windowArguments
-           result: voltages
-           result:   List should have at least 3 items after validation, not 2 [type=too_short, input_value=[3.55, 3.62], input_type=list]
-
-      The server also wrote one line to standard error:
-      ``Tool 'kit_window' rejected arguments: ['voltages']``.
-
-      **Question 4, the two calls.**
-
-      1. Three voltages: the tool runs, ``is_error`` is ``False``. The total
-         is 3.55 + 3.62 + 3.70 = 10.87 V. Low: 14.25 − 10.87 = 3.38 V,
-         raised to the cell minimum, 3.4 V. High: 14.55 − 10.87 = 3.68 V,
-         below the cell maximum of 3.8 V, so it stays. These are the
-         lecture's numbers.
-      2. Two voltages: the server's argument check refuses the call before
-         the function runs, so ``is_error`` is ``True``, as for AGV 4 in the
-         lecture.
-
-      ``json.dumps`` prints the input 3.70 as ``3.7``; it is the same number.
-
-      **Question 5.** A tool returns a
-      number the code computed, so a model's arithmetic slip cannot put a bad
-      cell in the kit. The model only has to read "3.4 to 3.68" and pick a
-      cell, and the orchestrator's semantic check (Exercise 3) still checks
-      the final total before any robot moves.
-
-
-.. dropdown:: Exercise 5. Model Latency Against the Factory's Clocks
+.. dropdown:: Exercise 4. Model Latency Against the Factory's Clocks
    :icon: number
    :class-container: sd-border-primary
    :class-title: sd-font-weight-bold

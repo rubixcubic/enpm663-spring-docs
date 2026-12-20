@@ -13,12 +13,12 @@ Quiz
    in Week 4, covers L1 to L3. Working through this page is good preparation
    for it. Memorizing the answers below is not.
 
-This quiz covers Lecture 2: the classical robot architectures, the
-three-layer architecture and what passes between its layers, the toy factory
-run, the tester malfunction traced layer by layer, Nav2 and MoveIt, AI in
-the three layers, ARIAC 2025 as a three-layer system, VLA models, multi-robot
-coordination and GP1. Every question can be answered from the slides shown in
-class.
+This quiz covers Lecture 2: agentic physical AI, tool calling and MCP, the
+classical robot architectures, the three-layer architecture and what passes
+between its layers, the toy factory run, the tester malfunction traced layer
+by layer, AI in the three layers, ARIAC 2025 as a three-layer system, VLA
+models and GP1. Every question can be answered from the slides shown in
+class. The "More detail" boxes of the lecture page are not tested.
 
 .. note::
 
@@ -35,10 +35,61 @@ class.
 ----
 
 
-Multiple Choice (Questions 1 to 12)
-===================================
+Multiple Choice (Questions 1 to 9)
+==================================
 
 .. admonition:: Question 1
+   :class: hint
+
+   How does an MCP client find out which tools a server offers?
+
+   A. It reads the server's Python source
+
+   B. It sends a ``tools/list`` request
+
+   C. It sends a ``tools/call`` request with no arguments
+
+   D. The LLM tells it
+
+.. dropdown:: Answer
+   :class-container: sd-border-success
+
+   **B**.
+
+   MCP messages are JSON-RPC 2.0. A client finds the tools with
+   ``tools/list`` and runs one with ``tools/call``. In the demo, the client's
+   ``list_tools()`` printed the ten tools (7 skills and 3 readings) and one line per argument.
+
+
+.. admonition:: Question 2
+   :class: hint
+
+   In the MCP demo, the client calls ``robot2_place_in_slot`` with
+   ``{"agv": 4, "slot": 1}``. What comes back?
+
+   A. ``is_error`` ``False``, with ``"code": "PRECONDITION_FAILED"``, because
+      robot 2 holds nothing
+
+   B. ``is_error`` ``True``: the server's own argument check refuses AGV 4,
+      and the tool never runs
+
+   C. An exception in the client
+
+   D. ``is_error`` ``False``, with ``"code": "SUCCESS"``
+
+.. dropdown:: Answer
+   :class-container: sd-border-success
+
+   **B**.
+
+   MCP wrote the schema of ``agv`` from the type hint ``Literal[1, 2, 3]``,
+   so 4 fails the argument check ("Input should be 1, 2 or 3"). The tool
+   never ran, so the skill gave no result code, and ``is_error`` was
+   ``True``. The call to ``robot2_move_home`` is the other case: the tool
+   ran, returned ``SUCCESS``, and ``is_error`` was ``False``.
+
+
+.. admonition:: Question 3
    :class: hint
 
    In the three-layer architecture, what does the **executive** do?
@@ -63,7 +114,7 @@ Multiple Choice (Questions 1 to 12)
    In this course the executive is a behavior tree (GP1).
 
 
-.. admonition:: Question 2
+.. admonition:: Question 4
    :class: hint
 
    In Brooks's subsumption architecture, how does a higher layer take over a
@@ -90,7 +141,7 @@ Multiple Choice (Questions 1 to 12)
    subsumption does not have: a plan and a central world model.
 
 
-.. admonition:: Question 3
+.. admonition:: Question 5
    :class: hint
 
    Which claim does the lecture give to Brooks's **1986** paper, rather than
@@ -112,60 +163,6 @@ Multiple Choice (Questions 1 to 12)
    The 1986 paper says: "Not all sensors need to feed into a central
    representation" (p. 17). The stronger claim, **A**, that a robot can work
    with no explicit world model, comes later, in the 1991 paper.
-
-
-.. admonition:: Question 4
-   :class: hint
-
-   In the class run of the toy factory, why did **plan only** recycle cells 3
-   and 5?
-
-   A. Both cells were outside 3.4 V to 3.8 V
-
-   B. The kit was already full when they arrived
-
-   C. Their picks failed, so the tester was empty
-
-   D. They were tested at tester 1 during its malfunction, and the plan read
-   the −1 V as a voltage because it never checks a tester's status
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **D**.
-
-   The trace shows ``cell 3: tester 1 reads -1.00 V -> bin`` at 36.0 s and
-   the same for cell 5 at 62.0 s. Their true voltages are 3.61 V and 3.49 V,
-   both in range, so **A** is wrong. **C** describes the two ``no cell``
-   lines, which are different steps.
-
-
-.. admonition:: Question 5
-   :class: hint
-
-   Over 1000 seeds, plan only and react only accept between 600 and 613
-   kits, with or without the malfunction. What does the lecture conclude?
-
-   A. React only is clearly better than plan only
-
-   B. The malfunction is the main reason their kits fail
-
-   C. Neither one chooses the cells, and the counts do not differ beyond
-   chance, which moves a count from 1000 runs by about 15
-
-   D. Both would reach 919 with more seeds
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **C**.
-
-   A rate from 1000 runs wanders by about
-   :math:`\sqrt{0.61 \times 0.39 / 1000} \approx 0.015`, or 15 kits in
-   1000. The counts are within that, so **A** is not supported. **B** is
-   wrong: with the malfunction off, they still accept 613 and 612. The
-   malfunction shows instead in plan only's recycled cells: 1570 with it, 28
-   without.
 
 
 .. admonition:: Question 6
@@ -222,58 +219,6 @@ Multiple Choice (Questions 1 to 12)
 .. admonition:: Question 8
    :class: hint
 
-   Which part of Nav2 is, **in our terms**, a skill below the executive and
-   not the deliberative layer?
-
-   A. The planner server, which computes a path
-
-   B. The BT Navigator
-
-   C. The client application that sends a ``NavigateToPose`` goal
-
-   D. The behavior tree XML file
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **A**.
-
-   The planner server is an action server that the behavior tree calls, like
-   the controller and behavior servers. Its name says "planner", but its
-   role is a skill. **B** is the executive
-   and **C** is the deliberative layer.
-
-
-.. admonition:: Question 9
-   :class: hint
-
-   According to the MoveIt documentation quoted in class, what runs the
-   trajectory that ``move_group`` computes?
-
-   A. ``move_group`` itself
-
-   B. The behavior tree
-
-   C. A server on the robot that serves the FollowJointTrajectoryAction
-   interface, which ``move_group`` does not provide
-
-   D. The LLM agent
-
-.. dropdown:: Answer
-   :class-container: sd-border-success
-
-   **C**.
-
-   ``move_group`` "talks to the controllers on the robot using the
-   FollowJointTrajectoryAction interface", and that server "is not provided by
-   move_group itself." In ARIAC it is the ``follow_joint_trajectory`` action
-   of each robot's joint trajectory controller. MoveIt is a motion layer: it
-   does not decide what to pick next.
-
-
-.. admonition:: Question 10
-   :class: hint
-
    Compared with the course stack, what does a **two-system VLA** such as
    Helix lack?
 
@@ -297,7 +242,7 @@ Multiple Choice (Questions 1 to 12)
    course stack, the behavior tree checks every result.
 
 
-.. admonition:: Question 11
+.. admonition:: Question 9
    :class: hint
 
    How does your team move an AGV to shipping in GP1?
@@ -320,34 +265,63 @@ Multiple Choice (Questions 1 to 12)
    the executive straight down to ARIAC, past the skills.
 
 
-.. admonition:: Question 12
+----
+
+
+True or False (Questions 10 to 17)
+==================================
+
+.. admonition:: Question 10
    :class: hint
 
-   Which is a weakness of giving **each robot its own decision maker**?
-
-   A. It is one point of failure
-
-   B. Its plans grow with the number of robots
-
-   C. The robots must agree, and a missed message can deadlock them
-
-   D. It cannot see any conflict
+   With the ``mcp`` package 2.3.0, the server class is imported with
+   ``from mcp.server.fastmcp import FastMCP``.
 
 .. dropdown:: Answer
    :class-container: sd-border-success
 
-   **C**.
+   **False.**
 
-   One decision maker per robot scales, but the robots must negotiate for
-   shared space such as the tester area. **A** and **B** are the weaknesses
-   of a central decision maker.
-
-
-----
+   In ``mcp`` 2.x the class that 1.x tutorials call ``FastMCP`` is
+   ``MCPServer``, imported from ``mcp.server.mcpserver``. In 2.3.0 the 1.x
+   import raises ``ModuleNotFoundError``, with a message that says
+   "FastMCP was renamed to MCPServer".
 
 
-True or False (Questions 13 to 17)
-==================================
+.. admonition:: Question 11
+   :class: hint
+
+   MCP wrote the ``agv`` argument of ``robot2_place_in_slot`` as an integer
+   ``enum`` of 1, 2 and 3. The Gemini declarations of the same tool use the
+   same ``enum``.
+
+.. dropdown:: Answer
+   :class-container: sd-border-success
+
+   **False.**
+
+   The Gemini declarations use ``minimum`` and ``maximum`` instead, because
+   Gemini's ``parameters`` schema allows ``enum`` for strings only. The same
+   tool can have two schemas, one written by MCP from the type hints and one
+   written for Gemini, so check what each one says.
+
+
+.. admonition:: Question 12
+   :class: hint
+
+   For GP4, the lecture recommends giving the LLM raw publish access to ROS
+   topics through ros-mcp-server.
+
+.. dropdown:: Answer
+   :class-container: sd-border-success
+
+   **False.**
+
+   ros-mcp-server lets an LLM publish and subscribe to topics, call services
+   and actions, and set parameters. Task-level tools behind the executor's guards are safer. Each team may
+   choose whether to use MCP at all; the tool schemas are the same either
+   way.
+
 
 .. admonition:: Question 13
    :class: hint

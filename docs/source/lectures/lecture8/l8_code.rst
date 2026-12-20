@@ -8,7 +8,7 @@ The L8 code runs in two ways.
   table, and the orchestrator loop on a stand-in factory
   (``orchestrator.py --fake``). These outputs repeat exactly.
 - **Against ARIAC**, in the course container: the orchestrator with Gemini
-  (``gemini-3.5-flash-lite``), the MCP server and client, and one real model
+  (``gemini-3.5-flash-lite``), and one real model
   output for the Structured Output section. ``run_sim_demo.sh`` starts ARIAC
   and the course skills server, runs one demonstration and copies its output
   back. These outputs were recorded once, on 2026-10-17. A rerun gives
@@ -82,12 +82,6 @@ same files the slides show.
    * - :download:`structured_live.py <code/structured_live.py>`
      - One real Gemini output, run through ``validator.check()``.
      - with a key
-   * - :download:`skills_mcp_server.py <code/skills_mcp_server.py>`
-     - An MCP server for ten tools (7 skills and 3 readings). Started by the client.
-     - ARIAC
-   * - :download:`skills_mcp_client.py <code/skills_mcp_client.py>`
-     - An MCP client that lists the server's tools and makes three calls.
-     - ARIAC
    * - :download:`run_cost.py <code/run_cost.py>`
      - Tokens, latency and cost of one recorded run, from its raw API
        responses.
@@ -259,8 +253,8 @@ the same listing files.
    :caption: listings_l8.json
 
 
-Against ARIAC: The Gemini and MCP Demonstrations
-------------------------------------------------
+Against ARIAC: The Gemini Demonstrations
+----------------------------------------
 
 These runs need the course container ``enpm663_skills_dev`` with ARIAC 2025
 and the course skills package (see the
@@ -345,9 +339,11 @@ The commands that made the L8 recordings:
        -- orchestrator.py --runs 2,1
    # one real output for the Structured Output section (no ARIAC)
    bash run_sim_demo.sh --lecture 8 --name structured_live --key -- structured_live.py
-   # the MCP client (no model, no key)
-   bash run_sim_demo.sh --lecture 8 --name mcp_live2 \
-       --sim config/l8_trial.yaml config/l8_user_config.yaml 1200 -- skills_mcp_client.py
+
+The MCP server and client moved to L2 on 2026-12-14: see the
+:doc:`L2 code page </lectures/lecture2/l2_code>`. They still import
+``sim_session.py`` and ``skill_tools.py`` from this lecture's ``code``
+folder.
 
 .. literalinclude:: code/run_sim_demo.sh
    :language: bash
@@ -423,43 +419,6 @@ The system message it sends, written by ``run_all.sh``:
 
 .. literalinclude:: outputs/system_message.txt
    :language: text
-
-The MCP Demonstration: ``skills_mcp_server.py`` and ``skills_mcp_client.py``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The server serves ten tools (7 skills and 3 readings). The client starts the server as a
-process with the same Python, talks to it over stdio, lists its tools and
-makes three calls. No LLM is involved: the client makes the calls a model
-would ask for. Both files need the ``mcp`` package 2.3.0, from the lecture's
-virtual environment.
-
-In ``mcp`` 2.x, the class that 1.x tutorials call ``FastMCP`` is
-``MCPServer``, imported from ``mcp.server.mcpserver``. In 2.3.0 the old
-import, ``from mcp.server.fastmcp import FastMCP``, raises
-``ModuleNotFoundError`` with a message that names the rename (read in
-``mcp/server/fastmcp.py``, 2026-10-17).
-
-.. literalinclude:: code/skills_mcp_server.py
-   :language: python
-   :caption: skills_mcp_server.py
-
-.. literalinclude:: code/skills_mcp_client.py
-   :language: python
-   :caption: skills_mcp_client.py
-
-The full recording (the MCP client against ARIAC, recorded once, on
-2026-10-17; no model runs):
-
-.. literalinclude:: outputs/mcp_live2.txt
-   :language: text
-
-``outputs/mcp_demo.txt`` holds its tool and call lines, which the slides
-show. The server also wrote one line to standard error when it refused the
-arguments of the third call:
-
-.. literalinclude:: outputs/mcp_demo_stderr.txt
-   :language: text
-
 
 .. _l8-code-real-model:
 

@@ -5,9 +5,12 @@ Lecture
 .. note::
 
    These notes follow the L2 slides shown in class, in the same order and
-   with the same sections, so you can read them at home. Every program output
-   below comes from running the toy factory, ``toy_factory.py``, with
-   Python 3.12.3 on 2026-10-12. The script and how to run it are on the
+   with the same sections, so you can read them at home. A "More detail" box
+   holds what the slides leave out. Every program output of the toy factory
+   below comes from running ``toy_factory.py`` with Python 3.12.3 on
+   2026-10-12. The agent run and the guard come from L8's recordings of
+   2026-10-17, and the MCP outputs from the MCP demonstration recorded the
+   same day. The scripts and how to run them are on the
    :doc:`code page <l2_code>`.
 
 
@@ -29,6 +32,425 @@ The Diagnostic Quiz
 
 The class results are on ELMS-Canvas: the topics most of you missed, and
 where to read about them.
+
+
+.. _l2-agentic:
+
+Agentic Physical AI in Depth
+----------------------------
+
+You know the two definitions from L1: NVIDIA's physical AI, which perceives,
+reasons and performs or orchestrates, and an agent, which runs a loop around
+a language model. This section builds on both. First, what makes a system
+agentic, and the two kinds of physical AI system. Then what an agent needs
+around its model: tools, the state of the factory on every call, and guards.
+
+What Makes a System Agentic
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+L1 defined an agent as a loop around a language model. Here is what each
+step of the loop does, and who runs it.
+
+1. **Observe:** read the state of the factory, such as the voltage testers
+   and the AGV trays.
+2. **Decide:** send the state to the model, which picks the next step.
+3. **Act:** run the tool the model chose, which in this course is a robot
+   skill.
+4. **Check:** read the result of the skill, then go back to step 1 until a
+   stop condition fires.
+
+.. admonition:: Definition: orchestrator
+   :class: note
+
+   The model does step 2 only. The program that runs the loop, the
+   **orchestrator**, does the other three and decides when to stop. It is
+   ordinary Python that your team writes and tests (L8).
+
+What Is Not an Agent
+~~~~~~~~~~~~~~~~~~~~
+
+Many programs touch a language model or a robot and are still not agents.
+The test is who chooses the next step: code written in advance, or the model.
+
+- **A fixed plan.** It runs the same steps whatever it observes. The
+  plan-only run of the toy factory, later in this lecture, never checks a
+  result.
+- **One model call.** It returns text. Nothing acts on it and nothing checks
+  it, so there is no loop.
+- **A behavior tree with no model.** It observes, acts and checks, but its
+  author wrote every choice in advance. No model picks the next step.
+
+.. note::
+
+   "Workflows are systems where LLMs and tools are orchestrated through
+   predefined code paths. Agents, on the other hand, are systems where LLMs
+   dynamically direct their own processes and tool usage."
+   (`Anthropic, Building effective agents <https://www.anthropic.com/engineering/building-effective-agents>`_,
+   December 19, 2024. It is also a required reading of this lecture.)
+
+One Agent Run on the Factory
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Here is the loop on the ARIAC factory. The goal is: "Put one Li-Ion cell from
+the conveyor into agv1 slot 1. Test its voltage on tester 1 first." The model
+chose every call below.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 8 38 38 16
+   :class: compact-table
+
+   * - **Call**
+     - **Tool the model chose**
+     - **Result**
+     - **Input tokens**
+   * - 1
+     - ``robot1_pick_from_conveyor()``
+     - SUCCESS, robot 1 holds a cell
+     - 1264
+   * - 2
+     - ``robot1_place_on_tester(1)``
+     - SUCCESS, robot 1 holds nothing
+     - 1535
+   * - 3
+     - ``robot2_pick_from_tester(1)``
+     - SUCCESS, robot 2 holds a cell
+     - 1788
+   * - 4
+     - ``robot2_place_in_slot(1, 1)``
+     - SUCCESS, robot 2 holds nothing
+     - 2045
+   * - 5
+     - text: "done"
+     - The orchestrator checks the state, then stops
+     - 2309
+
+- Arguments are shown in order: the tester, or the AGV and the slot. Calls 1
+  to 4 run the loop four times. In call 5 the model says "done"; the
+  orchestrator checks in code that slot 1 is occupied and that the cell's
+  voltage is from 3.4 V to 3.8 V, and only then stops.
+- Recorded once, on 2026-10-17, with Gemini (``gemini-3.5-flash-lite``); a
+  rerun gives different answers. Source:
+  ``lecture8/outputs/listings/run1_calls.txt``. L8 shows the code and counts
+  the cost.
+
+Perform and Orchestrate
+~~~~~~~~~~~~~~~~~~~~~~~
+
+NVIDIA's definition of physical AI ends with two verbs: "perform or
+orchestrate" (L1). They name two kinds of system, which put the learning in
+different places.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
+   :class: compact-table
+
+   * -
+     - **Perform**
+     - **Orchestrate**
+   * - Who produces the motion
+     - A learned model, such as a vision-language-action (VLA) model, maps
+       camera images and an instruction to robot actions
+     - Classical skills (MoveIt 2) move the arm; an agent decides which skill
+       runs next
+   * - What is learned
+     - The motion policy itself
+     - The decisions, and the descriptions of what the cameras see
+   * - What you can read afterwards
+     - Hard to trace inside a learned policy
+     - Each tool call and its arguments
+   * - On the ARIAC step "put the cell in agv1 slot 1"
+     - The model outputs the arm's motion
+     - The agent calls the tool ``robot2_place_in_slot``
+
+.. important::
+
+   This course builds the orchestrate kind. It needs no policy training and
+   no GPU (L1). The end-to-end alternative section, later in this lecture,
+   looks at the perform kind, and L13 covers it in full.
+
+What an Agent Needs Around a Model
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A language model takes messages and returns text. It moves no robot and keeps
+nothing between calls. Three things around it make an agent.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 36 49
+   :class: compact-table
+
+   * - **Need**
+     - **What it does**
+     - **In the run above**
+   * - Tools
+     - They list the actions the model may ask for
+     - Ten tools: the seven skill actions of the two robots, and three
+       readings (testers, conveyor, one AGV)
+   * - State on every call
+     - The model keeps nothing, so the program sends the goal, the
+       observation and the history each time
+     - Call 1 sent 1 message (1264 input tokens); call 5 sent 9 messages
+       (2309 input tokens)
+   * - Guards
+     - Code that checks a call before a robot moves
+     - A pick from a tester that reads 0.00 V is refused (next section)
+
+The model asks for a call. Your code checks it and runs it. In the
+three-layer pattern later in this lecture, the agent is the deliberative
+layer, and the checks run before a call reaches the layers below.
+
+A Guard Refuses a Call
+~~~~~~~~~~~~~~~~~~~~~~
+
+Here the model asks for a pick from an empty tester. The guard in the
+orchestrator refuses it, so no robot moves.
+
+.. literalinclude:: ../lecture8/outputs/listings/run2.txt
+   :language: text
+   :caption: lecture8/outputs/listings/run2.txt
+
+1. The model asks robot 2 to pick from tester 1. Scripted model: fixed
+   replies. The calls ran against ARIAC, so the readings come from the
+   simulation.
+2. The orchestrator reads tester 1: 0.00 V. Below 0.5 V means no cell (a
+   limit chosen in the skills tests), so the guard refuses the call. The
+   refusal goes back to the model as a message.
+3. The model repeats the call and tester 1 reads 0.04 V, still below 0.5 V.
+   Two refused calls in a row reach the limit of 2 (chosen for this example),
+   so the orchestrator stops.
+
+
+.. _l2-tool-calling-mcp:
+
+Tool Calling and MCP
+--------------------
+
+You know what an agent needs around its model. This section builds on the
+first need, tools: how a model asks for a tool, and how your program runs
+it. Then the Model Context Protocol (MCP) in full: a standard way to serve
+the same tools to any agent application. A recorded demonstration runs an MCP
+server with ten tools, seven skills and three readings, listed and called
+from a client against ARIAC.
+
+What a Tool Is
+~~~~~~~~~~~~~~
+
+The model knows a tool only by a name, a description and typed parameters.
+This is one of the ten tools of the factory run, as the model sees it.
+
+.. literalinclude:: ../lecture8/code/skill_tools.py
+   :language: python
+   :lines: 84-93
+   :linenos:
+   :caption: lecture8/code/skill_tools.py (excerpt)
+
+1. Line 1, the **name**: what the model writes to ask for the tool.
+2. Lines 2 to 7, the **description**: what the tool does, what it needs and
+   what it returns. It is all the model knows about the tool, so it states the
+   preconditions and the failure result.
+3. Line 8, the **parameters**: ``_int(1, 3, ...)`` writes an integer from 1
+   to 3 with a description, so ``agv`` is 1 to 3 and ``slot`` is 1 to 4.
+
+How a Tool Call Runs
+~~~~~~~~~~~~~~~~~~~~
+
+The model never runs a tool. It returns a call, and your program decides
+whether to run it. These are the steps for call 4 of the factory run.
+
+1. The program sends the goal, the state, the history and the tool list to the
+   model.
+2. The model returns a **tool call**: the tool's name and its arguments as
+   JSON.
+3. The program checks the call. If the checks pass, it runs the skill.
+4. The program sends the result back to the model as a message, and the loop
+   goes on.
+
+Call 4 of the recording (``lecture8/outputs/listings/run1_calls.txt``):
+
+.. code-block:: text
+
+     model:  robot2_place_in_slot({"agv": 1, "slot": 1})
+     result: {"code": "SUCCESS", "holding": "NOTHING", "message": "done ...
+
+Each model API has its own format for the call and the result. L8 shows
+Gemini's fields, designs the tools and builds the checks.
+
+MCP Against Your Own Tool List
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+So far the tool list sits in your orchestrator's code. MCP moves it into a
+server that any agent application can ask. The tools themselves do not
+change.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 17 41 42
+   :class: compact-table
+
+   * -
+     - **Tool list in your orchestrator**
+     - **Tool list on an MCP server**
+   * - Where it is written
+     - In your code, by hand, in the model API's format
+     - In the server; MCP writes each input schema from the function's type
+       hints
+   * - How the client learns it
+     - It already holds the list
+     - It sends ``tools/list``
+   * - How a call is sent
+     - The orchestrator calls the function in its own code
+     - The client sends ``tools/call`` to the server
+   * - Who can use the tools
+     - That orchestrator
+     - Any agent framework with an MCP client
+   * - Example schema for ``tester`` 1 to 2
+     - Gemini declaration with ``minimum`` and ``maximum``
+     - An integer ``enum`` of 1 and 2
+
+.. important::
+
+   The tool schemas are the same either way. MCP changes only how the
+   orchestrator lists the tools and sends the calls.
+
+MCP: Hosts, Clients and Servers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Definition: Model Context Protocol (MCP)
+   :class: note
+
+   The **Model Context Protocol (MCP)** is an open protocol between agent
+   applications and the servers that provide tools.
+
+.. figure:: /_static/images/l2/mcp_client_server.svg
+   :alt: A dashed blue frame, tag 1, holds an orange LLM block, a blue Orchestrator block and, below them, a blue MCP client block, tag 2. Arrows labeled tools/list and tools/call go right from the client to an MCP server frame, tag 3, and an arrow labeled results comes back. The server holds three blocks: 10 tools: robot1_..., robot2_..., read_...; Resources; and Prompts. An arrow goes from the tools block to a green block, tag 4, labeled Skill actions, ARIAC topics.
+   :width: 90%
+   :align: center
+
+   An MCP host, client and server, and the skill actions and ARIAC topics
+   behind the tools.
+
+The tags, with the definitions quoted from the
+`MCP architecture overview <https://modelcontextprotocol.io/docs/learn/architecture>`_
+(spec version 2026-07-28):
+
+1. **MCP host:** "The AI application that coordinates and manages one or
+   multiple MCP clients".
+2. **MCP client:** keeps a connection to one server.
+3. **MCP server:** "A program that provides context to MCP clients".
+4. The skill actions and ARIAC topics behind the tools.
+
+What a Server Offers
+~~~~~~~~~~~~~~~~~~~~
+
+A server can offer three kinds of things, and a client talks to it in JSON
+messages. The figure shows all three; the course's server fills in tools
+only.
+
+Three core primitives a server can expose:
+
+- **Tools:** "Executable functions that AI applications can invoke to perform
+  actions".
+- **Resources:** "Data sources that provide contextual information to AI
+  applications".
+- **Prompts:** "Reusable templates that help structure interactions with
+  language models".
+
+Messages:
+
+- MCP messages are **JSON-RPC 2.0** messages (a standard format for a request
+  and its response in JSON). A client finds the tools with ``tools/list`` and
+  runs one with ``tools/call``.
+- Two transports: **stdio**, for a local server started as a process, and
+  **Streamable HTTP**, for a remote one.
+- Write the robot tools once as an MCP server, and any agent framework with
+  an MCP client can use them.
+
+Demonstration: A Server for the Skill Tools
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: code/skills_mcp_server.py
+   :language: python
+   :lines: 14-25
+   :linenos:
+   :caption: lecture2/code/skills_mcp_server.py (excerpt)
+
+- The loop serves each of the ten tools: name and description from
+  ``DECLARATIONS``, function from ``SkillTools``. MCP writes each input schema
+  from the type hints.
+- The server uses the Python ``mcp`` package 2.3.0, in the lecture's virtual
+  environment. ``MCPServer`` is the class that 1.x tutorials call
+  ``FastMCP``. In 2.3.0, ``mcp/server/fastmcp.py`` holds only a message:
+  its docstring says "``FastMCP`` is now
+  ``mcp.server.mcpserver.MCPServer``", and importing it raises
+  ``ModuleNotFoundError``.
+- ``sim_session.py`` and ``skill_tools.py`` stay in ``lecture8/code``. The
+  script adds that folder to ``sys.path``.
+
+.. dropdown:: More detail: A client that calls three tools
+
+   .. literalinclude:: code/skills_mcp_client.py
+      :language: python
+      :lines: 29-38
+      :caption: lecture2/code/skills_mcp_client.py (excerpt)
+
+   - ``client`` is connected to ``skills_mcp_server.py``, which the client
+     started as a process; they talk over stdio. Before this loop, the client
+     lists the tools: each one's name, and one line per argument.
+   - ``CALLS`` holds three calls. No LLM is involved: the client makes the calls
+     a model would ask for.
+
+
+Output: The Tool List
+~~~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: outputs/listings/mcp_tools.txt
+   :language: text
+
+The MCP client against ARIAC, recorded once, on 2026-10-17. No model runs.
+
+Output: Three Calls
+~~~~~~~~~~~~~~~~~~~
+
+.. literalinclude:: outputs/listings/mcp_calls.txt
+   :language: text
+
+The same recording as the tool list.
+
+Reading the Tool List and the Calls
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. The server lists the ten tools. A tool with arguments shows one line per
+   argument.
+2. MCP wrote each schema from the type hints: ``Literal[1, 2]`` became an
+   integer ``enum``. The Gemini declarations use ``minimum`` and ``maximum``
+   instead, because Gemini's ``parameters`` schema allows ``enum`` for strings
+   only.
+3. ``read_testers`` returns both testers: 0.024 V and −0.005 V, both
+   ``OPERATIONAL``. Both are below 0.5 V, so both are empty.
+4. ``robot2_move_home`` ran and parked robot 2: ``SUCCESS``, holding
+   ``NOTHING``. The tool ran, so ``is_error`` is ``False``.
+5. AGV 4 fails the server's own argument check ("Input should be 1, 2 or
+   3"), so the tool never ran and ``is_error`` is ``True``.
+
+How the Course Uses MCP
+~~~~~~~~~~~~~~~~~~~~~~~
+
+An MCP server can also give a model raw access to ROS. The course uses
+task-level tools instead, and lets each team choose whether to use MCP.
+
+`ros-mcp-server <https://github.com/robotmcp/ros-mcp-server>`_ connects to a
+robot through rosbridge. It lets an LLM publish and subscribe to topics, call
+services and actions, and set parameters.
+
+For GP4:
+
+- Task-level tools behind the executor's guards are safer than raw publish
+  access to ROS topics.
+- Each team chooses whether to use MCP. The tool schemas are the same either
+  way; MCP changes only how the orchestrator lists the tools and sends the
+  calls (``tools/list``, ``tools/call``).
 
 
 .. _l2-classical:
@@ -261,43 +683,6 @@ the duration in ARIAC's example configuration); seed 1.
    failures, so every run with seed 1 repeats exactly.
 
 
-Architecture 1: Plan Only
-~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: code/toy_factory.py
-   :language: python
-   :lines: 161-171
-   :caption: lecture2/code/toy_factory.py (excerpt)
-
-- The plan is made once, at :math:`t = 0`: testers 1, 2, 1, 2, and so on.
-- Its only branch is in ``sort_cell``: a reading inside 3.4 V to 3.8 V goes
-  to AGV 1, any other reading to the recycling bin.
-- The code never checks a skill result or a tester status.
-
-
-Architecture 2: React Only
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. literalinclude:: code/toy_factory.py
-   :language: python
-   :lines: 175-191
-   :caption: lecture2/code/toy_factory.py (excerpt)
-
-Each pass of the loop looks at what the sensors show now. It checks both
-testers against rules 2 and 3, then checks rule 4, so several rules can fire
-in one pass:
-
-1. Rule 1: four cells on AGV 1's tray, so ship.
-2. Rule 2: a tester holds a cell and reads −1 V with ``MALFUNCTIONING``, and
-   the other tester is free, so move the cell there.
-3. Rule 3: a tester holds a cell and works, so sort the cell on that one
-   reading.
-4. Rule 4 (below the excerpt): a cell is waiting and a tester is free and
-   working, so pick the cell into it. A failed pick just fires the rule again.
-
-It acts on one reading, with no average and no record of the tray.
-
-
 Architecture 3: The Executive Retries and Moves the Cell
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -375,35 +760,6 @@ they arrive. The kits:
    two extra cells are about 2 × 14 = 28 s of the 107 − 74 = 33 s.
 
 
-Plan Only and React Only, Step by Step
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Each trace line gives the toy's clock, then what happened. A line such as
-``cell 1: tester 1 reads 3.72 V -> AGV 1`` means: the average of the readings
-of cell 1 at tester 1 was 3.72 V, and the cell went to AGV 1.
-
-.. literalinclude:: outputs/plan_only.txt
-   :language: text
-   :caption: lecture2/outputs/plan_only.txt
-
-- Cells 3 and 5 reach tester 1 while it malfunctions. The plan reads −1.00 V
-  as a voltage, finds it out of range, and recycles two good cells.
-- ``no cell``: a pick failed. The next step still reads the tester, which is
-  empty (about 0 V).
-
-.. literalinclude:: outputs/react_only.txt
-   :language: text
-   :caption: lecture2/outputs/react_only.txt
-
-- At 20.5 s rule 2 moves cell 2 away from the malfunctioning tester 1:
-  reaction handles the malfunction well.
-- Then it puts the first four in-range cells on the tray, because it keeps no
-  record of the tray.
-- Each of its readings is one reading, not an average of 10, so it carries
-  the full 0.05 V noise. Cell 2, whose true voltage is 3.74 V, reads 3.78 V
-  here.
-
-
 Three Layers, Step by Step
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -424,43 +780,323 @@ Exercise 1 on the :doc:`exercises page <l2_exercises>` finishes the kit with
 cells 4 to 6.
 
 
-The Same Run with 1000 Seeds
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. dropdown:: More detail: Architecture 1 and 2, the code
 
-One run could be luck. ``--sweep 1000`` runs each architecture on seeds 1 to
-1000 and counts how each run ended.
+   **Architecture 1: Plan Only**
 
-.. literalinclude:: outputs/sweep.txt
-   :language: text
-   :caption: lecture2/outputs/sweep.txt
+   .. literalinclude:: code/toy_factory.py
+      :language: python
+      :lines: 161-171
+      :caption: lecture2/code/toy_factory.py (excerpt)
 
-The same sweep with the malfunction switched off:
+   - The plan is made once, at :math:`t = 0`: testers 1, 2, 1, 2, and so on.
+   - Its only branch is in ``sort_cell``: a reading inside 3.4 V to 3.8 V goes
+     to AGV 1, any other reading to the recycling bin.
+   - The code never checks a skill result or a tester status.
 
-.. literalinclude:: outputs/sweep_off.txt
-   :language: text
-   :caption: lecture2/outputs/sweep_off.txt
+   **Architecture 2: React Only**
 
-- **Columns:** kits accepted; kits rejected for the kit total, for a cell out
-  of range, or for fewer than four cells; clean stops; in-range cells
-  recycled, all runs together.
-- **Plan only and react only** accept 600 to 613 kits, with or without the
-  malfunction: nobody chooses the cells. A rate from 1000 runs wanders by
-  about :math:`\sqrt{0.61 \times 0.39 / 1000} \approx 0.015` by chance alone
-  (15 kits in 1000), so these counts do not differ beyond chance.
-- **The malfunction shows in plan only's recycled cells:** 1570 with it, 28
-  without.
-- **Three layers** accepts 919 kits. It has 70 clean stops: a grasp failed
-  three times in 36 runs, and the 10 cells ran out in 34. Its other 11
-  failures (7 + 4) come from reading noise: an average of 10 readings still
-  wanders by about :math:`0.05 / \sqrt{10} \approx 0.016` V.
+   .. literalinclude:: code/toy_factory.py
+      :language: python
+      :lines: 175-191
+      :caption: lecture2/code/toy_factory.py (excerpt)
 
-.. admonition:: Definition: clean stop
-   :class: note
+   Each pass of the loop looks at what the sensors show now. It checks both
+   testers against rules 2 and 3, then checks rule 4, so several rules can fire
+   in one pass:
 
-   A system **stops cleanly** when it cannot finish a task and stops on
-   purpose, with a reason, instead of going on with bad data. In the toy the
-   three-layer run ends with ``stopped cleanly:`` and the failure that moved
-   up.
+   1. Rule 1: four cells on AGV 1's tray, so ship.
+   2. Rule 2: a tester holds a cell and reads −1 V with ``MALFUNCTIONING``, and
+      the other tester is free, so move the cell there.
+   3. Rule 3: a tester holds a cell and works, so sort the cell on that one
+      reading.
+   4. Rule 4 (below the excerpt): a cell is waiting and a tester is free and
+      working, so pick the cell into it. A failed pick just fires the rule again.
+
+   It acts on one reading, with no average and no record of the tray.
+
+
+.. dropdown:: More detail: Plan only and react only, step by step
+
+   Each trace line gives the toy's clock, then what happened. A line such as
+   ``cell 1: tester 1 reads 3.72 V -> AGV 1`` means: the average of the readings
+   of cell 1 at tester 1 was 3.72 V, and the cell went to AGV 1.
+
+   .. literalinclude:: outputs/plan_only.txt
+      :language: text
+      :caption: lecture2/outputs/plan_only.txt
+
+   - Cells 3 and 5 reach tester 1 while it malfunctions. The plan reads −1.00 V
+     as a voltage, finds it out of range, and recycles two good cells.
+   - ``no cell``: a pick failed. The next step still reads the tester, which is
+     empty (about 0 V).
+
+   .. literalinclude:: outputs/react_only.txt
+      :language: text
+      :caption: lecture2/outputs/react_only.txt
+
+   - At 20.5 s rule 2 moves cell 2 away from the malfunctioning tester 1:
+     reaction handles the malfunction well.
+   - Then it puts the first four in-range cells on the tray, because it keeps no
+     record of the tray.
+   - Each of its readings is one reading, not an average of 10, so it carries
+     the full 0.05 V noise. Cell 2, whose true voltage is 3.74 V, reads 3.78 V
+     here.
+
+
+.. dropdown:: More detail: The same run with 1000 seeds
+
+   One run could be luck. ``--sweep 1000`` runs each architecture on seeds 1 to
+   1000 and counts how each run ended.
+
+   .. literalinclude:: outputs/sweep.txt
+      :language: text
+      :caption: lecture2/outputs/sweep.txt
+
+   The same sweep with the malfunction switched off:
+
+   .. literalinclude:: outputs/sweep_off.txt
+      :language: text
+      :caption: lecture2/outputs/sweep_off.txt
+
+   - **Columns:** kits accepted; kits rejected for the kit total, for a cell out
+     of range, or for fewer than four cells; clean stops; in-range cells
+     recycled, all runs together.
+   - **Plan only and react only** accept 600 to 613 kits, with or without the
+     malfunction: nobody chooses the cells. A rate from 1000 runs wanders by
+     about :math:`\sqrt{0.61 \times 0.39 / 1000} \approx 0.015` by chance alone
+     (15 kits in 1000), so these counts do not differ beyond chance.
+   - **The malfunction shows in plan only's recycled cells:** 1570 with it, 28
+     without.
+   - **Three layers** accepts 919 kits. It has 70 clean stops: a grasp failed
+     three times in 36 runs, and the 10 cells ran out in 34. Its other 11
+     failures (7 + 4) come from reading noise: an average of 10 readings still
+     wanders by about :math:`0.05 / \sqrt{10} \approx 0.016` V.
+
+   .. admonition:: Definition: clean stop
+      :class: note
+
+      A system **stops cleanly** when it cannot finish a task and stops on
+      purpose, with a reason, instead of going on with bad data. In the toy the
+      three-layer run ends with ``stopped cleanly:`` and the failure that moved
+      up.
+
+
+.. dropdown:: More detail: Take-home exercises on plan only
+
+   These two take-home exercises used to be on the
+   :doc:`exercises page <l2_exercises>`. They need the plan only trace, the
+   plan only code and the 1000-seed sweep above, which are not in the slides,
+   so they sit here. They are not graded.
+
+   **Exercise A. Move the Malfunction to Tester 2**
+
+      **Goal**
+
+      Predict how a fixed plan behaves when the other tester malfunctions, then
+      check whether one good run means the architecture works.
+
+      .. raw:: html
+
+         <hr>
+
+      **Part A. Predict the plan only trace**
+
+      You will run ``python3 toy_factory.py --arch "plan only" --tester 2``.
+      Tester 2 now malfunctions from 20 s to 65 s, and tester 1 works all the
+      time. Use the step times on the :doc:`code page <l2_code>` (pick 4 s,
+      place 3 s, 10 readings 1 s, tray 6 s, bin 4 s) and the class trace
+      ``outputs/plan_only.txt``.
+
+      1. The plan still sends cells to testers 1, 2, 1, 2, and so on. At what
+         time is each of the first five tests logged, and which tests fall
+         inside 20 s to 65 s at tester 2?
+      2. Which cells go to the bin as a result?
+      3. The grasp failures come from their own random number generator, one
+         draw per pick. Which picks fail, and where do the two ``no cell`` lines
+         appear?
+      4. Which four cells end on AGV 1? Using their true voltages from
+         ``outputs/summary.txt``, is the kit accepted?
+
+      .. raw:: html
+
+         <hr>
+
+      **Part B. Run it**
+
+      5. Run the command and compare with your prediction.
+      6. Then run ``python3 toy_factory.py --sweep 1000 --tester 2`` and
+         compare the plan only row with ``outputs/sweep.txt``. Does plan only
+         work when tester 2 malfunctions?
+
+      .. dropdown:: Solution
+         :color: success
+
+         **Question 1.** Each test logs after a pick (4 s), a place (3 s) and
+         10 readings (1 s): 8 s after the step starts.
+
+         1. Cell 1 at tester 1: 0 + 8 = 8.0 s. Tray: 8 + 6 = 14 s.
+         2. Cell 2 at tester 2: 14 + 8 = 22.0 s. Its readings run from 21 s to
+            22 s: inside the malfunction.
+         3. Cell 2 reads −1.00 V and goes to the bin: 22 + 4 = 26 s.
+         4. Cell 3 at tester 1: 26 + 8 = 34.0 s. Tray: 34 + 6 = 40 s.
+         5. Cell 4 at tester 2: 40 + 8 = 48.0 s, inside the malfunction. Bin:
+            48 + 4 = 52 s.
+         6. Cell 5 at tester 1: 52 + 8 = 60.0 s. Tray: 60 + 6 = 66 s.
+
+         **Question 2.** Cells 2 and 4. Both are good cells (3.74 V and 3.52 V).
+
+         **Question 3.** The grasp generator gives one number per pick, in the
+         same order whatever the testers do, so the picks fail as in class: the
+         6th and 7th picks fail and the 8th succeeds. So the ``no cell`` lines come at
+         66 + 8 = 74.0 s (tester 2, which works again after 65 s) and, after a
+         4 s move to the bin, at 78 + 8 = 86.0 s (tester 1). The 8th pick brings
+         cell 6 to tester 2, logged at 90 + 8 = 98.0 s.
+
+         **Question 4.** Cells 1, 3, 5 and 6:
+         3.73 + 3.61 + 3.49 + 3.60 = 14.43 V, inside 14.25 V to 14.55 V. The kit
+         is accepted, and it ships at 98 + 6 + 10 = 114 s.
+
+         **Question 5.** The run gives:
+
+         .. code-block:: text
+
+               8.0 s  cell 1: tester 1 reads  3.72 V -> AGV 1
+              22.0 s  cell 2: tester 2 reads -1.00 V -> bin
+              34.0 s  cell 3: tester 1 reads  3.59 V -> AGV 1
+              48.0 s  cell 4: tester 2 reads -1.00 V -> bin
+              60.0 s  cell 5: tester 1 reads  3.48 V -> AGV 1
+              74.0 s  no cell: tester 2 reads -0.03 V -> bin
+              86.0 s  no cell: tester 1 reads -0.02 V -> bin
+              98.0 s  cell 6: tester 2 reads  3.57 V -> AGV 1
+             114.0 s  kit accepted: total 14.43 V
+
+         **Question 6.** The sweep gives:
+
+         .. code-block:: text
+
+            seeds 1 to 1000, malfunction on
+                          accepted    total bad cell    short  stopped  binned
+            plan only          582      387       12       19        0    1554
+            react only         609      346       45        0        0     177
+            three layers       919        4        6        0       71      42
+
+         Plan only accepts 582 kits, against 600 with tester 1. The difference
+         is 18 kits, close to one chance-wander (15 kits in 1000, from the
+         lecture), so it is not a clear change. It still recycles 1554 good cells. Seed 1
+         was a lucky run: plan only did not choose cells 1, 3, 5 and 6, it got
+         them. One run is one sample.
+
+   .. raw:: html
+
+      <hr>
+
+   **Exercise B. Give Plan Only a Status Check**
+
+      **Goal**
+
+      Add one executive behavior to the fixed plan, and see what it fixes and
+      what it does not.
+
+      .. raw:: html
+
+         <hr>
+
+      **The change**
+
+      In ``plan_only``, replace the line that ignores the status:
+
+      .. code-block:: python
+
+         # old
+                 v, _ = average(f, n)         # status not checked
+                 sort_cell(f, n, v)
+
+         # new
+                 v, s = average(f, n)
+                 if s == MALFUNCTIONING:      # new rule: check the status
+                     f.tester_to_tester(n, 3 - n)
+                     n = 3 - n
+                     v, s = average(f, n)
+                 sort_cell(f, n, v)
+
+      The plan now does what the three-layer executive does at a malfunction:
+      it moves the cell to the other tester and reads again. It still has no
+      planner.
+
+      .. raw:: html
+
+         <hr>
+
+      **Part A. Predict seed 1**
+
+      1. Run ``python3 toy_factory.py --arch "plan only"`` in your head. What
+         happens to cell 3? (The move is not logged: only ``sort_cell`` writes a
+         line.)
+      2. Which four cells end on AGV 1, and is the kit accepted? At what time
+         does the run end?
+
+      .. raw:: html
+
+         <hr>
+
+      **Part B. Predict the sweep**
+
+      3. Before running ``python3 toy_factory.py --sweep 1000``, predict the
+         plan only row: about how many in-range cells are recycled now, and about
+         how many kits are accepted? Use ``outputs/sweep.txt`` and
+         ``outputs/sweep_off.txt``.
+      4. Run both commands and compare.
+      5. Which layer did you add to plan only, and what does the result say
+         about the missing one?
+
+      .. dropdown:: Solution
+         :color: success
+
+         **Question 1.** Cell 3 reaches tester 1 during the malfunction, as in
+         class. Its 10 readings end at 36.0 s with ``MALFUNCTIONING``. The new
+         rule moves it to tester 2 (4 s) and reads again (1 s), so it is logged
+         at 36 + 4 + 1 = 41.0 s at tester 2, at 3.60 V, the same reading the
+         three-layer run got.
+
+         **Question 2.** Cell 3 is no longer recycled, and the next pick
+         succeeds, so cells 1, 2, 3 and 4 fill the tray. Their true total is
+         3.73 + 3.74 + 3.61 + 3.52 = 14.60 V: **rejected**, the same kit as react
+         only. Timing: cell 3 to the tray ends at 41 + 6 = 47 s; cell 4 is logged
+         at 47 + 8 = 55.0 s (tester 2); tray and ship take 55 + 6 + 10 = 71 s.
+
+         .. code-block:: text
+
+               8.0 s  cell 1: tester 1 reads  3.72 V -> AGV 1
+              22.0 s  cell 2: tester 2 reads  3.72 V -> AGV 1
+              41.0 s  cell 3: tester 2 reads  3.60 V -> AGV 1
+              55.0 s  cell 4: tester 2 reads  3.49 V -> AGV 1
+              71.0 s  kit rejected: total 14.60 V is outside 14.25 to 14.55 V
+
+         **Question 3.** The recycled count should drop from 1570 to near the 28
+         of the no-malfunction sweep, because the status check removes the −1 V
+         readings. The accepted count should stay near 600 to 613, because still
+         nobody chooses the cells.
+
+         **Question 4.**
+
+         .. code-block:: text
+
+            seeds 1 to 1000, malfunction on
+                          accepted    total bad cell    short  stopped  binned
+            plan only          615      371       13        1        0      30
+            react only         612      343       45        0        0     177
+            three layers       919        4        7        0       70      43
+
+         Recycled cells: 30. Accepted: 615, 15 more than 600, which is about one
+         chance-wander (15 kits in 1000): no clear change. The other two rows
+         are unchanged, because the change touched only ``plan_only``.
+
+         **Question 5.** You added an executive behavior: the failure is seen
+         and handled where it is seen. It stops the loss of good cells. It does
+         not choose a kit: the kit is still whatever four cells come first, so
+         about 4 kits in 10 are rejected. Choosing the cells is the
+         deliberative layer's job.
 
 
 .. _l2-malfunction-story:
@@ -552,14 +1188,12 @@ Steps 7 and 8: Recovery, and a Summary Table
    (your behavior tree) decides what to do next.
 
 
-.. _l2-real-software:
+.. dropdown:: More detail: Three Layers in Nav2 and MoveIt
 
-Three Layers in Nav2 and MoveIt
--------------------------------
+   This section looks at Nav2 (ROS 2 navigation) and MoveIt (motion planning),
+   quoted from their documentation. The layer names are
+   ours: the documentation uses its own words.
 
-This section looks at Nav2 (ROS 2 navigation) and MoveIt (motion planning),
-quoted from their documentation. The layer names are
-ours: the documentation uses its own words.
 
 Nav2: A Behavior Tree Calls the Servers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -869,13 +1503,11 @@ VLA and Modular Stack Compared
    the fourth: new tasks need new skills.
 
 
-.. _l2-multi-robot:
+.. dropdown:: More detail: Multi-Robot Coordination
 
-Multi-Robot Coordination
-------------------------
+   ARIAC 2025 has two inspection robots, two assembly robots, a gantry welder and
+   three AGVs. They share one workspace and one set of orders.
 
-ARIAC 2025 has two inspection robots, two assembly robots, a gantry welder and
-three AGVs. They share one workspace and one set of orders.
 
 Shared Space and What a Collision Costs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

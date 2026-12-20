@@ -6,7 +6,7 @@ LLM Prompting and Structured Output
    :class: important
 
    This page is **pre-read material**. It covers what
-   :doc:`L8 </lectures/lecture8/l8_index>` assumes you already know: what a
+   L8 assumes you already know: what a
    call to a large language model (LLM) looks like, why the model keeps
    nothing between calls, what a token is, where the API key lives, and how
    to read JSON and a JSON Schema.
@@ -16,7 +16,7 @@ LLM Prompting and Structured Output
    retry, and tool calling. This page does not cover those.
 
 The examples on this page use Anthropic's Python SDK. The L8 demonstrations
-use Google's Gemini (see the :doc:`L8 code page </lectures/lecture8/l8_code>`).
+use Google's Gemini.
 **The course's LLM provider is Google Gemini.** GP4 and the final demo also allow a local
 open-weight model (see the :doc:`AI Access </ariac/ai_setup>` page). Every idea here holds
 for Gemini and the other providers too; only the field names change.
@@ -365,8 +365,7 @@ variable** is a name and a value that your shell hands to every program it
 starts. Programs read it at run time, so the key never appears in your code.
 The SDK looks for ``ANTHROPIC_API_KEY`` by itself; other providers use their
 own names. (The L8 demonstrations keep the Gemini key in a file that only
-its owner can read; the :doc:`L8 code page </lectures/lecture8/l8_code>` shows
-how.)
+its owner can read.)
 
 .. code-block:: bash
 
@@ -596,15 +595,15 @@ Where L8 Takes Over
 You now know what goes into a call, what comes back, and how to read the
 JSON on both sides. L8 builds on it:
 
-- :ref:`The LLM as a function <l8-llm-as-function>`: what "nothing kept"
+- The LLM as a function: what "nothing kept"
   means for a program that moves robots.
-- :ref:`Prompt structure for a planner <l8-prompt-structure>`: the system
+- Prompt structure for a planner: the system
   message and the user message.
-- :ref:`Structured output <l8-structured-output>`: a schema for one AGV move,
+- Structured output: a schema for one AGV move,
   the validation steps, semantic checks and a bounded retry.
-- :ref:`Tool calling and MCP <l8-tool-calling>`: how the model asks to run a
-  tool. The :doc:`MCP pre-read <mcp>` comes before it.
-- :ref:`Context, cost and latency <l8-context-cost-latency>`: how the tokens
+- Tool calling: how the model asks to run a tool.
+  L2 already covered MCP; see the :doc:`MCP pre-read <mcp>`.
+- Context, cost and latency: how the tokens
   of each call add up over an agent run.
 
 

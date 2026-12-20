@@ -97,9 +97,10 @@ How the Course Runs
   group projects, outside class.
 - **Workload.** Expect about 4 hours a week on group project work early on,
   and 6 to 8 hours a week per student for the later projects.
-- **Grades.** Final project 60% (GP1 to GP4 at 10% each, final demo at 20%),
-  five quizzes 25%, peer-review contribution 15%. There is no final exam.
-  See :doc:`the syllabus </syllabus/index>`.
+- **Grades.** Final project 75% (GP1 to GP4 at 12.5% each, final demo at
+  25%), five quizzes 25%. Peer review is part of every project grade: each of
+  the five project grades is 60% team grade and 40% peer review score. There
+  is no final exam. See :doc:`the syllabus </syllabus/index>`.
 - **Quizzes.** Five quizzes at the start of class, 20 minutes each, closed
   notes, no AI. Quiz 1 is in Week 4 and covers L1 to L3. No quiz is dropped.
 - **Late work.** 10% of the project grade per calendar day, up to 3 days.
@@ -119,27 +120,27 @@ How the Course Runs
      - Behavior tree that builds one kit
      - Week 2
      - Week 5
-     - 10%
+     - 12.5%
    * - GP2
      - Cell inspection from lidar point clouds
      - Week 5
      - Week 7
-     - 10%
+     - 12.5%
    * - GP3
      - PDDL planner and behavior-tree executor
      - Week 7
      - Week 10
-     - 10%
+     - 12.5%
    * - GP4
      - LLM agent with VLM grounding
      - Week 10
      - Week 13
-     - 10%
+     - 12.5%
    * - Final demo
      - Task 1 and Task 2 on an unseen trial
      - Week 12
      - Week 15
-     - 20%
+     - 25%
 
 Each project extends the previous one: after GP1, your team builds on its own
 earlier submission. GP1 comes with a starter tree. Weeks 2 and 3 go to setup,
@@ -152,8 +153,15 @@ ARIAC trial, on one machine, before the Week 15 class, so every run has the
 same hardware. In class, each team presents its recorded run for 5 to 6 minutes.
 
 **Teams and peer review.** Teams of three form in Week 2, when GP1 is posted,
-and post a one-page team charter on ELMS before L3. After each project you rate
-each teammate (see :ref:`peer-evaluation`).
+and post a one-page team charter on ELMS before L3. Peer review is inside every
+project grade: each of the five project grades (GP1 to GP4 and the final demo)
+is 60% team grade and 40% peer review score. Within 48 hours of every project
+deadline and of the final demo, you fill in the :doc:`peer review form
+</assignments/peer_review>` on the course site: you rate each teammate, and
+yourself, on five criteria and write one sentence about what each person
+contributed. Your score is 40 × F, capped at 40, where F is your mean received
+rating divided by your team's mean, kept between 0.6 and 1.1 (see
+:ref:`peer-evaluation`).
 
 **AI policy.** AI tools are **required** in GP4 and the final demo, because
 the system your team builds calls an LLM and a VLM. You may not submit
@@ -837,6 +845,8 @@ Next Class
 **L2: System Architectures for Agentic Robotics** (Wednesday,
 February 3):
 
+- A deep dive on agentic physical AI, then tool calling and the Model Context
+  Protocol (MCP).
 - Classical robot architectures and the three-layer architecture.
 - Which part of a robot system runs the LLM agent, and which runs the VLM.
 - Teams form, and GP1 is posted.
@@ -846,4 +856,5 @@ February 3):
 - Install Ubuntu 24.04, ROS 2 Jazzy and ARIAC 2025 with the
   :doc:`ARIAC Testbed </ariac/ariac>` pages, and run the example trial.
 - Run the four L1 scripts and compare your outputs with the ones above.
+- Read the :doc:`Model Context Protocol (MCP) pre-read </preread/mcp>`.
 - Find two teammates.

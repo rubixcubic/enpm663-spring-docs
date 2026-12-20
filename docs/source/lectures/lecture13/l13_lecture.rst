@@ -1308,7 +1308,7 @@ From the :doc:`final demo page </assignments/final_demo>`:
        minutes of questions (one for each team member), 1 minute of
        change-over.
    * - After the demo
-     - Each team member fills in the peer-review form.
+     - Each team member fills in the :doc:`peer review form </assignments/peer_review>` on the course site.
 
 
 The Run Rules

@@ -29,9 +29,9 @@ has the orchestrator compute the kit voltage window.
 The second half covers **structured output**: a JSON schema for one AGV
 move, validation with semantic checks and a bounded retry, and what
 constrained output from a provider does and does not remove, with one Gemini
-output run through the same check. Next comes **tool calling**
-and the **Model Context Protocol (MCP)**, with ten tools (7 skills and 3 readings) served
-from an MCP server, listed and called from a client against ARIAC. The last
+output run through the same check. Next comes **tool calling**: the Gemini
+API's fields and how to design tools for the factory. L2 already taught the
+**Model Context Protocol (MCP)**, and a short slide here links back to it. The last
 section measures how the input grows with each loop step, from the Gemini
 run's token counts, what a run costs, and how a model's latency compares with
 the factory's clocks.
@@ -55,9 +55,10 @@ the factory's clocks.
 
    **Not in this lecture.** VLM grounding, replanning around feedback and the
    comparison of the planner with the agent on the same trial are
-   :doc:`L9 </lectures/lecture9/l9_index>`. The pre-reads for this lecture,
-   LLM Prompting and Structured Output and Model Context Protocol (MCP), are
-   listed on the :doc:`Pre-Read </preread/index>` page.
+   :doc:`L9 </lectures/lecture9/l9_index>`. The pre-read for this lecture,
+   LLM Prompting and Structured Output, is listed on the
+   :doc:`Pre-Read </preread/index>` page. The Model Context Protocol (MCP)
+   pre-read is now for :doc:`L2 </lectures/lecture2/l2_index>`.
 
 
 Learning Objectives
@@ -73,8 +74,8 @@ By the end of this lecture, you will be able to:
   rules and an output format.
 - Write a JSON schema for an agent decision and validate LLM output against
   it, with semantic checks and a bounded retry.
-- Explain how tool calling and MCP expose robot actions to an LLM, and what
-  guards the orchestrator keeps between the LLM and the robots.
+- Explain how tool calling exposes robot actions to an LLM (MCP is from L2),
+  and what guards the orchestrator keeps between the LLM and the robots.
 - Estimate how context size, cost and latency grow with the number of loop
   steps, and say which ARIAC decisions are too time-critical for an LLM.
 

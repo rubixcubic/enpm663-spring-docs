@@ -12,7 +12,7 @@ GP4: LLM Agent with VLM Grounding
       * - **Duration**
         - 3 weeks and 2 days (Week 10 to Week 13), posted 03/31, due Friday 04/23 at 11:59 pm
       * - **Weight**
-        - 10% of the course grade
+        - 12.5% of the course grade, 60% team grade and 40% peer review score
       * - **Lectures**
         - L8 and L9
       * - **Team Size**
@@ -305,8 +305,8 @@ Submission Checklist
    - [ ] Every failure named in the reflection comes with the log line or
          check that caught it.
    - [ ] Every team member signed the honor pledge.
-   - [ ] Each member fills in the peer-review form after the deadline (see
-         :ref:`peer-evaluation`).
+   - [ ] Each member fills in the :doc:`peer review form <peer_review>` within
+         48 hours of the deadline (see :ref:`peer-evaluation`).
 
 
 Grading Rubric (Draft)
@@ -316,7 +316,9 @@ Grading Rubric (Draft)
    :class: note
 
    This rubric is a draft. It may change before GP4 is posted. The total is
-   100 points, scaled to 10% of the course grade.
+   100 points. They are the team project grade, which is 60% of this
+   project's grade; the peer review score is the other 40%. The project grade
+   is 12.5% of the course grade.
 
 .. list-table::
    :widths: 26 10 64

@@ -14,7 +14,7 @@ Lecture
    :class: warning
 
    - **GP4 is due this Friday, April 23, at 11:59 pm.** Submit it on Canvas
-     with the repository link. After the deadline, fill in the GP4 peer-review form.
+     with the repository link. After the deadline, fill in the GP4 :doc:`peer review form </assignments/peer_review>` on the course site.
    - **There is no quiz today.**
 
 

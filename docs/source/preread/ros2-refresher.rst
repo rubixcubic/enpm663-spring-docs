@@ -1173,13 +1173,13 @@ Where L1 Picks Up
 L1 assumes everything above and teaches four topics on top of it, each with
 a short script and its measured output:
 
-- :ref:`QoS profiles <l1-qos>`: what the ``10`` in ``create_publisher``
+- QoS profiles: what the ``10`` in ``create_publisher``
   leaves out, and why a subscriber can receive nothing without an error.
-- :ref:`Executors and callback groups <l1-executors>`: who runs the
+- Executors and callback groups: who runs the
   callbacks, and why a slow callback can make a node miss messages.
-- :ref:`Actions in depth <l1-actions>`: cancelling a goal, and the final
+- Actions in depth: cancelling a goal, and the final
   status.
-- :ref:`TF2 <l1-tf2>`: coordinate frames, and where a point in one frame is
+- TF2: coordinate frames, and where a point in one frame is
   in another.
 
 

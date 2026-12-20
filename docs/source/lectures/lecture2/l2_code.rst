@@ -2,11 +2,12 @@
 Code
 ====================================================
 
-L2 has one program, the **toy factory** ``toy_factory.py``. It runs one short
+L2 has two programs. The **toy factory** ``toy_factory.py`` runs one short
 Task 1 run under three architectures (plan only, react only, three layers)
 while a voltage tester malfunctions. It is plain Python: no ROS, no ARIAC
 simulation, no extra packages. The outputs below come from running it with
-Python 3.12.3 on 2026-10-12.
+Python 3.12.3 on 2026-10-12. The **MCP demonstration** (moved here from L8)
+needs ARIAC, and its section is at the end of this page.
 
 .. note::
 
@@ -36,7 +37,14 @@ Python 3.12.3 on 2026-10-12.
    * - :download:`run_all.sh <code/run_all.sh>`
      - Runs the seven commands below and writes their outputs to
        ``../outputs/``.
-     - See the last section
+     - See the section "Running Everything"
+   * - :download:`skills_mcp_server.py <code/skills_mcp_server.py>`
+     - An MCP server for ten tools (7 skills and 3 readings). Started by the
+       client.
+     - :ref:`l2-tool-calling-mcp`
+   * - :download:`skills_mcp_client.py <code/skills_mcp_client.py>`
+     - An MCP client that lists the server's tools and makes three calls.
+     - :ref:`l2-tool-calling-mcp`
 
 
 What the Toy Keeps from ARIAC
@@ -303,3 +311,51 @@ The Python version it recorded:
 .. literalinclude:: outputs/versions.txt
    :language: text
    :caption: outputs/versions.txt
+
+
+The MCP Demonstration: ``skills_mcp_server.py`` and ``skills_mcp_client.py``
+----------------------------------------------------------------------------
+
+The server serves ten tools (7 skills and 3 readings). The client starts the server as a
+process with the same Python, talks to it over stdio, lists its tools and
+makes three calls. No LLM is involved: the client makes the calls a model
+would ask for. Both files need the ``mcp`` package 2.3.0, from the lecture's
+virtual environment.
+
+In ``mcp`` 2.x, the class that 1.x tutorials call ``FastMCP`` is
+``MCPServer``, imported from ``mcp.server.mcpserver``. In 2.3.0 the old
+import, ``from mcp.server.fastmcp import FastMCP``, raises
+``ModuleNotFoundError`` with a message that names the rename (read in
+``mcp/server/fastmcp.py``, 2026-10-17).
+
+.. literalinclude:: code/skills_mcp_server.py
+   :language: python
+   :caption: skills_mcp_server.py
+
+.. literalinclude:: code/skills_mcp_client.py
+   :language: python
+   :caption: skills_mcp_client.py
+
+The full recording (the MCP client against ARIAC, recorded once, on
+2026-10-17; no model runs):
+
+.. literalinclude:: outputs/mcp_live2.txt
+   :language: text
+
+``outputs/mcp_demo.txt`` holds its tool and call lines, which the slides
+show. The server also wrote one line to standard error when it refused the
+arguments of the third call:
+
+.. literalinclude:: outputs/mcp_demo_stderr.txt
+   :language: text
+
+**Where the code lives.** These two files were in ``lecture8/code`` until
+2026-12-14. Both import ``sim_session.py`` and ``skill_tools.py``, which stay in
+``lecture8/code``, so each script adds that folder to ``sys.path``.
+
+**The recording.** The recording above was made on 2026-10-17 with
+``bash run_sim_demo.sh --lecture 8 --name mcp_live2 --sim config/l8_trial.yaml
+config/l8_user_config.yaml 1200 -- skills_mcp_client.py``, when the scripts
+were in ``lecture8/code``. ``run_sim_demo.sh`` copies only the ``code`` folders
+of lectures 8 and 9 into the container, so a new recording needs that script
+changed first. This has not been done or tested.

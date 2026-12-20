@@ -24,6 +24,11 @@ read *before* the lecture that assumes it.
        topics, the ``ros2`` tools, parameters, services, actions, launch
        files and reading C++ code, plus lifecycle nodes for reference. L1
        then teaches QoS, executors, actions in depth and TF2.
+   * - :doc:`Model Context Protocol (MCP) </preread/mcp>`
+     - Before L2
+     - Why a standard protocol for tools, host, client and server, the three
+       primitives, the messages and the two transports. L2 shows and calls
+       an MCP server.
    * - :doc:`PDDL Primer </preread/pddl-primer>`
      - Before L6
      - What a planning problem is, on a two-room toy world: facts, actions
@@ -34,11 +39,6 @@ read *before* the lecture that assumes it.
      - What an LLM API call sends and returns, why the history is resent on
        every call, tokens, the API key, and JSON basics. L8 teaches system
        prompts, schemas with validation and retry, and tool calling.
-   * - :doc:`Model Context Protocol (MCP) </preread/mcp>`
-     - Before L8
-     - Why a standard protocol for tools, host, client and server, the three
-       primitives, the messages and the two transports. L8 builds and calls
-       an MCP server.
 
 .. toctree::
    :hidden:
@@ -46,6 +46,6 @@ read *before* the lecture that assumes it.
    :titlesonly:
 
    ros2-refresher
+   mcp
    pddl-primer
    llm-prompting
-   mcp

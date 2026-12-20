@@ -1,0 +1,29 @@
+/* peer_form.css: the peer review form on the course site (assignments/peer_review). Colors are the theme's own variables, so the
+   form follows the light and the dark theme and keeps the theme's contrast. */
+.prf{max-width:46rem;font-size:1rem;color:var(--pst-color-text-base)}
+.prf form{display:grid;gap:1rem}
+.prf-head{display:grid;grid-template-columns:1fr 1fr;gap:.75rem 1rem}
+.prf-f{display:grid;gap:.25rem;font-weight:600} .prf-f.wide{grid-column:1 / -1} .prf-f span{font-size:.95rem}
+.prf input[type=text],.prf input[type=email],.prf select,.prf textarea{font:inherit;font-weight:400;width:100%;box-sizing:border-box;padding:.45rem .6rem;border:1px solid var(--pst-color-border);border-radius:.3rem;background:var(--pst-color-background);color:var(--pst-color-text-base)}
+.prf textarea{resize:vertical;min-height:3.2rem}
+.prf-scale,.prf-note{margin:0;font-size:.95rem;color:var(--pst-color-text-muted)}
+.prf-people{display:grid;gap:1rem}
+.prf-b{margin:0;padding:.8rem 1rem 1rem;border:1px solid var(--pst-color-border);border-radius:.4rem;display:grid;gap:.55rem;min-width:0}
+.prf-b legend{float:none;width:auto;margin:0;padding:0 .4rem;font-size:1rem;font-weight:700}
+.prf-b.self{background:var(--pst-color-surface)}
+.prf-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;padding:.3rem .4rem;border-radius:.3rem}
+.prf-c b{display:block} .prf-c small{display:block;font-size:.9rem;color:var(--pst-color-text-muted)}
+.prf-o{display:flex;gap:.3rem} .prf-o label{position:relative;display:block;margin:0;cursor:pointer}
+.prf-o input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.prf-o span{display:block;width:2.2rem;line-height:2.2rem;text-align:center;border:1px solid var(--pst-color-border);border-radius:50%;font-weight:600}
+.prf-o input:checked + span{background:var(--pst-color-primary);border-color:var(--pst-color-primary);color:var(--pst-color-background)}
+.prf-o input:focus-visible + span{outline:3px solid var(--pst-color-accent);outline-offset:2px}
+.prf .bad{outline:2px solid var(--pst-color-danger);outline-offset:1px}
+.prf button{font:inherit;font-weight:600;padding:.45rem 1rem;border:1px solid var(--pst-color-border);border-radius:.3rem;background:var(--pst-color-surface);color:var(--pst-color-text-base);cursor:pointer}
+.prf button.prf-send{background:var(--pst-color-primary);border-color:var(--pst-color-primary);color:var(--pst-color-background)}
+.prf-rm{justify-self:start;font-size:.9rem !important;font-weight:400 !important}
+.prf-add{justify-self:start}
+.prf-acts{display:flex;gap:.6rem;flex-wrap:wrap}
+.prf-msg{margin:0;min-height:1.4rem;font-weight:600} .prf-msg.bad{color:var(--pst-color-danger-text, var(--pst-color-danger))} .prf-msg.ok{color:var(--pst-color-success-text, var(--pst-color-success))}
+.prf-out{white-space:pre-wrap;overflow-wrap:anywhere;padding:.8rem 1rem;border:1px solid var(--pst-color-border);border-radius:.3rem;background:var(--pst-color-surface);font-size:.9rem}
+@media (max-width:560px){.prf-head{grid-template-columns:1fr} .prf-r{grid-template-columns:1fr}}

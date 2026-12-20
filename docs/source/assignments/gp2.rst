@@ -12,7 +12,7 @@ GP2: Cell Inspection
       * - **Duration**
         - 2 weeks (Week 5 to Week 7), posted 02/24, due 03/10
       * - **Weight**
-        - 10% of the course grade
+        - 12.5% of the course grade, 60% team grade and 40% peer review score
       * - **Lectures**
         - L5
       * - **Team Size**
@@ -375,8 +375,8 @@ Submission Checklist
    - [ ] Thresholds and sensor names are parameters.
    - [ ] The README launch commands work as written.
    - [ ] Every team member signed the honor pledge.
-   - [ ] Each member fills in the peer-review form after the deadline (see
-         :ref:`peer-evaluation`).
+   - [ ] Each member fills in the :doc:`peer review form <peer_review>` within
+         48 hours of the deadline (see :ref:`peer-evaluation`).
 
 
 Grading Rubric (Draft)
@@ -386,7 +386,9 @@ Grading Rubric (Draft)
    :class: note
 
    This rubric is a draft. It may change before GP2 is posted. The total is
-   100 points, scaled to 10% of the course grade.
+   100 points. They are the team project grade, which is 60% of this
+   project's grade; the peer review score is the other 40%. The project grade
+   is 12.5% of the course grade.
 
 .. list-table::
    :widths: 26 10 64
