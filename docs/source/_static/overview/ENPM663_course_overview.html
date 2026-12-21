@@ -10,7 +10,7 @@
    (near-black ground, cyan accent, a thin frame with ticks, the factory in a glow, the agent's loop as a ring).
    Sizes are in rem: in the wide layout 1rem is 10 px of a 1920 by 1080 slide, so the slide fills any 16 to 9 window.
    Without script, or with reduced motion, the page shows its last part (Join) with the picture and the ring: every rule
-   below starts from that state, and the class "run" (set by the script) adds the 60 second sequence. */
+   below starts from that state, and the class "run" (set by the script) adds the 70 second sequence. */
 :root{--ground:#0C0D0F; --plate:#15171A; --edge:#3A3F47; --card:#1C1F23; --ink:#F1F2F4; --muted:#A2A8B1;
   --acc:#3DD6F5; --acc2:#8AE6FA; --on-acc:#06141A;
   --sans:"Fira Sans","Segoe UI","Helvetica Neue",Arial,sans-serif}
@@ -48,8 +48,14 @@ h1 .ln{display:block} h1 .ln:first-child{color:var(--acc)} h1 .ch{display:inline
   -webkit-mask-image:radial-gradient(58% 60% at 56% 52%,#000 38%,transparent 96%);mask-image:radial-gradient(58% 60% at 56% 52%,#000 38%,transparent 96%)}
 .pic .scan{position:absolute;top:8%;bottom:8%;left:0;width:.3rem;border-radius:.2rem;background:var(--acc);box-shadow:0 0 2.4rem .4rem rgba(61,214,245,.5);opacity:0}
 /* the factory in 3D (ARIAC's two tasks, replayed): it takes the picture's place when the browser can draw it */
+/* its mask has three layers, and what all three let through is shown: the round glow, and two soft edges that keep the view off the
+   box's sides, the seal and the buttons. For the split screen the script makes the glow's layer larger than the box (mask-size). */
 .pic .view{position:absolute;inset:0;display:none;
-  -webkit-mask-image:radial-gradient(52% 50% at 50% 51%,#000 55%,transparent 99%);mask-image:radial-gradient(52% 50% at 50% 51%,#000 55%,transparent 99%)}
+  -webkit-mask-image:radial-gradient(52% 50% at 50% 51%,#000 55%,transparent 99%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 2%,#000 9%,#000 87%,transparent 95%);
+  mask-image:radial-gradient(52% 50% at 50% 51%,#000 55%,transparent 99%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(180deg,transparent 2%,#000 9%,#000 87%,transparent 95%);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:50% 51%;mask-position:50% 51%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+.view .cut{position:absolute;top:9%;bottom:13%;left:0;width:.3rem;margin-left:-.15rem;border-radius:.2rem;background:#14171B;opacity:0;z-index:1}
 .has3d .pic .view{display:block} .has3d .pic .img{display:none}
 .view .pool{position:absolute;inset:0;background:radial-gradient(52% 50% at 50% 51%,#F4EFE4 0%,#E9E1D2 60%,#D9D0BF 100%)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -127,8 +133,8 @@ readthedocs-flyout,readthedocs-notification{display:none !important}
   .run.at-i .hook{opacity:1} .run.at-i .hook span{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(2.3s + var(--w) * 140ms)}
   .run.at-A .hook{animation:fadeout .5s both}
   .run.past-i .head > *,.run.past-i .seal,.run.past-i .who,.run.past-i .ctl,.run.past-i .frame i,.run.past-i .frame::before{opacity:1}
-  /* the factory (17.5 s): a line of light crosses the view and leaves it lit. The camera shows both tasks, goes close to Task 1,
-     then moves to Task 2; each task's line is lit while the camera is on it. */
+  /* the factory (20 s): a line of light crosses the view and leaves it lit. The camera shows both tasks, goes close to Task 1,
+     then moves to the welder of Task 2, which welds as the camera arrives; each task's line is lit while the camera is on it. */
   .run.at-A .pic{opacity:1;animation:wipe 2.4s .3s cubic-bezier(.5,0,.3,1) both}
   .run.at-A .pic .scan{animation:scan 2.4s .3s cubic-bezier(.5,0,.3,1) both}
   .run.at-A .credit{animation:fade .8s 2.6s both}
@@ -136,36 +142,36 @@ readthedocs-flyout,readthedocs-notification{display:none !important}
   .run.at-A .pA .lead{animation:wipe 1s .5s cubic-bezier(.6,0,.2,1) both}
   .run.at-A .pA .note{animation:fade .9s 1.8s both}
   .run.at-A .pA .steps li{animation:rise .7s both}
-  .run.at-A .pA .steps li:nth-child(1){animation-delay:2.8s} .run.at-A .pA .steps li:nth-child(2){animation-delay:9.8s}
-  /* the part starts at 5 s of the slide: the camera is on Task 1 from 10.5 s to 14.5 s, and on Task 2 from 18.5 s */
-  .run.at-A .pA .steps li:nth-child(1) > b{animation:tag 4s 5.5s both} .run.at-A .pA .steps li:nth-child(2) > b{animation:tag 4s 13.5s both}
-  /* the agent (12 s): the ring draws itself, then its lit quarter stops at each of the four steps */
+  .run.at-A .pA .steps li:nth-child(1){animation-delay:2.8s} .run.at-A .pA .steps li:nth-child(2){animation-delay:10s}
+  /* the part starts at 5 s of the slide: the camera is on Task 1 from 9.8 s to 14.8 s, and on the welder of Task 2 from 19 s to 25 s */
+  .run.at-A .pA .steps li:nth-child(1) > b{animation:tag 5s 4.8s both} .run.at-A .pA .steps li:nth-child(2) > b{animation:tag 6s 14s both}
+  /* the agent (13 s): the ring draws itself, then its lit quarter stops at each of the four steps */
   .run.at-B .loop{opacity:1}
   .run.at-B .loop .rg{stroke-dasharray:1068.2;animation:draw 1.4s .4s cubic-bezier(.5,0,.3,1) both}
-  .run.at-B .loop .arc{animation:arcstep 12s linear both}
-  .run.at-B .loop text{animation:labin .8s 1s both,lab 2.2s forwards}
-  .run.at-B .loop .l1{animation-delay:1s,2.2s} .run.at-B .loop .l2{animation-delay:1s,4.4s} .run.at-B .loop .l3{animation-delay:1s,6.6s} .run.at-B .loop .l4{animation-delay:1s,8.8s}
+  .run.at-B .loop .arc{animation:arcstep 13s linear both}
+  .run.at-B .loop text{animation:labin .8s 1s both,lab 2.6s forwards}
+  .run.at-B .loop .l1{animation-delay:1s,2.2s} .run.at-B .loop .l2{animation-delay:1s,4.8s} .run.at-B .loop .l3{animation-delay:1s,7.4s} .run.at-B .loop .l4{animation-delay:1s,10s}
   .run.at-B .pB .lead{animation:wipe 1s .5s cubic-bezier(.6,0,.2,1) both}
-  .run.at-B .pB .steps li{animation:rise .6s both,lit 2.2s both}
-  .run.at-B .pB .steps li > b{animation:tag 2.2s both}
+  .run.at-B .pB .steps li{animation:rise .6s both,lit 2.6s both}
+  .run.at-B .pB .steps li > b{animation:tag 2.6s both}
   .run.at-B .pB .steps li:nth-child(1){animation-delay:.9s,2.2s} .run.at-B .pB .steps li:nth-child(1) > b{animation-delay:2.2s}
-  .run.at-B .pB .steps li:nth-child(2){animation-delay:1.05s,4.4s} .run.at-B .pB .steps li:nth-child(2) > b{animation-delay:4.4s}
-  .run.at-B .pB .steps li:nth-child(3){animation-delay:1.2s,6.6s} .run.at-B .pB .steps li:nth-child(3) > b{animation-delay:6.6s}
-  .run.at-B .pB .steps li:nth-child(4){animation-delay:1.35s,8.8s} .run.at-B .pB .steps li:nth-child(4) > b{animation-delay:8.8s}
+  .run.at-B .pB .steps li:nth-child(2){animation-delay:1.05s,4.8s} .run.at-B .pB .steps li:nth-child(2) > b{animation-delay:4.8s}
+  .run.at-B .pB .steps li:nth-child(3){animation-delay:1.2s,7.4s} .run.at-B .pB .steps li:nth-child(3) > b{animation-delay:7.4s}
+  .run.at-B .pB .steps li:nth-child(4){animation-delay:1.35s,10s} .run.at-B .pB .steps li:nth-child(4) > b{animation-delay:10s}
   /* after the agent's part the ring turns slowly, once in 20 s, and the step it passes is lit */
   .run.past-B .loop{opacity:1}
   .run.past-B .loop .arc{animation:turn 20s linear infinite}
   .run.past-B .loop text{animation:labturn 20s linear infinite}
   .run.past-B .loop .l2{animation-delay:5s} .run.past-B .loop .l3{animation-delay:10s} .run.past-B .loop .l4{animation-delay:15s}
-  /* what you build (9 s): three steps, joined by a line that draws itself from one to the next */
+  /* what you build (14 s): three steps, one every 3.5 s, joined by a line that draws itself from one to the next */
   .run.at-C .pC .lead{animation:wipe 1s .5s cubic-bezier(.6,0,.2,1) both}
   .run.at-C .pC .steps li{animation:rise .7s both}
-  .run.at-C .pC .steps li > b{animation:tag 1.6s both}
+  .run.at-C .pC .steps li > b{animation:tag 3s both}
   .run.at-C .pC .steps li::after{animation:growy .9s cubic-bezier(.5,0,.3,1) both}
   .run.at-C .pC .steps li:nth-child(1),.run.at-C .pC .steps li:nth-child(1) > b{animation-delay:1s} .run.at-C .pC .steps li:nth-child(1)::after{animation-delay:1.9s}
-  .run.at-C .pC .steps li:nth-child(2),.run.at-C .pC .steps li:nth-child(2) > b{animation-delay:3s} .run.at-C .pC .steps li:nth-child(2)::after{animation-delay:3.9s}
-  .run.at-C .pC .steps li:nth-child(3),.run.at-C .pC .steps li:nth-child(3) > b{animation-delay:5s}
-  /* join (16.5 s): the facts, one row after the other. Then the camera goes close to one robot of Task 1, which stops its work and
+  .run.at-C .pC .steps li:nth-child(2),.run.at-C .pC .steps li:nth-child(2) > b{animation-delay:4.5s} .run.at-C .pC .steps li:nth-child(2)::after{animation-delay:5.4s}
+  .run.at-C .pC .steps li:nth-child(3),.run.at-C .pC .steps li:nth-child(3) > b{animation-delay:8s}
+  /* join (18 s): the facts, one row after the other. Then the camera goes close to one robot of Task 1, which stops its work and
      writes "Spring 2027" (the script moves the camera and the robot). */
   .run.at-D .pD .lead{animation:wipe 1s .5s cubic-bezier(.6,0,.2,1) both}
   .run.at-D .pD .facts dt,.run.at-D .pD .facts dd{animation:rise .6s both}
@@ -185,9 +191,9 @@ readthedocs-flyout,readthedocs-notification{display:none !important}
 @keyframes wipe{from{opacity:1;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 @keyframes scan{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:100%;opacity:0}}
 @keyframes draw{from{stroke-dashoffset:1068.2}to{stroke-dashoffset:0}}
-/* the lit quarter reaches a step at the moment that step's line and label light up (4.4 s, 6.6 s and 8.8 s into the part) */
-@keyframes arcstep{0%,17%{opacity:0;transform:rotate(-90deg)}18.3%,32.5%{opacity:1;transform:rotate(-90deg)}36.7%,50.8%{opacity:1;transform:rotate(0deg)}
-  55%,69.2%{opacity:1;transform:rotate(90deg)}73.3%,91.7%{opacity:1;transform:rotate(180deg)}95.8%,100%{opacity:1;transform:rotate(270deg)}}
+/* the lit quarter reaches a step at the moment that step's line and label light up (2.2 s, 4.8 s, 7.4 s and 10 s into the part, which lasts 13 s) */
+@keyframes arcstep{0%,15.4%{opacity:0;transform:rotate(-90deg)}16.9%,33%{opacity:1;transform:rotate(-90deg)}36.9%,53%{opacity:1;transform:rotate(0deg)}
+  56.9%,73%{opacity:1;transform:rotate(90deg)}76.9%,93.8%{opacity:1;transform:rotate(180deg)}97.7%,100%{opacity:1;transform:rotate(270deg)}}
 @keyframes lab{0%{opacity:.55}10%,90%{opacity:1}100%{opacity:.55}}
 @keyframes labin{from{opacity:0}to{opacity:.55}}
 @keyframes lit{0%{color:var(--muted)}10%,100%{color:var(--ink)}}
@@ -232,7 +238,7 @@ readthedocs-flyout,readthedocs-notification{display:none !important}
   <div class="hero">
     <p class="hook" aria-hidden="true"><span>Build</span> <span>AI</span> <span>agents</span><br><span>that</span> <span>run</span> <span>a</span> <span>robot</span> <span>factory.</span></p>
     <div class="pic" role="img" aria-label="The ARIAC 2025 factory floor in simulation, seen at an angle from above: robot arms at their stations, a conveyor, bins and automated guided vehicles.">
-      <div class="img"></div><div class="view" aria-hidden="true"><div class="pool"></div></div><div class="scan"></div>
+      <div class="img"></div><div class="view" aria-hidden="true"><div class="pool"></div><i class="cut"></i></div><div class="scan"></div>
     </div>
     <svg class="loop" viewBox="-260 -230 520 460" role="img" aria-label="The agent's loop, drawn as a ring around the factory: observe, ask the model, call a skill, check.">
       <circle class="rg" r="170" transform="rotate(-90)"/><circle class="arc" r="170"/>
@@ -847,22 +853,22 @@ window.BreakScene = (function () {
   function pick(s) { setStyle(s); STYLES.forEach(function (x) { host.classList.toggle("bks-" + x, x === style); }); if (!raf && R && rects.length) draw(); }
   function advance(sec) { if (!scene) build(); for (var t = 0; t < sec; t += 1 / 30) step(1 / 30);
     stats.worst = Math.max.apply(null, arms.map(function (A) { return A.worst; })); stats.cells = cells.length; stats.clock = clock; stats.arms = arms.map(function (A) { return {name: A.name, worst: +A.worst.toFixed(4), at: A.worstAt, elbow: +(A.low || 0).toFixed(3), elbowAt: A.lowAt, v: A.v.map(function (x) { return +x.toFixed(2); })}; }); return stats; }
-  return {start: start, stop: stop, advance: advance, tune: tune, rig: rig, step: function (dt) { if (!scene) build(); step(dt); scene.updateMatrixWorld(true); }, scene: function () { if (!scene) build(); return scene; }, style: function (s) { if (!scene) build(); setStyle(s); }, inner: function () { if (!scene) build(); return {arms: arms, rest: rest, goal: goal, here: here, ik: ik, grip: grip, world: world}; }, layout: layout, look: function (s) { if (host) pick(s); }, draw: function () { if (R && host) draw(); }};
+  return {start: start, stop: stop, advance: advance, tune: tune, rig: rig, step: function (dt) { if (!scene) build(); step(dt); scene.updateMatrixWorld(true); }, scene: function () { if (!scene) build(); return scene; }, style: function (s) { if (!scene) build(); setStyle(s); }, inner: function () { if (!scene) build(); return {arms: arms, rest: rest, goal: goal, here: here, ik: ik, grip: grip, world: world, spark: spark, beads: BEADS_TOP, s3: S2.s3}; }, layout: layout, look: function (s) { if (host) pick(s); }, draw: function () { if (R && host) draw(); }};
 })();
 </script>
 <script>
-/* The sequence: five parts on one clock of 60 s. The script only names the part that plays (classes "at-X" and "past-X" on the slide);
+/* The sequence: five parts on one clock of 70 s. The script only names the part that plays (classes "at-X" and "past-X" on the slide);
    every motion is a CSS animation that starts when its part does. Pause stops the clock and the animations together. */
 (function () {
   "use strict";
   var root = document.documentElement, st = document.getElementById("stage");
-  var PARTS = [{k: "i", t: 0}, {k: "A", t: 5}, {k: "B", t: 22.5}, {k: "C", t: 34.5}, {k: "D", t: 43.5}], END = 60;
+  var PARTS = [{k: "i", t: 0}, {k: "A", t: 5}, {k: "B", t: 25}, {k: "C", t: 38}, {k: "D", t: 52}], END = 70;
   var ICON = {pause: "M5 3h3.6v14H5zM11.4 3H15v14h-3.6z", play: "M5 2.5v15l12-7.5z",
               replay: "M10 3a7 7 0 1 0 6.7 9h-2.2A5 5 0 1 1 10 5c1.3 0 2.5.5 3.4 1.4L11 9h6V3l-2.2 2.2A7 7 0 0 0 10 3z"};
   var wide = window.matchMedia("(min-aspect-ratio: 1/1)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   var main = document.getElementById("main"), label = document.getElementById("mainlabel"), icon = document.getElementById("mainicon");
   var tabs = [].slice.call(document.querySelectorAll("#tabs button"));
-  var t = 0, cur = -1, paused = false, done = false, hidden = false, last = null, seq = false;
+  var t = 0, cur = -1, paused = false, done = false, hidden = false, last = null, seq = false, WELD_AT = 15, WELD_AT_B = 2.6;
   root.classList.add("js");
 
   /* each letter of the title in its own box, so the title can arrive letter by letter */
@@ -879,21 +885,45 @@ window.BreakScene = (function () {
 
 
   /* ---------- the factory in 3D: the replay of ARIAC's two tasks from the course deck's Break window (BreakScene), drawn here with
-     one camera. The camera's place is a function of the slide's clock: both tasks, then Task 1 from close, then a slow move to
-     Task 2 and back, then close to the robot that writes. The views of the two tasks use the Break window's own directions and the points each view must show. The look is the Break window's (toon). ---------- */
+     the page's own cameras. Where a camera stands is a function of the slide's clock. "The factory": both tasks, Task 1 from close,
+     then the welder of Task 2 from close, at work, with sparks. "The agent" and "What you build": a split screen, Task 1 at the
+     left and Task 2 at the right. "Join": Task 1 alone, then close to the robot that writes. The look is the Break window's (toon). ---------- */
   var Live = (function () {
-    var T = window.THREE, BS = window.BreakScene, box = document.querySelector(".pic .view"), R = null, cam = null, scene = null, on = false, P = null, look = null;
-    var TASK1 = {dir: [-1.35, 1.1, 1.5], at: [1.7, 1.0, 0.36], roi: [[0.5, 1.05, 0], [0.5, 0.95, 0.5], [1.6, 0.6, 0.95], [1.75, 0.45, 0], [2.5, 1.0, 1.1], [2.5, 0.42, 0], [2.03, 1.75, 0], [2.97, 1.75, 0.4], [1.14, 1.3, 0]]},
-        TASK2 = {dir: [0.5, -1.45, 1.5], at: [4.35, 5.5, 0.36], roi: [[3.4, 5.0, 0], [3.5, 5.3, 0.65], [3.7, 5.8, 1.1], [5.0, 5.0, 1.1], [5.3, 4.3, 0], [4.7, 4.3, 0.4], [4.2, 6.85, 0.45], [3.85, 6.5, 0.66], [4.55, 6.5, 0.66]]},
-        BOTH = {dir: [-0.5, -1.3, 1.6], at: [3.0, 3.25, 0.36], roi: TASK1.roi.concat(TASK2.roi)};
-    /* the writing: the middle of its base line (m), its width, and its two directions. The plane faces the camera of Task 1 (right and up
+    var T = window.THREE, BS = window.BreakScene, box = document.querySelector(".pic .view"), line = document.querySelector(".pic .view .cut"), R = null, cam = null, scene = null, on = false, P = null, look = null, via = null, clk = 0, seen = 0, was = false, mask = "";
+    /* A view: dir, from what is shown toward the camera; at, the point the camera looks at; roi, the points that must be in the picture
+       (the camera backs off along dir until they are). The close views name only the robots, the testers and the welder, so the
+       camera stands 3 to 4 m away instead of 7 to 10 m. */
+    var CELL1 = [[1.6, 0.6, 0.55], [1.6, 0.6, 1.05], [2.5, 1.0, 0.55], [2.5, 1.0, 1.1], [2.0, 0.8, 0.43], [2.5, 1.5, 0.3]],
+        CELL2 = [[3.7, 5.8, 0.56], [3.7, 5.8, 1.1], [5.0, 5.0, 0.56], [5.0, 5.0, 1.1], [4.2, 6.5, 0.95], [3.85, 6.5, 0.4], [4.55, 6.5, 0.4]];
+    var VIEWS = {
+      both: {dir: [-0.5, -1.3, 1.6], at: [3.0, 3.25, 0.36], roi: [[0.5, 1.05, 0], [0.5, 0.95, 0.5], [1.6, 0.6, 0.95], [1.75, 0.45, 0], [2.5, 1.0, 1.1], [2.5, 0.42, 0], [2.03, 1.75, 0], [2.97, 1.75, 0.4], [1.14, 1.3, 0],
+                                                         [3.4, 5.0, 0], [3.5, 5.3, 0.65], [3.7, 5.8, 1.1], [5.0, 5.0, 1.1], [5.3, 4.3, 0], [4.7, 4.3, 0.4], [4.2, 6.85, 0.45], [3.85, 6.5, 0.66], [4.55, 6.5, 0.66]]},
+      t1a: {dir: [-1.2, 1.3, 1.0], at: [2.05, 0.9, 0.6], roi: CELL1},          /* Task 1 from close: the camera goes slowly from t1a to t1b, a quarter turn around the two robots */
+      t1b: {dir: [-0.3, 1.7, 0.75], at: [2.05, 0.9, 0.6], roi: CELL1},
+      weld: {dir: [0.9, -1.2, 0.7], at: [4.2, 6.42, 0.6], roi: [[3.93, 6.45, 0.45], [4.47, 6.45, 0.45], [4.2, 6.42, 0.92]]},   /* Task 2: the welder over the module */
+      weld2: {dir: [0.5, -1.4, 0.5], at: [4.2, 6.42, 0.58], roi: [[4.04, 6.42, 0.5], [4.36, 6.42, 0.5], [4.2, 6.42, 0.74]]},   /* and closer and lower, while it welds */
+      t1h: {half: true, dir: [1.6, 0.45, 0.9], at: [2.05, 0.95, 0.6], roi: CELL1.concat([[2.85, 1.65, 0.3]])},        /* the two views of the split screen: each one fits half of the view's width */
+      t2h: {half: true, dir: [0.25, -1.6, 0.75], at: [4.3, 5.8, 0.6], roi: CELL2},
+      /* the last view is close on the robot that writes: the ends of the writing, and the robot's base, its head room and the tray beside it.
+         Its direction is the one the writing faces (WRITE). */
+      pen: {dir: [-1.35, 1.1, 1.5], at: [2.15, 1.2, 0.7], roi: [[2.39, 1.72, 0.69], [1.71, 0.9, 0.69], [2.41, 1.62, 0.83], [1.81, 0.88, 0.83], [2.5, 1.0, 0.45], [2.5, 1.0, 1.1]]}
+    };
+    /* The timetable, as [second of the slide, view]. The view has two panes. MAIN is the pane of "The factory": both tasks, Task 1
+       from close, then Task 2, where the welder works when the camera arrives (WELD_AT). In "The agent" and "What you build" the
+       screen is split: SIDE (Task 1) comes in from the left and MAIN keeps Task 2. In "Join", SIDE takes the whole view and goes
+       close to the robot that writes. CUT is where the line between the two panes is, as a part of the view's width. A third
+       entry in a row names a view that the move to the next row passes through at its middle: from Task 1 to Task 2 the camera
+       backs off to the view of both tasks, so that it does not cross the empty floor between them from close. */
+    var MAIN = [[0, "both"], [6.5, "both"], [9.8, "t1a"], [14.8, "t1b", "both"], [19, "weld"], [25, "weld2"], [26.4, "t2h"], [END, "t2h"]],
+        SIDE = [[0, "t1h"], [52, "t1h"], [57.5, "pen"], [END, "pen"]],
+        CUT = [[0, 0], [25, 0], [26.4, 0.5], [52, 0.5], [53.4, 1], [END, 1]];
+    /* The welder's first weld of a module starts WELD_AT seconds into "The factory" (the camera is on it from 19 s of the slide, and the four welds take 3.8 s), or
+       2.6 s into "The agent" after a click on that tab. FIRST and EVERY are the replay's own times, measured in steps of 1/30 s
+       (test.js checks them): the first weld of the first module, and the time from one module's first weld to the next one's. */
+    var FIRST = 55.1, EVERY = 93.1;
+    /* the writing: the middle of its base line (m), its width, and its two directions. The plane faces the camera of the last view, "pen" (right and up
        are that camera's), so the letters are not flattened by the view. PARK is where the gripper waits afterwards, clear of the writing. */
     var WRITE = {at: [2.05, 1.3, 0.74], width: 0.95, right: [-0.632, -0.775, 0], up: [0.505, -0.412, 0.757]}, PARK = [2.7, 0.75, 0.9];
-    /* the last view is close on the robot that writes: the ends of the writing, and the robot's base, its head room and the tray beside it */
-    var PEN = {dir: TASK1.dir, at: [2.15, 1.2, 0.7], roi: [[2.39, 1.72, 0.69], [1.71, 0.9, 0.69], [2.41, 1.62, 0.83], [1.81, 0.88, 0.83], [2.5, 1.0, 0.45], [2.5, 1.0, 1.1]]};
-    /* [second of the slide, view]: 0 both tasks, 1 Task 1, 2 Task 2, 3 the robot that writes. The camera stays on Task 2 while the agent's
-       ring is explained, goes back to Task 1 during "What you build", and goes close to the writing robot in the last part. */
-    var PATH = [[0, 0], [7, 0], [10.5, 1], [14.5, 1], [18.5, 2], [35, 2], [39.5, 1], [45.5, 1], [49, 3], [END, 3]];
 
     /* ---------- the robot that writes. In the last part, inspection robot 2 (the UR5e of Task 1) finishes the cell it is moving, stops
        its work, and writes "Spring 2027" on a board that appears beside the kit trays, its gripper pointing down. The board faces the camera. Each stroke is a tube that grows behind the gripper. The replay's own solver moves the
@@ -916,7 +946,7 @@ window.BreakScene = (function () {
     }
     var Writer = (function () {
       var IN = null, A = null, think0 = null, state = "work", idle = false, w = 0, segs = [], tubes = [], total = 0, from = null, first = null, board = null;
-      var START = 5.8, LEAD = 1.1, TAKES = 7.7, LIFT = 0.03, DOWN = [0, 0, -1], SIDE = [1, 0, 0];   /* the robot waits from the part's start (its longest job takes 5.7 s), goes to the first letter from 5.8 s, writes for 7.7 s, then parks: done by 16.1 s of 16.5 */
+      var START = 5.8, LEAD = 1.1, TAKES = 7.7, LIFT = 0.03, DOWN = [0, 0, -1], SIDE = [1, 0, 0];   /* the robot waits from the part's start (its longest job takes 5.7 s), goes to the first letter from 5.8 s, writes for 7.7 s, then parks: done by 16.1 s of 18 */
       function place(q, lift) { var s = WRITE.width / (HAND.x1 - HAND.x0), a = (q[0] - (HAND.x0 + HAND.x1) / 2) * s, b = -q[1] * s;
         return [WRITE.at[0] + a * WRITE.right[0] + b * WRITE.up[0], WRITE.at[1] + a * WRITE.right[1] + b * WRITE.up[1], WRITE.at[2] + b * WRITE.up[2] + (lift || 0)]; }
       function setup() {
@@ -991,41 +1021,134 @@ window.BreakScene = (function () {
       }
       return {step: step, state: function () { return state; }};
     })();
-    function fit(V) {                    /* the camera backs off along V.dir until every point of V.roi is inside the part of the view that the glow leaves clear */
-      var dir = new T.Vector3(V.dir[0], V.dir[1], V.dir[2]).normalize(), at = new T.Vector3(V.at[0], V.at[1], V.at[2]), p = new T.Vector3(), d;
+    /* ---------- the welder's sparks. The replay shows a weld as a small ball at the electrode, for 0.4 s. While the ball is there, this
+       throws sparks from it: short streaks that fly out, fall and fade, with a glow at the electrode and a warm light on the welder.
+       The sparks move on the replay's clock, so Pause stops them. ---------- */
+    var Sparks = (function () {
+      var N = 360, IN = null, ball = null, mesh = null, glow = null, lamp = null, pos = null, col = null, S = [], next = 0, owed = 0, heat = 0, seed = 41, eye = null;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      function setup() {
+        IN = BS.inner(); ball = IN.spark || null; if (!ball) { return; }
+        var g = new T.BufferGeometry(), idx = [], i, c = document.createElement("canvas"), x, gr;
+        pos = new Float32Array(N * 12); col = new Float32Array(N * 16);
+        for (i = 0; i < N; i++) { idx.push(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 2, 4 * i + 1, 4 * i + 3); S.push({age: 1, life: 0, w: 0, p: [0, 0, 0], v: [0, 0, 0]}); }
+        g.setIndex(idx); g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("color", new T.BufferAttribute(col, 4));
+        mesh = new T.Mesh(g, new T.MeshBasicMaterial({vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide}));
+        mesh.frustumCulled = false; mesh.renderOrder = 7; IN.world.add(mesh);
+        c.width = c.height = 64; x = c.getContext("2d"); gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.22, "rgba(255,244,190,.95)"); gr.addColorStop(0.5, "rgba(255,190,60,.45)"); gr.addColorStop(1, "rgba(255,140,20,0)");
+        x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+        glow = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(c), transparent: true, depthWrite: false, depthTest: false})); glow.renderOrder = 8; glow.visible = false; IN.world.add(glow);
+        lamp = new T.PointLight(0xFFB648, 0, 1.6, 2); IN.world.add(lamp); eye = new T.Vector3();
+      }
+      function emit() {                  /* one spark leaves the weld: any side, 7 to 65 degrees above the belt, 0.45 to 1.8 m/s */
+        var s = S[next], az = rnd() * 2 * Math.PI, el = 0.12 + 1.02 * rnd(), sp = 0.45 + 1.35 * rnd() * rnd(), b = ball.position; next = (next + 1) % N;
+        s.p[0] = b.x; s.p[1] = b.y; s.p[2] = b.z; s.v[0] = Math.cos(az) * Math.cos(el) * sp; s.v[1] = Math.sin(az) * Math.cos(el) * sp; s.v[2] = Math.sin(el) * sp;
+        s.age = 0; s.life = 0.3 + 0.5 * rnd(); s.w = 0.004 + 0.004 * rnd();
+      }
+      function step(dt) {                /* dt: the replay's step, 0 while paused */
+        var i, s, k, hot;
+        if (!IN) { setup(); }
+        if (!ball || dt <= 0) { return; }
+        hot = ball.visible;
+        if (hot) { owed += dt * 430; while (owed >= 1) { owed -= 1; emit(); } } else { owed = 0; }
+        for (i = 0; i < N; i++) {
+          s = S[i]; if (s.age >= s.life) { continue; }
+          s.age += dt; s.v[2] -= 5.5 * dt; k = 1 - 1.2 * dt; s.v[0] *= k; s.v[1] *= k;
+          s.p[0] += s.v[0] * dt; s.p[1] += s.v[1] * dt; s.p[2] += s.v[2] * dt;
+        }
+        heat += ((hot ? 1 : 0) - heat) * Math.min(1, dt * (hot ? 45 : 7)); k = heat * (0.75 + 0.25 * rnd());
+        glow.visible = heat > 0.03; glow.position.copy(ball.position); glow.scale.setScalar(0.06 + 0.2 * k);
+        lamp.position.set(ball.position.x, ball.position.y - 0.03, ball.position.z + 0.05); lamp.intensity = 1.6 * k;
+      }
+      function face(c) {                 /* a spark is a flat streak from where it is to where it was 0.05 s ago, turned toward the camera that draws now: white, then yellow, then orange, then gone */
+        var i, s, o, q, u, a, t, hx, hy, hz, tx, ty, tz, ex, ey, ez, sx, sy, sz, n, g, b;
+        if (!mesh) { return; }
+        eye.copy(c.position); IN.world.worldToLocal(eye);
+        for (i = 0; i < N; i++) {
+          s = S[i]; o = 12 * i; q = 16 * i;
+          if (s.age >= s.life) { for (n = 0; n < 12; n++) { pos[o + n] = 0; } continue; }
+          u = s.age / s.life; a = u < 0.55 ? 1 : 1 - (u - 0.55) / 0.45; t = Math.min(0.05, s.age);
+          hx = s.p[0]; hy = s.p[1]; hz = s.p[2]; tx = hx - s.v[0] * t; ty = hy - s.v[1] * t; tz = hz - s.v[2] * t;
+          ex = eye.x - hx; ey = eye.y - hy; ez = eye.z - hz;
+          sx = s.v[1] * ez - s.v[2] * ey; sy = s.v[2] * ex - s.v[0] * ez; sz = s.v[0] * ey - s.v[1] * ex; n = s.w / (Math.hypot(sx, sy, sz) || 1); sx *= n; sy *= n; sz *= n;
+          pos[o] = hx + sx; pos[o + 1] = hy + sy; pos[o + 2] = hz + sz; pos[o + 3] = hx - sx; pos[o + 4] = hy - sy; pos[o + 5] = hz - sz;
+          pos[o + 6] = tx + sx * 0.3; pos[o + 7] = ty + sy * 0.3; pos[o + 8] = tz + sz * 0.3; pos[o + 9] = tx - sx * 0.3; pos[o + 10] = ty - sy * 0.3; pos[o + 11] = tz - sz * 0.3;
+          g = u < 0.3 ? 1 - 0.47 * u : 0.86 - 0.52 * (u - 0.3); b = u < 0.3 ? 0.82 - 1.9 * u : Math.max(0.06, 0.25 - 0.3 * (u - 0.3));
+          col[q] = 1; col[q + 1] = g; col[q + 2] = b; col[q + 3] = a; col[q + 4] = 1; col[q + 5] = g; col[q + 6] = b; col[q + 7] = a;
+          col[q + 8] = 1; col[q + 9] = 0.42; col[q + 10] = 0.05; col[q + 11] = a * 0.15; col[q + 12] = 1; col[q + 13] = 0.42; col[q + 14] = 0.05; col[q + 15] = a * 0.15;
+        }
+        mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.attributes.color.needsUpdate = true;
+      }
+      return {step: step, face: face, hot: function () { return !!(ball && ball.visible); },
+              first: function () { return !!ball && Math.abs(ball.position.x - (IN.s3[0] + IN.beads[0])) < 0.004; }};   /* is this the first weld of a module (the first bead of the top shell)? */
+    })();
+    function fit(V) {                    /* the camera backs off along V.dir until every point of V.roi is inside the clear part of its pane: the part of the whole view that the glow leaves clear, or a half of the split view without its soft edges */
+      var dir = new T.Vector3(V.dir[0], V.dir[1], V.dir[2]).normalize(), at = new T.Vector3(V.at[0], V.at[1], V.at[2]), p = new T.Vector3(), d, bx = V.half ? 0.7 : 0.66, up = V.half ? 0.78 : 0.62, down = V.half ? -0.68 : -0.62;
+      cam.aspect = (V.half ? 0.5 : 1) * box.clientWidth / box.clientHeight; cam.updateProjectionMatrix();
       for (d = 1.2; d < 16; d += 0.05) {
         cam.position.copy(at).addScaledVector(dir, d); cam.lookAt(at); cam.updateMatrixWorld(true);
-        if (V.roi.every(function (q) { p.set(q[0], q[1], q[2]).project(cam); return Math.abs(p.x) < 0.66 && Math.abs(p.y) < 0.62; })) { break; }
+        if (V.roi.every(function (q) { p.set(q[0], q[1], q[2]).project(cam); return Math.abs(p.x) < bx && p.y < up && p.y > down; })) { break; }
       }
       return {pos: cam.position.clone(), at: at};
     }
     function size() {
-      var w = box.clientWidth, h = box.clientHeight; if (!w || !h) { return; }
+      var w = box.clientWidth, h = box.clientHeight, k; if (!w || !h) { return; }
       R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.setSize(w, h, false);
-      cam.aspect = w / h; cam.updateProjectionMatrix(); P = [fit(BOTH), fit(TASK1), fit(TASK2), fit(PEN)];
+      P = {}; for (k in VIEWS) { P[k] = fit(VIEWS[k]); }
     }
-    function pose(t) {
-      var i = 0; while (i < PATH.length - 2 && t >= PATH[i + 1][0]) { i++; }
-      var a = PATH[i], b = PATH[i + 1], u = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0])));
-      u = u * u * u * (u * (6 * u - 15) + 10);                                  /* a slow start and a slow stop */
-      cam.position.lerpVectors(P[a[1]].pos, P[b[1]].pos, u); look.lerpVectors(P[a[1]].at, P[b[1]].at, u); cam.lookAt(look);
+    function along(rows, t) {            /* where second t is in a timetable: the row before, the row after, and how far between them, with a slow start and a slow stop */
+      var i = 0; while (i < rows.length - 2 && t >= rows[i + 1][0]) { i++; }
+      var a = rows[i], b = rows[i + 1], u = Math.max(0, Math.min(1, (t - a[0]) / (b[0] - a[0])));
+      return [a[1], b[1], u * u * u * (u * (6 * u - 15) + 10), a[2]];
+    }
+    function pane(rows, t, x, wd, h) {   /* one pane: its camera, then its picture in its part of the view */
+      var k = along(rows, t);
+      cam.aspect = wd / h; cam.updateProjectionMatrix();
+      var A = P[k[0]], B = P[k[1]], V = k[3] ? P[k[3]] : null, bend = 4 * k[2] * (1 - k[2]);   /* the bend puts the camera at V in the middle of the move, and is none at its two ends */
+      cam.position.lerpVectors(A.pos, B.pos, k[2]); look.lerpVectors(A.at, B.at, k[2]);
+      if (V) { cam.position.addScaledVector(via.addVectors(A.pos, B.pos).multiplyScalar(-0.5).add(V.pos), bend); look.addScaledVector(via.addVectors(A.at, B.at).multiplyScalar(-0.5).add(V.at), bend); }
+      cam.lookAt(look);
+      R.setViewport(x, 0, wd, h); R.setScissor(x, 0, wd, h); Sparks.face(cam); R.render(scene, cam);
+    }
+    function draw(t) {
+      var w = box.clientWidth, h = box.clientHeight, k = along(CUT, t), x = Math.round((k[0] + (k[1] - k[0]) * k[2]) * w), open = 1 - Math.abs(2 * x / w - 1), m;
+      R.setScissorTest(true);
+      if (x > 0) { pane(SIDE, t, 0, x, h); }
+      if (x < w) { pane(MAIN, t, x, w - x, h); }
+      /* one pane alone is in the round glow; the split screen fills the view's box (the glow's mask grows past the box). The line between the panes follows the cut. */
+      m = Math.round(100 + 180 * open) + "% " + Math.round(100 + 180 * open) + "%, 100% 100%, 100% 100%";
+      if (m !== mask) { mask = m; box.style.webkitMaskSize = m; box.style.maskSize = m; }
+      if (line) { line.style.left = (100 * x / w) + "%"; line.style.opacity = open; }
+    }
+    /* The welder works when the camera shows it. The replay cannot go back, so it is run ahead, without a picture, to the moment that
+       is `lead` seconds before a module's first weld. `clk` is the replay's time; `seen` is its time at the last first weld that was shown (FIRST before any). */
+    function cue(lead) {
+      if (!on) { return; }
+      Writer.step(-1, 0);                                                       /* the robot that writes gets its work back first */
+      var left = ((seen - clk) % EVERY + EVERY) % EVERY, ahead = ((left - lead) % EVERY + EVERY) % EVERY, n;
+      if (ahead > EVERY - 0.5) { ahead = 0; }                                    /* the weld is already `lead` seconds away, or up to half a second closer (a second click on the same tab): nothing to run */
+      n = Math.round(ahead * 30);
+      if (n > 0) { BS.advance(n / 30 - 0.01); clk += n / 30; }                   /* n steps of 1/30 s */
     }
     function start() {
       if (on) { return true; }
       if (!T || !BS || !BS.scene || !BS.inner || !box) { return false; }
       try { R = new T.WebGLRenderer({antialias: true, alpha: true}); } catch (e) { return false; }
       R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-      try { scene = BS.scene(); BS.style("toon"); BS.advance(30); } catch (e) { return false; }   /* the replay starts in the middle of the work, not with an empty line */
-      cam = new T.PerspectiveCamera(26, 1, 0.05, 60); cam.up.set(0, 0, 1); look = new T.Vector3();
+      try { scene = BS.scene(); BS.style("toon"); clk = Math.round((FIRST - WELD_AT) * 30) / 30; BS.advance(clk - 0.01); seen = FIRST; } catch (e) { return false; }   /* the replay starts in the middle of the work, WELD_AT seconds before the welder's first weld */
+      cam = new T.PerspectiveCamera(26, 1, 0.05, 60); cam.up.set(0, 0, 1); look = new T.Vector3(); via = new T.Vector3();
       box.appendChild(R.domElement); on = true; st.classList.add("has3d"); size(); window.addEventListener("resize", size);
       return true;
     }
     function frame(t, dt, tau) {        /* the replay is stepped by 0.05 s at most, as in the Break window; tau: seconds into the last part, or -1 */
       if (!on || !P) { return; }
       for (var d = dt; d > 1e-6; d -= 0.05) { BS.step(Math.min(0.05, d)); }
-      Writer.step(tau, dt); pose(t); R.render(scene, cam);
+      clk += dt; Writer.step(tau, dt); Sparks.step(dt);
+      if (Sparks.hot() && !was && Sparks.first()) { seen = clk; }
+      was = Sparks.hot(); draw(t);
     }
-    return {start: start, frame: frame, size: function () { if (on) { size(); } }, on: function () { return on; }, fail: function () { on = false; }, writer: Writer};
+    return {start: start, frame: frame, cue: cue, weld: Sparks.hot, size: function () { if (on) { size(); } }, on: function () { return on; }, fail: function () { on = false; }, writer: Writer};
   })();
 
   function show(i, again) {            /* part i plays now; the parts before it have played */
@@ -1049,7 +1172,10 @@ window.BreakScene = (function () {
     }
     st.classList.toggle("paused", seq && (paused || hidden));
   }
-  function seek(i) { t = PARTS[i].t; done = false; paused = false; show(i, true); paint(); }
+  function seek(i) {
+    t = PARTS[i].t; done = false; paused = false; show(i, true); paint();
+    try { if (i < 2) { Live.cue(WELD_AT); } else if (i === 2) { Live.cue(WELD_AT_B); } } catch (e) { Live.fail(); st.classList.remove("has3d"); }
+  }
   function tick(now) {
     var dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000);
     if (seq && Live.on() && cur >= 1 && !hidden) {                               /* the robots keep working after the sequence has ended */
@@ -1057,6 +1183,7 @@ window.BreakScene = (function () {
       catch (e) { Live.fail(); st.classList.remove("has3d"); }                    /* the picture takes the view's place */
     }
     if (st.getAttribute("data-robot") !== Live.writer.state()) { st.setAttribute("data-robot", Live.writer.state()); }   /* work, hold, write, park or written: what the writing robot does */
+    if (st.getAttribute("data-weld") !== (Live.weld() ? "1" : "0")) { st.setAttribute("data-weld", Live.weld() ? "1" : "0"); }   /* 1 while the welder makes a weld */
     if (seq && last !== null && !paused && !done && !hidden) {
       t += dt;
       if (t >= END) { t = END; done = true; }

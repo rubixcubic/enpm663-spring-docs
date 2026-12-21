@@ -138,7 +138,7 @@ navigation bar** to access the main sections:
 .. tip::
 
    **New to the course?** Watch the
-   `60-second overview <_static/overview/ENPM663_course_overview.html>`__:
+   `70-second overview <_static/overview/ENPM663_course_overview.html>`__:
    the robots of the factory at work, how an AI agent decides what they do,
    what you build, and when the class meets.
 
