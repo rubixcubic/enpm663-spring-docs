@@ -14,8 +14,8 @@ recorded here.
    - **Home page:** the course overview now runs 70 seconds instead of 60.
      The camera goes closer to the two robots of Task 1. In Task 2 it shows
      the welder at work, with sparks. While the overview explains the agent
-     and what you build, it shows both tasks side by side. "What you build"
-     gives you more time to read each step.
+     and what you build, it shows both tasks side by side, each with its
+     name. "What you build" gives you more time to read each step.
 
 .. dropdown:: v0.4.30: Lectures Become Animated Decks (2026-12-20)
    :icon: tag

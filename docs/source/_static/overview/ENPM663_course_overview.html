@@ -56,6 +56,9 @@ h1 .ln{display:block} h1 .ln:first-child{color:var(--acc)} h1 .ch{display:inline
   -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:50% 51%;mask-position:50% 51%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-composite:source-in;mask-composite:intersect}
 .view .cut{position:absolute;top:9%;bottom:13%;left:0;width:.3rem;margin-left:-.15rem;border-radius:.2rem;background:#14171B;opacity:0;z-index:1}
+/* the names of the split screen's two panes, at the top, one at each side of the line (the script keeps them beside it) */
+.view .side{position:absolute;top:10.5%;z-index:1;opacity:0;padding:.3rem 1.2rem;border-radius:1.4rem;background:rgba(20,23,27,.88);border:.15rem solid #3DD6F5;color:#fff;font-size:1.6rem;font-weight:600;letter-spacing:.08em;white-space:nowrap}
+.view .s1{margin-right:1.4rem} .view .s2{margin-left:1.4rem}
 .has3d .pic .view{display:block} .has3d .pic .img{display:none}
 .view .pool{position:absolute;inset:0;background:radial-gradient(52% 50% at 50% 51%,#F4EFE4 0%,#E9E1D2 60%,#D9D0BF 100%)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -238,7 +241,7 @@ readthedocs-flyout,readthedocs-notification{display:none !important}
   <div class="hero">
     <p class="hook" aria-hidden="true"><span>Build</span> <span>AI</span> <span>agents</span><br><span>that</span> <span>run</span> <span>a</span> <span>robot</span> <span>factory.</span></p>
     <div class="pic" role="img" aria-label="The ARIAC 2025 factory floor in simulation, seen at an angle from above: robot arms at their stations, a conveyor, bins and automated guided vehicles.">
-      <div class="img"></div><div class="view" aria-hidden="true"><div class="pool"></div><i class="cut"></i></div><div class="scan"></div>
+      <div class="img"></div><div class="view" aria-hidden="true"><div class="pool"></div><i class="cut"></i><b class="side s1">Task 1</b><b class="side s2">Task 2</b></div><div class="scan"></div>
     </div>
     <svg class="loop" viewBox="-260 -230 520 460" role="img" aria-label="The agent's loop, drawn as a ring around the factory: observe, ask the model, call a skill, check.">
       <circle class="rg" r="170" transform="rotate(-90)"/><circle class="arc" r="170"/>
@@ -889,7 +892,7 @@ window.BreakScene = (function () {
      then the welder of Task 2 from close, at work, with sparks. "The agent" and "What you build": a split screen, Task 1 at the
      left and Task 2 at the right. "Join": Task 1 alone, then close to the robot that writes. The look is the Break window's (toon). ---------- */
   var Live = (function () {
-    var T = window.THREE, BS = window.BreakScene, box = document.querySelector(".pic .view"), line = document.querySelector(".pic .view .cut"), R = null, cam = null, scene = null, on = false, P = null, look = null, via = null, clk = 0, seen = 0, was = false, mask = "";
+    var T = window.THREE, BS = window.BreakScene, box = document.querySelector(".pic .view"), line = document.querySelector(".pic .view .cut"), names = [].slice.call(document.querySelectorAll(".pic .view .side")), R = null, cam = null, scene = null, on = false, P = null, look = null, via = null, clk = 0, seen = 0, was = false, mask = "";
     /* A view: dir, from what is shown toward the camera; at, the point the camera looks at; roi, the points that must be in the picture
        (the camera backs off along dir until they are). The close views name only the robots, the testers and the welder, so the
        camera stands 3 to 4 m away instead of 7 to 10 m. */
@@ -1120,6 +1123,7 @@ window.BreakScene = (function () {
       m = Math.round(100 + 180 * open) + "% " + Math.round(100 + 180 * open) + "%, 100% 100%, 100% 100%";
       if (m !== mask) { mask = m; box.style.webkitMaskSize = m; box.style.maskSize = m; }
       if (line) { line.style.left = (100 * x / w) + "%"; line.style.opacity = open; }
+      if (names.length === 2) { names[0].style.right = (100 - 100 * x / w) + "%"; names[1].style.left = (100 * x / w) + "%"; names[0].style.opacity = names[1].style.opacity = open; }
     }
     /* The welder works when the camera shows it. The replay cannot go back, so it is run ahead, without a picture, to the moment that
        is `lead` seconds before a module's first weld. `clk` is the replay's time; `seen` is its time at the last first weld that was shown (FIRST before any). */
