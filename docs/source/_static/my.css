@@ -419,3 +419,63 @@ html[data-theme="dark"] {
     display: none;
   }
 }
+
+/* ============================================================
+ * Left bar of the Lectures pages (_templates/lecture-links.html)
+ *
+ * One row per lecture: its number, then Deck, Exercises and Quiz. A word
+ * in the link color is posted; a grey word is not posted yet.
+ * ============================================================ */
+
+/* The list is one grid, and each row takes its four columns from it
+   (subgrid), so the words line up from row to row. */
+nav.lecture-links .lecture-rows {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  column-gap: 0.9em;
+  justify-content: start;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+nav.lecture-links .lecture-rows li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  padding: 0.35em 0;
+}
+
+nav.lecture-links .lecture-rows .lec {
+  font-weight: 700;
+  color: var(--pst-color-text-base);
+}
+
+/* The theme pads a link of the left bar and makes it a block: undo both,
+   so a link and a grey word take the same room. */
+nav.lecture-links .lecture-rows li > a {
+  display: inline;
+  padding: 0;
+  color: var(--pst-color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+nav.lecture-links .lecture-rows li > a:hover,
+nav.lecture-links .lecture-rows li > a.current {
+  text-decoration-thickness: 2px;
+}
+
+nav.lecture-links .lecture-rows li > a.current {
+  font-weight: 700;
+}
+
+/* Not posted yet: grey, at full strength so it stays readable. The link
+   color and the underline tell the two apart, not the color alone: the
+   two colors are equally bright. */
+nav.lecture-links .lecture-rows .off {
+  color: var(--pst-color-text-muted);
+  cursor: default;
+}

@@ -11,11 +11,13 @@ build up the classical stack (architectures, knowledge representation,
 behavior trees, perception, PDDL planning), replace the planner with an LLM
 agent grounded by a VLM, and finish with motion, recovery, evaluation and the
 physical AI frontier. Lectures are exposition: there are no in-class
-exercises.
+exercises. The exercises on this site are take-home and are not graded.
 
 Each lecture is an **animated slide deck** that opens in your web browser.
 A deck is posted here when its lecture is given, and it is the lecture's
-material: this site has no separate lecture notes.
+material: this site has no separate lecture notes. The left bar has one row
+for each lecture, with its deck, its take-home exercises (with solutions)
+and its self-check quiz. A grey word there is not posted yet.
 
 .. tip::
 
@@ -94,3 +96,18 @@ between slides, and the H key lists the other keys.
        Models
      - VLA models, two-system designs, world models and simulation, cost of
        learned policies, agentic manufacturing in industry
+
+
+.. To post a lecture: copy its deck to _static/decks (conf.py then publishes
+   the lecture's exercises, quiz and code pages), and add those three pages
+   to the list below. A published page that is not listed gives a build
+   warning.
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+   :caption: Exercises, quizzes and code
+
+   L1 exercises <lecture1/l1_exercises>
+   L1 quiz <lecture1/l1_quiz>
+   L1 code <lecture1/l1_code>

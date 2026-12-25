@@ -11,10 +11,11 @@
      (~/Documents/nist/nist-interactive-deck/workcell_ontology/interactive, copied 2026-12-13), which took the engine from the
      APRS AMS 100-80 deck, the North Star deck and ENPM702 L13. -->
 <script>
-/* the color theme: the viewer's saved choice, else dark; set before the page draws */
-(function(){ var th = null; try { th = localStorage.getItem("enpm663-theme-1"); } catch (e) {}
+/* the color theme: the viewer's saved choice, else navy (user, 2026-12-25: "make the navy theme the default theme"); set before the page draws.
+   The key got a new name that day, so that every viewer sees Navy first, whatever an older visit stored. */
+(function(){ var th = null; try { th = localStorage.getItem("enpm663-theme-2"); } catch (e) {}
   var base = {dark: "dark", light: "light", navy: "dark", graphite: "dark", sand: "light", crimson: "light", peachy: "dark", cozy: "dark"};   /* eight themes: each is the dark or the light form, three of them with their own colors (data-look) */
-  if (!base[th]) th = "dark";
+  if (!base[th]) th = "navy";
   if (th !== base[th]) document.documentElement.setAttribute("data-look", th); th = base[th];   /* the dark stage is the main form of the look of 2026-12-08; the cover's Light button gives the paper form. The key got a new name that day, so that every viewer sees the new look in its main form first. */
   document.documentElement.setAttribute("data-theme", th); })();
 </script>
@@ -2888,7 +2889,7 @@ ul.fb-list li::before{content:"";position:absolute;left:5px;top:.72em;width:14px
   <div class="foot">
     <div class="side">
       <div class="tools" role="group" aria-label="Color theme and help">
-        <button data-theme-pick="light">Light</button><button data-theme-pick="dark">Dark</button><button id="t-help">? keys</button>
+        <button data-theme-pick="light">Light</button><button data-theme-pick="navy">Dark</button><button id="t-help">? keys</button>
       </div>
     </div>
   </div>
@@ -5896,14 +5897,14 @@ function nextTheme(){ var ids = Object.keys(THEMES); setTheme(ids[(ids.indexOf(t
 function markTheme(){ var th = document.documentElement.getAttribute("data-theme"), now = themeNow();
   document.querySelectorAll("[data-look-pick]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lookPick === now); });
   document.getElementById("nav-theme").textContent = "Next theme";
-  document.querySelectorAll("[data-theme-pick]").forEach(function(b){ b.classList.toggle("on", b.dataset.themePick === th); b.setAttribute("aria-pressed", b.dataset.themePick === th); }); }
+  document.querySelectorAll("[data-theme-pick]").forEach(function(b){ var on = THEMES[b.dataset.themePick] === th; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
 /* figures with a light and a dark version show the one for the theme */
 function themeFigs(){ var dk = document.documentElement.getAttribute("data-theme") === "dark";
   document.querySelectorAll("img[data-dark]").forEach(function(i){ var want = dk ? i.dataset.dark : i.dataset.light; if (i.getAttribute("src") !== want) i.setAttribute("src", want); }); }
-function setTheme(th){ if (!THEMES[th]) th = "dark"; var root = document.documentElement;
+function setTheme(th){ if (!THEMES[th]) th = "navy"; var root = document.documentElement;
   if (th === THEMES[th]) root.removeAttribute("data-look"); else root.setAttribute("data-look", th);   /* the look first: what follows data-theme then reads the new colors */
   root.setAttribute("data-theme", THEMES[th]);
-  try { localStorage.setItem("enpm663-theme-1", th); } catch (err) {} markTheme(); themeFigs(); }
+  try { localStorage.setItem("enpm663-theme-2", th); } catch (err) {} markTheme(); themeFigs(); }
 document.querySelectorAll("[data-look-pick]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); setTheme(b.dataset.lookPick); }); });
 document.querySelectorAll("[data-theme-pick]").forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); setTheme(b.dataset.themePick); }); });
 document.getElementById("nav-theme").addEventListener("click", function(e){ e.stopPropagation(); nextTheme(); });

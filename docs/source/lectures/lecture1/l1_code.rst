@@ -1,5 +1,5 @@
 ====================================================
-Code
+L1: Code
 ====================================================
 
 L1 has four short ROS 2 Python scripts, one for each refresher topic. Each one
@@ -36,23 +36,23 @@ them on ROS 2 Jazzy on 2026-10-12.
 
    * - **Script**
      - **What it shows**
-     - **Notes section**
+     - **Slide in the deck**
    * - :download:`qos_mismatch.py <code/qos_mismatch.py>`
      - A best-effort publisher and a reliable subscriber never connect.
-     - :ref:`l1-qos`
+     - The QoS demonstration
    * - :download:`executor_blocking.py <code/executor_blocking.py>`
      - A slow callback blocks a fast one unless the executor and callback
        groups allow both to run.
-     - :ref:`l1-executors`
+     - The executor demonstration
    * - :download:`action_gripper.py <code/action_gripper.py>`
      - An action goal that runs to the end, and one cancelled partway.
-     - :ref:`l1-actions`
+     - The action demonstration
    * - :download:`tf_slot_lookup.py <code/tf_slot_lookup.py>`
      - A TF2 lookup of AGV 1's tray slot 1, seen from the AGV's base.
-     - :ref:`l1-tf2`
+     - Looking up slot 1 from the AGV
    * - :download:`run_all.sh <code/run_all.sh>`
      - Runs all four and writes their outputs to ``../outputs/``.
-     - See the last section
+     - None: see the last section of this page
 
 
 QoS: ``qos_mismatch.py``

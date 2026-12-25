@@ -6,10 +6,26 @@ All notable changes to the ENPM663 Spring 2027 course documentation are
 recorded here.
 
 
-.. dropdown:: v0.4.32: Lecture 1 Deck Has Less Text (2026-12-24)
+.. dropdown:: v0.4.33: Lectures Have a Left Bar (2026-12-25)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   - **Lectures:** the left bar of the :doc:`Lectures <../lectures/index>`
+     page has one row for each lecture, with three words: Deck, Exercises
+     and Quiz. A word is a link when it is posted, and grey when it is not.
+   - **Lecture 1:** its take-home exercises, its self-check quiz and its
+     code page are published again. They were removed in v0.4.30. A
+     lecture's three pages are posted with its deck.
+   - **Lecture links:** the address of a lecture's old page
+     (``lectures/lecture1/l1_lecture.html``) now opens its deck. For a
+     lecture with no deck yet, the page says so.
+   - **Lecture 1 deck:** it opens in the Navy theme. The T key still goes
+     through the other themes.
+
+.. dropdown:: v0.4.32: Lecture 1 Deck Has Less Text (2026-12-24)
+   :icon: tag
+   :class-container: sd-border-success
 
    - **Lecture 1 deck:** each slide shows fewer words. The explanation that
      left a slide is in its speech, the text of the second window that the

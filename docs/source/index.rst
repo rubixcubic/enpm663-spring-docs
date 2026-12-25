@@ -118,8 +118,9 @@ navigation bar** to access the main sections:
 
       13 lectures, from robot architectures to the physical AI frontier.
       Each lecture is an **animated slide deck** that opens in your web
-      browser. A deck is posted when its lecture is given. The deck of
-      Lecture 1 is posted.
+      browser. A deck is posted when its lecture is given, with its
+      take-home exercises and its self-check quiz. The deck of Lecture 1 is
+      posted.
 
    .. grid-item-card:: Final Project
       :class-card: sd-border-secondary

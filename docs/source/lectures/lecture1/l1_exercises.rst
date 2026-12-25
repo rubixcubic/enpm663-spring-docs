@@ -1,5 +1,5 @@
 ====================================================
-Exercises
+L1: Exercises
 ====================================================
 
 .. important::
@@ -19,7 +19,7 @@ predict the result first, write the prediction down, then run the script.
 .. note::
 
    The scripts are on the :doc:`code page <l1_code>`. Work on a copy of each
-   script, so the original still gives the outputs in the notes. Every run
+   script, so the original still gives the outputs on the code page. Every run
    below was measured on ROS 2 Jazzy on 2026-10-12, on a machine with 32 CPU
    cores. Counts that depend on timing (Exercise 3) can differ a little on
    your machine; the solutions say which numbers are exact and which are not.

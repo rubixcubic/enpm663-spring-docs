@@ -1,0 +1,26 @@
+{# Left bar of the Lectures pages: one row per lecture, with its deck, its
+   exercises and its quiz. conf.py fills lecture_links from what is on disk.
+   A word with no link is something that is not posted yet. #}
+<nav class="bd-docs-nav bd-links lecture-links" aria-label="Lectures">
+  <p class="bd-links__title" role="heading" aria-level="1">Lectures</p>
+  <ul class="lecture-rows">
+    {%- for row in lecture_links %}
+    <li>
+      <span class="lec">L{{ row.n }}</span>
+      {%- if row.deck %}
+      <a href="{{ pathto(row.deck, 1) }}" aria-label="Lecture {{ row.n }}: deck">Deck</a>
+      {%- else %}
+      <span class="off" title="Not posted yet">Deck<span class="visually-hidden">, not posted yet</span></span>
+      {%- endif %}
+      {%- for page, word in [("exercises", "Exercises"), ("quiz", "Quiz")] %}
+      {%- if row[page] %}
+      <a href="{{ pathto(row[page]) }}" aria-label="Lecture {{ row.n }}: {{ word | lower }}"
+         {%- if pagename == row[page] %} class="current" aria-current="page"{% endif %}>{{ word }}</a>
+      {%- else %}
+      <span class="off" title="Not posted yet">{{ word }}<span class="visually-hidden">, not posted yet</span></span>
+      {%- endif %}
+      {%- endfor %}
+    </li>
+    {%- endfor %}
+  </ul>
+</nav>
