@@ -6,10 +6,20 @@ All notable changes to the ENPM663 Spring 2027 course documentation are
 recorded here.
 
 
-.. dropdown:: v0.4.31: Course Overview Runs 70 Seconds (2026-12-20)
+.. dropdown:: v0.4.32: Lecture 1 Deck Has Less Text (2026-12-24)
    :icon: tag
    :class-container: sd-border-success
    :open:
+
+   - **Lecture 1 deck:** each slide shows fewer words. The explanation that
+     left a slide is in its speech, the text of the second window that the
+     P key opens.
+   - **Lecture 1 speech:** it is shorter. Sentences that repeated their own
+     slide are gone. No number, date or rule changed.
+
+.. dropdown:: v0.4.31: Course Overview Runs 70 Seconds (2026-12-20)
+   :icon: tag
+   :class-container: sd-border-success
 
    - **Home page:** the course overview now runs 70 seconds instead of 60.
      The camera goes closer to the two robots of Task 1. In Task 2 it shows
