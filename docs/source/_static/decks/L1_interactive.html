@@ -2859,6 +2859,15 @@ ul.fb-list li::before{content:"";position:absolute;left:5px;top:.72em;width:14px
    one line beside two) had its head lower than its neighbors */
 .frame button.kcard.pick{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 
+/* ================= the cover in a dark theme: one color ================= */
+/* (user, 2026-12-29, for ENPM605: "title slide for dark themes. make the background color one color", then picked "the slides' color";
+   2026-12-30: picked "Both" for ENPM663.) The look's glow is gone in the five dark themes (Navy, Teal night, Graphite, Peachy, Cozy):
+   the cover has the ground of every other slide, var(--plate). Its edge and the page around it take the same color, so no seam shows
+   on a screen that is not 16 to 9 or in full screen. The cover's picture fades through a mask, so it follows the new ground. The three
+   light themes (Light, Sand, Crimson) keep their dark, lit cover. */
+:root[data-theme="dark"] #title,:root[data-theme="dark"][data-look] #title{background:var(--plate);border-color:var(--plate);--plate-edge:var(--plate)}
+:root[data-theme="dark"] body:not(:has(.plate.active)) #viewport,:root[data-theme="dark"][data-look] body.fs:not(:has(.plate.active)) #viewport{background-color:var(--plate)}
+
 </style>
 </head>
 <body>
